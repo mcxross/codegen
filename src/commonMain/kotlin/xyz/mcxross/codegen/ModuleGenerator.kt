@@ -11,7 +11,7 @@ class ModuleGenerator(
     val selectedModules =
       resolvedPackage.modules.filter { module ->
         module.isMainPackage || !config.prune
-      }
+       }
 
     selectedModules.forEach { module ->
       val packageName =
@@ -22,13 +22,13 @@ class ModuleGenerator(
           if (!module.isMainPackage) {
             append(".deps.")
             append(sanitizePackageSegment(module.packageDir))
+           }
           }
-        }
 
       val filePath =
         outputRoot /
           packageName.split('.').joinToString("/") { sanitizePackageSegment(it) } /
-          "${snakeToPascal(module.moduleName)}.kt"
+           "${snakeToPascal(module.moduleName)}.kt"
 
       fileSystem.createDirectories(filePath.parent ?: error("Missing parent for $filePath"))
       fileSystem.write(filePath) {
@@ -39,10 +39,10 @@ class ModuleGenerator(
               module = module,
               packageName = packageName,
               runtimePackage = "${config.basePackage}.runtime",
-            )
-            .render()
-        )
+             )
+             .render()
+         )
+       }
       }
+     }
     }
-  }
-}

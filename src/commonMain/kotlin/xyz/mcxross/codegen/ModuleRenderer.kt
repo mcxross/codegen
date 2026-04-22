@@ -19,10 +19,28 @@ class ModuleRenderer(
   private val resolvedAddressMappings: Map<String, String> =
     resolvedPackage.addressMappings.mapValues { (_, value) -> canonicalAddress(value) }
 
-  private fun resolveAddress(value: String): String = resolvedAddressMappings[value] ?: canonicalAddress(value)
+  private val addressCache: Set<String> =
+    resolvedAddressMappings.values.toSet()
+
+  private fun resolveAddress(value: String): String =
+    resolvedAddressMappings[value] ?: canonicalAddress(value)
+
+  private val sortedStructs: List<Pair<String, StructSummary>> =
+    module.summary.structs.entries.sortedBy { it.key }.map { it.key to it.value }
+
+  private val sortedEnums: List<Pair<String, EnumSummary>> =
+    module.summary.enums.entries.sortedBy { it.key }.map { it.key to it.value }
+
+  private val sortedFunctions: List<Pair<String, FunctionSummary>> =
+    module.summary.functions
+      .entries
+      .sortedBy { it.key }
+      .filter { (_, summary) -> shouldGenerateFunction(summary) }
+      .map { it.key to it.value }
 
   fun render(): String {
-    val writer = KotlinWriter()
+    val estimatedSize = (sortedStructs.size * 100 + sortedEnums.size * 80 + sortedFunctions.size * 150) * 2
+    val writer = KotlinWriter(initialCapacity = estimatedSize)
     writer.line("package $packageName")
     writer.line()
     writer.line("import $runtimePackage.MoveEnumDescriptor")
@@ -37,8 +55,8 @@ class ModuleRenderer(
     writer.line("import $runtimePackage.MoveVariantDescriptor")
     writer.line("import $runtimePackage.MoveVisibility")
     writer.line("import $runtimePackage.buildMoveCall")
-    writer.line("import xyz.mcxross.ksui.ptb.Argument")
-    writer.line("import xyz.mcxross.ksui.ptb.PtbDsl")
+    writer.line("import xyz.mcxross.ksui.core.ptb.Argument")
+    writer.line("import xyz.mcxross.ksui.core.ptb.PtbDsl")
     writer.line()
 
     val objectName = moduleObjectName(module.moduleName)
@@ -59,8 +77,8 @@ class ModuleRenderer(
   private fun renderTypes(writer: KotlinWriter) {
     writer.line("public object Types {")
     writer.indented {
-      module.summary.structs.entries.sortedBy { it.key }.forEach { (name, summary) ->
-        raw(kdoc(summary.doc, "  "))
+      sortedStructs.forEach { (name, summary) ->
+        raw(kdoc(summary.doc, "    "))
         line("public val ${safeIdentifier(name)}: MoveStructDescriptor =")
         indented {
           line("MoveStructDescriptor(")
@@ -85,8 +103,8 @@ class ModuleRenderer(
         line()
       }
 
-      module.summary.enums.entries.sortedBy { it.key }.forEach { (name, summary) ->
-        raw(kdoc(summary.doc, "  "))
+      sortedEnums.forEach { (name, summary) ->
+        raw(kdoc(summary.doc, "    "))
         line("public val ${safeIdentifier(name)}: MoveEnumDescriptor =")
         indented {
           line("MoveEnumDescriptor(")
@@ -117,106 +135,99 @@ class ModuleRenderer(
   private fun renderFunctions(writer: KotlinWriter) {
     writer.line("public object Functions {")
     writer.indented {
-      module.summary.functions
-        .entries
-        .sortedBy { it.key }
-        .filter { (_, summary) -> shouldGenerateFunction(summary) }
-        .forEach { (name, summary) ->
-          raw(kdoc(summary.doc, "  "))
-          line("public val ${safeIdentifier(snakeToCamel(name))}: MoveFunctionDescriptor =")
+      sortedFunctions.forEach { (name, summary) ->
+        raw(kdoc(summary.doc, "    "))
+        line("public val ${safeIdentifier(snakeToCamel(name))}: MoveFunctionDescriptor =")
+        indented {
+          line("MoveFunctionDescriptor(")
           indented {
-            line("MoveFunctionDescriptor(")
+            line("module = MODULE_NAME,")
+            line("name = ${quote(name)},")
+            line("visibility = MoveVisibility.${summary.visibility.name},")
+            line("entry = ${summary.entry},")
+            line("typeParameters = ${renderFunctionTypeParameters(summary.typeParameters)},")
+            line("parameters = listOf(")
             indented {
-              line("module = MODULE_NAME,")
-              line("name = ${quote(name)},")
-              line("visibility = MoveVisibility.${summary.visibility.name},")
-              line("entry = ${summary.entry},")
-              line("typeParameters = ${renderFunctionTypeParameters(summary.typeParameters)},")
-              line("parameters = listOf(")
-              indented {
-                summary.parameters.forEach { parameter ->
-                  line(
-                    "MoveParameterDescriptor(name = ${renderNullableString(parameter.name)}, type = ${renderMoveType(parameter.type)}, source = MoveParameterSource.${parameterSource(parameter.type).name}),"
-                  )
-                }
+              summary.parameters.forEach { parameter ->
+                line(
+                  "MoveParameterDescriptor(name = ${renderNullableString(parameter.name)}, type = ${renderMoveType(parameter.type)}, source = MoveParameterSource.${parameterSource(parameter.type).name}),"
+                )
               }
-              line("),")
-              line("returns = listOf(${summary.returns.joinToString(", ") { renderMoveType(it) }}),")
-              line("doc = ${renderNullableString(summary.doc)},")
             }
-            line(")")
+            line("),")
+            line("returns = listOf(${summary.returns.joinToString(", ") { renderMoveType(it) }}),")
+            line("doc = ${renderNullableString(summary.doc)},")
           }
-          line()
+          line(")")
         }
+        line()
+      }
     }
     writer.line("}")
     writer.line()
 
-    module.summary.functions
-      .entries
-      .sortedBy { it.key }
-      .filter { (_, summary) -> shouldGenerateFunction(summary) }
-      .forEach { (name, summary) ->
-        val functionName = safeIdentifier(snakeToCamel(name))
-        val userParameters = summary.parameters.filter { parameterSource(it.type) == GeneratedParameterSource.USER }
-        val wrapperParameters =
-          userParameters.mapIndexed { index, parameter ->
-            val rawType = renderRawType(parameter.type)
-            val parameterName = renderedParameterName(parameter.name, index)
+    sortedFunctions.forEach { (name, summary) ->
+      val functionName = safeIdentifier(snakeToCamel(name))
+      val userParameters = summary.parameters.filter { parameterSource(it.type) == GeneratedParameterSource.USER }
+      val wrapperParameters =
+        userParameters.mapIndexed { index, parameter ->
+          val rawType = renderRawType(parameter.type)
+          val parameterName = renderedParameterName(parameter.name, index)
             "$parameterName: MoveInput<$rawType>"
-          }
+        }
 
-        val rawParameters =
-          userParameters.mapIndexed { index, parameter ->
-            val rawType = renderRawType(parameter.type)
-            val parameterName = renderedParameterName(parameter.name, index)
+      val rawParameters =
+        userParameters.mapIndexed { index, parameter ->
+          val rawType = renderRawType(parameter.type)
+          val parameterName = renderedParameterName(parameter.name, index)
             "$parameterName: $rawType"
-          }
+        }
 
-        val typeArgumentsParameter =
-          if (summary.typeParameters.isEmpty()) {
-            ""
-          } else {
-            "typeArguments: List<String>, "
-          }
+      val typeArgumentsParameter =
+        if (summary.typeParameters.isEmpty()) {
+          ""
+        } else {
+          "typeArguments: List<String>, "
+        }
 
-        writer.raw(kdoc(summary.doc))
+      writer.raw(kdoc(summary.doc))
+      writer.line(
+        "public fun $functionName(dsl: PtbDsl, ${typeArgumentsParameter}${wrapperParameters.joinToString(", ")}${if (wrapperParameters.isNotEmpty()) ", " else ""}packageId: String = DEFAULT_PACKAGE): Argument.Result ="
+      )
+      writer.indented {
+        val inputArguments =
+          userParameters.mapIndexed { index, parameter ->
+            renderedParameterName(parameter.name, index)
+          }
+        line(
+          "buildMoveCall(dsl = dsl, packageId = packageId, function = Functions.$functionName, inputs = listOf(${inputArguments.joinToString(", ")}), typeArgumentStrings = ${if (summary.typeParameters.isEmpty()) "emptyList()" else "typeArguments"})"
+        )
+      }
+      writer.line()
+
+      if (rawParameters.isNotEmpty()) {
         writer.line(
-          "public fun $functionName(dsl: PtbDsl, ${typeArgumentsParameter}${wrapperParameters.joinToString(", ")}${if (wrapperParameters.isNotEmpty()) ", " else ""}packageId: String = DEFAULT_PACKAGE): Argument.Result ="
+          "public fun $functionName(dsl: PtbDsl, ${typeArgumentsParameter}${rawParameters.joinToString(", ")}${if (rawParameters.isNotEmpty()) ", " else ""}packageId: String = DEFAULT_PACKAGE): Argument.Result ="
         )
         writer.indented {
-          val inputArguments =
+          val wrappedInputs =
             userParameters.mapIndexed { index, parameter ->
-              renderedParameterName(parameter.name, index)
+              "MoveInput.Value(${renderedParameterName(parameter.name, index)})"
             }
           line(
-            "buildMoveCall(dsl = dsl, packageId = packageId, function = Functions.$functionName, inputs = listOf(${inputArguments.joinToString(", ")}), typeArgumentStrings = ${if (summary.typeParameters.isEmpty()) "emptyList()" else "typeArguments"})"
+            "$functionName(dsl = dsl, ${if (summary.typeParameters.isNotEmpty()) "typeArguments = typeArguments, " else ""}${wrappedInputs.joinToString(", ")}${if (wrappedInputs.isNotEmpty()) ", " else ""}packageId = packageId)"
           )
         }
         writer.line()
-
-        if (rawParameters.isNotEmpty()) {
-          writer.line(
-            "public fun $functionName(dsl: PtbDsl, ${typeArgumentsParameter}${rawParameters.joinToString(", ")}${if (rawParameters.isNotEmpty()) ", " else ""}packageId: String = DEFAULT_PACKAGE): Argument.Result ="
-          )
-          writer.indented {
-            val wrappedInputs =
-              userParameters.mapIndexed { index, parameter ->
-                "MoveInput.Value(${renderedParameterName(parameter.name, index)})"
-              }
-            line(
-              "$functionName(dsl = dsl, ${if (summary.typeParameters.isNotEmpty()) "typeArguments = typeArguments, " else ""}${wrappedInputs.joinToString(", ")}${if (wrappedInputs.isNotEmpty()) ", " else ""}packageId = packageId)"
-            )
-          }
-          writer.line()
-        }
       }
+    }
   }
 
-  private fun shouldGenerateFunction(summary: FunctionSummary): Boolean =
+  private fun shouldGenerateFunction(summary: FunctionSummary): Boolean {
     if (summary.macro) {
-      false
-    } else when (summary.visibility) {
+      return false
+    }
+    return when (summary.visibility) {
       MoveVisibility.PUBLIC -> true
       MoveVisibility.FRIEND, MoveVisibility.PACKAGE, MoveVisibility.PRIVATE ->
         when (config.privateFunctions) {
@@ -225,6 +236,7 @@ class ModuleRenderer(
           PrivateFunctionMode.ALL -> true
         }
     }
+  }
 
   private fun parameterSource(type: MoveType): GeneratedParameterSource {
     val unwrapped =

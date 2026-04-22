@@ -2,8 +2,6 @@
 
 Kotlin/Native Move client code generation for Sui package summaries.
 
-The tool is modeled after Mysten's TypeScript generator, but it emits Kotlin source that targets the `ksui` PTB APIs. The generated surface is intentionally small:
-
 - one Kotlin file per Move module
 - typed module/type/function descriptors
 - `PtbDsl` wrappers for Move calls
@@ -130,7 +128,7 @@ suiCodegen {
 }
 
 dependencies {
-  implementation("xyz.mcxross.ksui:ksui-jvm:<ksui-version>")
+  implementation("xyz.mcxross.ksui:ksui-core-jvm:<ksui-version>")
   implementation("xyz.mcxross.bcs:bcs:<bcs-version>")
 }
 ```
@@ -158,7 +156,7 @@ kotlin {
 
   sourceSets {
     commonMain.dependencies {
-      implementation("xyz.mcxross.ksui:ksui:<ksui-version>")
+      implementation("xyz.mcxross.ksui:ksui-core:<ksui-version>")
       implementation("xyz.mcxross.bcs:bcs:<bcs-version>")
     }
   }
@@ -182,7 +180,7 @@ build/generated/source/suiCodegen/commonMain/kotlin
 
 ### Notes
 
-- The generated sources import `ksui` and `bcs`, so consuming projects need both dependencies.
+- The generated sources import `ksui-core` and `bcs`, so consuming projects need both dependencies.
 - If you are using the local SDK from `~/dev/ksui`, publish that SDK to `mavenLocal()` first or include it as a composite build.
 - The plugin exposes a `generateSuiCodegen` task if you want to run generation explicitly.
 

@@ -7,12 +7,12 @@ object RuntimeSupport {
 
     import xyz.mcxross.bcs.Bcs
     import xyz.mcxross.bcs.stream.BcsDataOutputBuffer
-    import xyz.mcxross.ksui.model.AccountAddress
-    import xyz.mcxross.ksui.model.StructTag
-    import xyz.mcxross.ksui.model.TypeTag
-    import xyz.mcxross.ksui.ptb.Argument
-    import xyz.mcxross.ksui.ptb.PtbDsl
-    import xyz.mcxross.ksui.ptb.ProgrammableTransactionBuilder
+    import xyz.mcxross.ksui.core.model.AccountAddress
+    import xyz.mcxross.ksui.core.model.StructTag
+    import xyz.mcxross.ksui.core.model.TypeTag
+    import xyz.mcxross.ksui.core.ptb.Argument
+    import xyz.mcxross.ksui.core.ptb.PtbDsl
+    import xyz.mcxross.ksui.core.ptb.ProgrammableTransactionBuilder
 
     public sealed interface MoveInput<out T> {
       public data class Value<T>(public val value: T) : MoveInput<T>

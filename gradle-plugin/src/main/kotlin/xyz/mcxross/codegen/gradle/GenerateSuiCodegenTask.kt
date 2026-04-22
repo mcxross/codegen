@@ -20,34 +20,34 @@ import xyz.mcxross.codegen.PrivateFunctionMode
 
 @CacheableTask
 abstract class GenerateSuiCodegenTask : DefaultTask() {
-  @get:Input
+   @get:Input
   abstract val basePackage: Property<String>
 
-  @get:Input
+   @get:Input
   abstract val prune: Property<Boolean>
 
-  @get:Input
+   @get:Input
   abstract val privateFunctions: Property<PrivateFunctionMode>
 
-  @get:Input
+   @get:Input
   abstract val packages: ListProperty<TaskPackageConfig>
 
-  @get:InputFiles
-  @get:PathSensitive(PathSensitivity.RELATIVE)
+   @get:InputFiles
+   @get:PathSensitive(PathSensitivity.RELATIVE)
   abstract val packageRoots: ConfigurableFileCollection
 
-  @get:OutputDirectory
+   @get:OutputDirectory
   abstract val outputDir: DirectoryProperty
 
-  @get:Inject
+   @get:Inject
   protected abstract val fileSystemOperations: FileSystemOperations
 
   init {
     group = "code generation"
     description = "Generates Kotlin clients from Sui Move package summaries."
-  }
+     }
 
-  @TaskAction
+   @TaskAction
   fun generateSources() {
     val resolvedPackages = packages.get()
     require(resolvedPackages.isNotEmpty()) { "Configure at least one suiCodegen package" }
@@ -55,14 +55,21 @@ abstract class GenerateSuiCodegenTask : DefaultTask() {
     val generatedDir = outputDir.get()
     fileSystemOperations.delete { spec -> spec.delete(generatedDir) }
 
-    Generator().generate(
-      CodegenConfig(
+    val config = CodegenConfig(
         outputDir = generatedDir.asFile.absolutePath,
         basePackage = basePackage.get(),
         prune = prune.get(),
         privateFunctions = privateFunctions.get(),
         packages = resolvedPackages.map(TaskPackageConfig::toPackageConfig),
-      )
-    )
-  }
+
+        )
+
+    logProgress("Starting code generation for ${resolvedPackages.size} package(s)")
+    Generator().generate(config)
+    logProgress("Code generation complete")
+     }
+
+  private fun logProgress(message: String) {
+    logger.lifecycle(message)
+     }
 }
