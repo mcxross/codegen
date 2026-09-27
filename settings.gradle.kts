@@ -1,4 +1,5 @@
 pluginManagement {
+  includeBuild("build-logic")
   repositories {
     gradlePluginPortal()
     mavenCentral()
@@ -12,9 +13,27 @@ dependencyResolutionManagement {
   repositories {
     mavenLocal()
     mavenCentral()
+    maven {
+      name = "KsuiSnapshots"
+      url = uri("https://central.sonatype.com/repository/maven-snapshots/")
+      content { includeGroup("xyz.mcxross.ksui") }
+      mavenContent { snapshotsOnly() }
+    }
   }
 }
 
 rootProject.name = "codegen"
 
-include(":gradle-plugin")
+include(
+  ":codegen-core",
+  ":codegen-move",
+  ":codegen-sui",
+  ":codegen-aptos",
+  ":runtime-sui",
+  ":runtime-aptos",
+  ":codegen-cli",
+  ":consumer-fixture",
+  ":gradle-plugin",
+)
+
+project(":consumer-fixture").projectDir = file("test-fixtures/consumer")

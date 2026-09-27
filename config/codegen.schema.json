@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mcxross/sui-kotlin-codegen/blob/main/config/codegen.schema.json",
+  "title": "Move Kotlin codegen configuration v1",
+  "type": "object",
+  "required": ["schemaVersion", "output", "chains"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "output": {
+      "type": "object",
+      "required": ["kotlin"],
+      "additionalProperties": false,
+      "properties": {
+        "directory": { "type": "string", "minLength": 1 },
+        "kotlin": {
+          "type": "object",
+          "required": ["basePackage"],
+          "additionalProperties": false,
+          "properties": {
+            "basePackage": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$" }
+          }
+        }
+      }
+    },
+    "chains": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "sui": { "$ref": "#/$defs/sui" },
+        "aptos": { "$ref": "#/$defs/aptos" }
+      },
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$": { "type": "object" }
+      }
+    }
+  },
+  "$defs": {
+    "targetName": { "type": "string", "pattern": "^(?!(?:runtime|support|deps)$)[a-z][a-z0-9_]*$" },
+    "symbols": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" }
+    },
+    "suiOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "privateFunctions": { "enum": ["none", "entry", "all"] },
+        "dependencies": { "enum": ["rootOnly", "all"] }
+      }
+    },
+    "aptosOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "functions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["entry", "view"] }
+        }
+      }
+    },
+    "sui": {
+      "type": "object",
+      "required": ["targets"],
+      "additionalProperties": false,
+      "properties": {
+        "options": { "$ref": "#/$defs/suiOptions" },
+        "targets": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/targetName" },
+          "additionalProperties": { "$ref": "#/$defs/suiTarget" }
+        }
+      }
+    },
+    "suiTarget": {
+      "type": "object",
+      "required": ["input", "packageId"],
+      "additionalProperties": false,
+      "properties": {
+        "input": {
+          "type": "object",
+          "required": ["kind", "path"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["packageSummaries", "exportedSummaries"] },
+            "path": { "type": "string", "minLength": 1 }
+          }
+        },
+        "packageId": { "type": "string", "minLength": 1 },
+        "packageName": { "type": "string", "minLength": 1 },
+        "modules": { "type": "array", "items": { "type": "string" } },
+        "options": { "$ref": "#/$defs/suiOptions" },
+        "kotlin": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "symbols": { "$ref": "#/$defs/symbols" } }
+        }
+      }
+    },
+    "aptos": {
+      "type": "object",
+      "required": ["targets"],
+      "additionalProperties": false,
+      "properties": {
+        "options": { "$ref": "#/$defs/aptosOptions" },
+        "targets": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/targetName" },
+          "additionalProperties": { "$ref": "#/$defs/aptosTarget" }
+        }
+      }
+    },
+    "aptosTarget": {
+      "type": "object",
+      "required": ["input"],
+      "additionalProperties": false,
+      "properties": {
+        "input": {
+          "type": "object",
+          "required": ["kind", "path"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["moduleAbi", "moduleAbiDirectory"] },
+            "path": { "type": "string", "minLength": 1 }
+          }
+        },
+        "options": { "$ref": "#/$defs/aptosOptions" },
+        "kotlin": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "symbols": { "$ref": "#/$defs/symbols" } }
+        }
+      }
+    }
+  }
+}

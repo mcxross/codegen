@@ -1,0 +1,19 @@
+[versions]
+codegen = "0.1.0"
+kotlin = "2.4.20"
+okio = "3.12.0"
+serialization = "1.9.0"
+kaptos = "1.0.0"
+ksui = "2.2.8-SNAPSHOT"
+bcs = "0.1.3"
+
+[libraries]
+okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+kaptos = { module = "xyz.mcxross.kaptos:kaptos", version.ref = "kaptos" }
+bcs = { module = "xyz.mcxross.bcs:bcs", version.ref = "bcs" }
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

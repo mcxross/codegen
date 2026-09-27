@@ -1,0 +1,183 @@
+public final class xyz/mcxross/codegen/aptos/AptosBackend : xyz/mcxross/codegen/core/ChainBackend {
+	public static final field INSTANCE Lxyz/mcxross/codegen/aptos/AptosBackend;
+	public fun getConfigurationSchema ()Lkotlinx/serialization/json/JsonObject;
+	public fun getConfigurationSerializer ()Lkotlinx/serialization/KSerializer;
+	public fun getId ()Lxyz/mcxross/codegen/core/BackendId;
+	public synthetic fun plan (Ljava/lang/Object;Lxyz/mcxross/codegen/core/PlanningContext;)Lxyz/mcxross/codegen/core/PlanningResult;
+	public fun plan (Lxyz/mcxross/codegen/aptos/AptosConfiguration;Lxyz/mcxross/codegen/core/PlanningContext;)Lxyz/mcxross/codegen/core/PlanningResult;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosConfiguration {
+	public static final field Companion Lxyz/mcxross/codegen/aptos/AptosConfiguration$Companion;
+	public fun <init> (Lxyz/mcxross/codegen/aptos/AptosOptions;Ljava/util/Map;)V
+	public synthetic fun <init> (Lxyz/mcxross/codegen/aptos/AptosOptions;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lxyz/mcxross/codegen/aptos/AptosOptions;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Lxyz/mcxross/codegen/aptos/AptosOptions;Ljava/util/Map;)Lxyz/mcxross/codegen/aptos/AptosConfiguration;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/aptos/AptosConfiguration;Lxyz/mcxross/codegen/aptos/AptosOptions;Ljava/util/Map;ILjava/lang/Object;)Lxyz/mcxross/codegen/aptos/AptosConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOptions ()Lxyz/mcxross/codegen/aptos/AptosOptions;
+	public final fun getTargets ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class xyz/mcxross/codegen/aptos/AptosConfiguration$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lxyz/mcxross/codegen/aptos/AptosConfiguration$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lxyz/mcxross/codegen/aptos/AptosConfiguration;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lxyz/mcxross/codegen/aptos/AptosConfiguration;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosFunctionKind : java/lang/Enum {
+	public static final field Companion Lxyz/mcxross/codegen/aptos/AptosFunctionKind$Companion;
+	public static final field ENTRY Lxyz/mcxross/codegen/aptos/AptosFunctionKind;
+	public static final field VIEW Lxyz/mcxross/codegen/aptos/AptosFunctionKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lxyz/mcxross/codegen/aptos/AptosFunctionKind;
+	public static fun values ()[Lxyz/mcxross/codegen/aptos/AptosFunctionKind;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosFunctionKind$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosInput {
+	public static final field Companion Lxyz/mcxross/codegen/aptos/AptosInput$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lxyz/mcxross/codegen/aptos/AptosInput;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/aptos/AptosInput;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/aptos/AptosInput;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class xyz/mcxross/codegen/aptos/AptosInput$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lxyz/mcxross/codegen/aptos/AptosInput$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lxyz/mcxross/codegen/aptos/AptosInput;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lxyz/mcxross/codegen/aptos/AptosInput;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosInput$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosKotlinOptions {
+	public static final field Companion Lxyz/mcxross/codegen/aptos/AptosKotlinOptions$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;Ljava/util/Map;ILjava/lang/Object;)Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSymbols ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class xyz/mcxross/codegen/aptos/AptosKotlinOptions$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lxyz/mcxross/codegen/aptos/AptosKotlinOptions$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosKotlinOptions$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosOptions {
+	public static final field Companion Lxyz/mcxross/codegen/aptos/AptosOptions$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;)V
+	public synthetic fun <init> (Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/Set;)Lxyz/mcxross/codegen/aptos/AptosOptions;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/aptos/AptosOptions;Ljava/util/Set;ILjava/lang/Object;)Lxyz/mcxross/codegen/aptos/AptosOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFunctions ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class xyz/mcxross/codegen/aptos/AptosOptions$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lxyz/mcxross/codegen/aptos/AptosOptions$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lxyz/mcxross/codegen/aptos/AptosOptions;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lxyz/mcxross/codegen/aptos/AptosOptions;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosOptions$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosRequestDslKt {
+	public static final fun aptos (Lxyz/mcxross/codegen/core/CodegenRequestBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosTarget {
+	public static final field Companion Lxyz/mcxross/codegen/aptos/AptosTarget$Companion;
+	public fun <init> (Lxyz/mcxross/codegen/aptos/AptosInput;Lxyz/mcxross/codegen/aptos/AptosOptions;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;)V
+	public synthetic fun <init> (Lxyz/mcxross/codegen/aptos/AptosInput;Lxyz/mcxross/codegen/aptos/AptosOptions;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lxyz/mcxross/codegen/aptos/AptosInput;
+	public final fun component2 ()Lxyz/mcxross/codegen/aptos/AptosOptions;
+	public final fun component3 ()Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;
+	public final fun copy (Lxyz/mcxross/codegen/aptos/AptosInput;Lxyz/mcxross/codegen/aptos/AptosOptions;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;)Lxyz/mcxross/codegen/aptos/AptosTarget;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/aptos/AptosTarget;Lxyz/mcxross/codegen/aptos/AptosInput;Lxyz/mcxross/codegen/aptos/AptosOptions;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;ILjava/lang/Object;)Lxyz/mcxross/codegen/aptos/AptosTarget;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInput ()Lxyz/mcxross/codegen/aptos/AptosInput;
+	public final fun getKotlin ()Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;
+	public final fun getOptions ()Lxyz/mcxross/codegen/aptos/AptosOptions;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class xyz/mcxross/codegen/aptos/AptosTarget$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lxyz/mcxross/codegen/aptos/AptosTarget$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lxyz/mcxross/codegen/aptos/AptosTarget;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lxyz/mcxross/codegen/aptos/AptosTarget;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosTarget$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/aptos/AptosTargetBuilder {
+	public fun <init> ()V
+	public final fun getFunctions ()Ljava/util/Set;
+	public final fun moduleAbi (Ljava/lang/String;)V
+	public final fun moduleAbiDirectory (Ljava/lang/String;)V
+	public final fun setFunctions (Ljava/util/Set;)V
+}
+

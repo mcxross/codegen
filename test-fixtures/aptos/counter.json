@@ -1,0 +1,57 @@
+{
+  "bytecode": "0x00",
+  "abi": {
+    "address": "0x42",
+    "name": "counter",
+    "friends": [],
+    "exposed_functions": [
+      {
+        "name": "create",
+        "visibility": "public",
+        "is_entry": true,
+        "is_view": false,
+        "generic_type_params": [],
+        "params": ["&signer", "u64"],
+        "return": []
+      },
+      {
+        "name": "value",
+        "visibility": "public",
+        "is_entry": false,
+        "is_view": true,
+        "generic_type_params": [],
+        "params": ["address"],
+        "return": ["u64"]
+      },
+      {
+        "name": "batch_set",
+        "visibility": "public",
+        "is_entry": true,
+        "is_view": false,
+        "generic_type_params": [],
+        "params": ["&signer", "vector<u64>", "0x1::option::Option<u8>"],
+        "return": []
+      },
+      {
+        "name": "history",
+        "visibility": "public",
+        "is_entry": false,
+        "is_view": true,
+        "generic_type_params": [],
+        "params": ["address"],
+        "return": ["vector<u64>"]
+      }
+    ],
+    "structs": [
+      {
+        "name": "Counter",
+        "is_native": false,
+        "abilities": ["key"],
+        "generic_type_params": [],
+        "fields": [
+          { "name": "value", "type": "u64" }
+        ]
+      }
+    ]
+  }
+}

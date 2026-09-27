@@ -1,0 +1,11 @@
+public final class xyz/mcxross/codegen/cli/Cli {
+	public fun <init> ()V
+	public fun <init> (Lokio/FileSystem;)V
+	public synthetic fun <init> (Lokio/FileSystem;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun run (Ljava/util/List;)I
+}
+
+public final class xyz/mcxross/codegen/cli/MainKt {
+	public static final fun main ([Ljava/lang/String;)V
+}
+

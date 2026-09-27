@@ -1,0 +1,237 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, macosArm64, macosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <xyz.mcxross.codegen:codegen-move>
+final enum class xyz.mcxross.codegen.move/MoveVisibility : kotlin/Enum<xyz.mcxross.codegen.move/MoveVisibility> { // xyz.mcxross.codegen.move/MoveVisibility|null[0]
+    enum entry FRIEND // xyz.mcxross.codegen.move/MoveVisibility.FRIEND|null[0]
+    enum entry PACKAGE // xyz.mcxross.codegen.move/MoveVisibility.PACKAGE|null[0]
+    enum entry PRIVATE // xyz.mcxross.codegen.move/MoveVisibility.PRIVATE|null[0]
+    enum entry PUBLIC // xyz.mcxross.codegen.move/MoveVisibility.PUBLIC|null[0]
+
+    final val entries // xyz.mcxross.codegen.move/MoveVisibility.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<xyz.mcxross.codegen.move/MoveVisibility> // xyz.mcxross.codegen.move/MoveVisibility.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): xyz.mcxross.codegen.move/MoveVisibility // xyz.mcxross.codegen.move/MoveVisibility.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<xyz.mcxross.codegen.move/MoveVisibility> // xyz.mcxross.codegen.move/MoveVisibility.values|values#static(){}[0]
+
+    final object Companion { // xyz.mcxross.codegen.move/MoveVisibility.Companion|null[0]
+        final fun fromRaw(kotlin/String): xyz.mcxross.codegen.move/MoveVisibility // xyz.mcxross.codegen.move/MoveVisibility.Companion.fromRaw|fromRaw(kotlin.String){}[0]
+    }
+}
+
+sealed interface xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType|null[0]
+    final class Datatype : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.Datatype|null[0]
+        constructor <init>(xyz.mcxross.codegen.move/ModuleId, kotlin/String, kotlin.collections/List<xyz.mcxross.codegen.move/MoveTypeArgument>) // xyz.mcxross.codegen.move/MoveType.Datatype.<init>|<init>(xyz.mcxross.codegen.move.ModuleId;kotlin.String;kotlin.collections.List<xyz.mcxross.codegen.move.MoveTypeArgument>){}[0]
+
+        final val module // xyz.mcxross.codegen.move/MoveType.Datatype.module|{}module[0]
+            final fun <get-module>(): xyz.mcxross.codegen.move/ModuleId // xyz.mcxross.codegen.move/MoveType.Datatype.module.<get-module>|<get-module>(){}[0]
+        final val name // xyz.mcxross.codegen.move/MoveType.Datatype.name|{}name[0]
+            final fun <get-name>(): kotlin/String // xyz.mcxross.codegen.move/MoveType.Datatype.name.<get-name>|<get-name>(){}[0]
+        final val typeArguments // xyz.mcxross.codegen.move/MoveType.Datatype.typeArguments|{}typeArguments[0]
+            final fun <get-typeArguments>(): kotlin.collections/List<xyz.mcxross.codegen.move/MoveTypeArgument> // xyz.mcxross.codegen.move/MoveType.Datatype.typeArguments.<get-typeArguments>|<get-typeArguments>(){}[0]
+
+        final fun component1(): xyz.mcxross.codegen.move/ModuleId // xyz.mcxross.codegen.move/MoveType.Datatype.component1|component1(){}[0]
+        final fun component2(): kotlin/String // xyz.mcxross.codegen.move/MoveType.Datatype.component2|component2(){}[0]
+        final fun component3(): kotlin.collections/List<xyz.mcxross.codegen.move/MoveTypeArgument> // xyz.mcxross.codegen.move/MoveType.Datatype.component3|component3(){}[0]
+        final fun copy(xyz.mcxross.codegen.move/ModuleId = ..., kotlin/String = ..., kotlin.collections/List<xyz.mcxross.codegen.move/MoveTypeArgument> = ...): xyz.mcxross.codegen.move/MoveType.Datatype // xyz.mcxross.codegen.move/MoveType.Datatype.copy|copy(xyz.mcxross.codegen.move.ModuleId;kotlin.String;kotlin.collections.List<xyz.mcxross.codegen.move.MoveTypeArgument>){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.Datatype.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.Datatype.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.Datatype.toString|toString(){}[0]
+    }
+
+    final class Function : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.Function|null[0]
+        constructor <init>(kotlin.collections/List<xyz.mcxross.codegen.move/MoveType>, xyz.mcxross.codegen.move/MoveType) // xyz.mcxross.codegen.move/MoveType.Function.<init>|<init>(kotlin.collections.List<xyz.mcxross.codegen.move.MoveType>;xyz.mcxross.codegen.move.MoveType){}[0]
+
+        final val parameters // xyz.mcxross.codegen.move/MoveType.Function.parameters|{}parameters[0]
+            final fun <get-parameters>(): kotlin.collections/List<xyz.mcxross.codegen.move/MoveType> // xyz.mcxross.codegen.move/MoveType.Function.parameters.<get-parameters>|<get-parameters>(){}[0]
+        final val returns // xyz.mcxross.codegen.move/MoveType.Function.returns|{}returns[0]
+            final fun <get-returns>(): xyz.mcxross.codegen.move/MoveType // xyz.mcxross.codegen.move/MoveType.Function.returns.<get-returns>|<get-returns>(){}[0]
+
+        final fun component1(): kotlin.collections/List<xyz.mcxross.codegen.move/MoveType> // xyz.mcxross.codegen.move/MoveType.Function.component1|component1(){}[0]
+        final fun component2(): xyz.mcxross.codegen.move/MoveType // xyz.mcxross.codegen.move/MoveType.Function.component2|component2(){}[0]
+        final fun copy(kotlin.collections/List<xyz.mcxross.codegen.move/MoveType> = ..., xyz.mcxross.codegen.move/MoveType = ...): xyz.mcxross.codegen.move/MoveType.Function // xyz.mcxross.codegen.move/MoveType.Function.copy|copy(kotlin.collections.List<xyz.mcxross.codegen.move.MoveType>;xyz.mcxross.codegen.move.MoveType){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.Function.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.Function.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.Function.toString|toString(){}[0]
+    }
+
+    final class IndexedTypeParameter : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.IndexedTypeParameter|null[0]
+        constructor <init>(kotlin/Int) // xyz.mcxross.codegen.move/MoveType.IndexedTypeParameter.<init>|<init>(kotlin.Int){}[0]
+
+        final val index // xyz.mcxross.codegen.move/MoveType.IndexedTypeParameter.index|{}index[0]
+            final fun <get-index>(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.IndexedTypeParameter.index.<get-index>|<get-index>(){}[0]
+
+        final fun component1(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.IndexedTypeParameter.component1|component1(){}[0]
+        final fun copy(kotlin/Int = ...): xyz.mcxross.codegen.move/MoveType.IndexedTypeParameter // xyz.mcxross.codegen.move/MoveType.IndexedTypeParameter.copy|copy(kotlin.Int){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.IndexedTypeParameter.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.IndexedTypeParameter.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.IndexedTypeParameter.toString|toString(){}[0]
+    }
+
+    final class NamedTypeParameter : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.NamedTypeParameter|null[0]
+        constructor <init>(kotlin/String) // xyz.mcxross.codegen.move/MoveType.NamedTypeParameter.<init>|<init>(kotlin.String){}[0]
+
+        final val name // xyz.mcxross.codegen.move/MoveType.NamedTypeParameter.name|{}name[0]
+            final fun <get-name>(): kotlin/String // xyz.mcxross.codegen.move/MoveType.NamedTypeParameter.name.<get-name>|<get-name>(){}[0]
+
+        final fun component1(): kotlin/String // xyz.mcxross.codegen.move/MoveType.NamedTypeParameter.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): xyz.mcxross.codegen.move/MoveType.NamedTypeParameter // xyz.mcxross.codegen.move/MoveType.NamedTypeParameter.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.NamedTypeParameter.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.NamedTypeParameter.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.NamedTypeParameter.toString|toString(){}[0]
+    }
+
+    final class Reference : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.Reference|null[0]
+        constructor <init>(kotlin/Boolean, xyz.mcxross.codegen.move/MoveType) // xyz.mcxross.codegen.move/MoveType.Reference.<init>|<init>(kotlin.Boolean;xyz.mcxross.codegen.move.MoveType){}[0]
+
+        final val inner // xyz.mcxross.codegen.move/MoveType.Reference.inner|{}inner[0]
+            final fun <get-inner>(): xyz.mcxross.codegen.move/MoveType // xyz.mcxross.codegen.move/MoveType.Reference.inner.<get-inner>|<get-inner>(){}[0]
+        final val mutable // xyz.mcxross.codegen.move/MoveType.Reference.mutable|{}mutable[0]
+            final fun <get-mutable>(): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.Reference.mutable.<get-mutable>|<get-mutable>(){}[0]
+
+        final fun component1(): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.Reference.component1|component1(){}[0]
+        final fun component2(): xyz.mcxross.codegen.move/MoveType // xyz.mcxross.codegen.move/MoveType.Reference.component2|component2(){}[0]
+        final fun copy(kotlin/Boolean = ..., xyz.mcxross.codegen.move/MoveType = ...): xyz.mcxross.codegen.move/MoveType.Reference // xyz.mcxross.codegen.move/MoveType.Reference.copy|copy(kotlin.Boolean;xyz.mcxross.codegen.move.MoveType){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.Reference.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.Reference.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.Reference.toString|toString(){}[0]
+    }
+
+    final class Tuple : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.Tuple|null[0]
+        constructor <init>(kotlin.collections/List<xyz.mcxross.codegen.move/MoveType>) // xyz.mcxross.codegen.move/MoveType.Tuple.<init>|<init>(kotlin.collections.List<xyz.mcxross.codegen.move.MoveType>){}[0]
+
+        final val elements // xyz.mcxross.codegen.move/MoveType.Tuple.elements|{}elements[0]
+            final fun <get-elements>(): kotlin.collections/List<xyz.mcxross.codegen.move/MoveType> // xyz.mcxross.codegen.move/MoveType.Tuple.elements.<get-elements>|<get-elements>(){}[0]
+
+        final fun component1(): kotlin.collections/List<xyz.mcxross.codegen.move/MoveType> // xyz.mcxross.codegen.move/MoveType.Tuple.component1|component1(){}[0]
+        final fun copy(kotlin.collections/List<xyz.mcxross.codegen.move/MoveType> = ...): xyz.mcxross.codegen.move/MoveType.Tuple // xyz.mcxross.codegen.move/MoveType.Tuple.copy|copy(kotlin.collections.List<xyz.mcxross.codegen.move.MoveType>){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.Tuple.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.Tuple.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.Tuple.toString|toString(){}[0]
+    }
+
+    final class Vector : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.Vector|null[0]
+        constructor <init>(xyz.mcxross.codegen.move/MoveType) // xyz.mcxross.codegen.move/MoveType.Vector.<init>|<init>(xyz.mcxross.codegen.move.MoveType){}[0]
+
+        final val elementType // xyz.mcxross.codegen.move/MoveType.Vector.elementType|{}elementType[0]
+            final fun <get-elementType>(): xyz.mcxross.codegen.move/MoveType // xyz.mcxross.codegen.move/MoveType.Vector.elementType.<get-elementType>|<get-elementType>(){}[0]
+
+        final fun component1(): xyz.mcxross.codegen.move/MoveType // xyz.mcxross.codegen.move/MoveType.Vector.component1|component1(){}[0]
+        final fun copy(xyz.mcxross.codegen.move/MoveType = ...): xyz.mcxross.codegen.move/MoveType.Vector // xyz.mcxross.codegen.move/MoveType.Vector.copy|copy(xyz.mcxross.codegen.move.MoveType){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.Vector.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.Vector.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.Vector.toString|toString(){}[0]
+    }
+
+    final object Address : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.Address|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.Address.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.Address.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.Address.toString|toString(){}[0]
+    }
+
+    final object Bool : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.Bool|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.Bool.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.Bool.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.Bool.toString|toString(){}[0]
+    }
+
+    final object Placeholder : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.Placeholder|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.Placeholder.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.Placeholder.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.Placeholder.toString|toString(){}[0]
+    }
+
+    final object Signer : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.Signer|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.Signer.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.Signer.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.Signer.toString|toString(){}[0]
+    }
+
+    final object U128 : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.U128|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.U128.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.U128.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.U128.toString|toString(){}[0]
+    }
+
+    final object U16 : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.U16|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.U16.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.U16.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.U16.toString|toString(){}[0]
+    }
+
+    final object U256 : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.U256|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.U256.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.U256.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.U256.toString|toString(){}[0]
+    }
+
+    final object U32 : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.U32|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.U32.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.U32.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.U32.toString|toString(){}[0]
+    }
+
+    final object U64 : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.U64|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.U64.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.U64.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.U64.toString|toString(){}[0]
+    }
+
+    final object U8 : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.U8|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.U8.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.U8.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.U8.toString|toString(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.move/DatatypeParameter { // xyz.mcxross.codegen.move/DatatypeParameter|null[0]
+    constructor <init>(kotlin/Boolean, kotlin/String?) // xyz.mcxross.codegen.move/DatatypeParameter.<init>|<init>(kotlin.Boolean;kotlin.String?){}[0]
+
+    final val name // xyz.mcxross.codegen.move/DatatypeParameter.name|{}name[0]
+        final fun <get-name>(): kotlin/String? // xyz.mcxross.codegen.move/DatatypeParameter.name.<get-name>|<get-name>(){}[0]
+    final val phantom // xyz.mcxross.codegen.move/DatatypeParameter.phantom|{}phantom[0]
+        final fun <get-phantom>(): kotlin/Boolean // xyz.mcxross.codegen.move/DatatypeParameter.phantom.<get-phantom>|<get-phantom>(){}[0]
+
+    final fun component1(): kotlin/Boolean // xyz.mcxross.codegen.move/DatatypeParameter.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // xyz.mcxross.codegen.move/DatatypeParameter.component2|component2(){}[0]
+    final fun copy(kotlin/Boolean = ..., kotlin/String? = ...): xyz.mcxross.codegen.move/DatatypeParameter // xyz.mcxross.codegen.move/DatatypeParameter.copy|copy(kotlin.Boolean;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/DatatypeParameter.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/DatatypeParameter.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.move/DatatypeParameter.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.move/ModuleId { // xyz.mcxross.codegen.move/ModuleId|null[0]
+    constructor <init>(kotlin/String, kotlin/String) // xyz.mcxross.codegen.move/ModuleId.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val address // xyz.mcxross.codegen.move/ModuleId.address|{}address[0]
+        final fun <get-address>(): kotlin/String // xyz.mcxross.codegen.move/ModuleId.address.<get-address>|<get-address>(){}[0]
+    final val name // xyz.mcxross.codegen.move/ModuleId.name|{}name[0]
+        final fun <get-name>(): kotlin/String // xyz.mcxross.codegen.move/ModuleId.name.<get-name>|<get-name>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.move/ModuleId.component1|component1(){}[0]
+    final fun component2(): kotlin/String // xyz.mcxross.codegen.move/ModuleId.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): xyz.mcxross.codegen.move/ModuleId // xyz.mcxross.codegen.move/ModuleId.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/ModuleId.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/ModuleId.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.move/ModuleId.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.move/MoveTypeArgument { // xyz.mcxross.codegen.move/MoveTypeArgument|null[0]
+    constructor <init>(kotlin/Boolean, xyz.mcxross.codegen.move/MoveType) // xyz.mcxross.codegen.move/MoveTypeArgument.<init>|<init>(kotlin.Boolean;xyz.mcxross.codegen.move.MoveType){}[0]
+
+    final val argument // xyz.mcxross.codegen.move/MoveTypeArgument.argument|{}argument[0]
+        final fun <get-argument>(): xyz.mcxross.codegen.move/MoveType // xyz.mcxross.codegen.move/MoveTypeArgument.argument.<get-argument>|<get-argument>(){}[0]
+    final val phantom // xyz.mcxross.codegen.move/MoveTypeArgument.phantom|{}phantom[0]
+        final fun <get-phantom>(): kotlin/Boolean // xyz.mcxross.codegen.move/MoveTypeArgument.phantom.<get-phantom>|<get-phantom>(){}[0]
+
+    final fun component1(): kotlin/Boolean // xyz.mcxross.codegen.move/MoveTypeArgument.component1|component1(){}[0]
+    final fun component2(): xyz.mcxross.codegen.move/MoveType // xyz.mcxross.codegen.move/MoveTypeArgument.component2|component2(){}[0]
+    final fun copy(kotlin/Boolean = ..., xyz.mcxross.codegen.move/MoveType = ...): xyz.mcxross.codegen.move/MoveTypeArgument // xyz.mcxross.codegen.move/MoveTypeArgument.copy|copy(kotlin.Boolean;xyz.mcxross.codegen.move.MoveType){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveTypeArgument.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveTypeArgument.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveTypeArgument.toString|toString(){}[0]
+}

@@ -1,6 +1,8 @@
 /build/
 **/build/
 /.gradle/
+**/.gradle/
 /.kotlin/
+**/.kotlin/
 generated/
 /.idea/

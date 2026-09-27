@@ -1,0 +1,102 @@
+public abstract class xyz/mcxross/codegen/gradle/AptosBlock {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun getOptions ()Lxyz/mcxross/codegen/gradle/AptosTargetOptions;
+	public final fun getTargets ()Lorg/gradle/api/NamedDomainObjectContainer;
+	public final fun target (Ljava/lang/String;Lorg/gradle/api/Action;)V
+}
+
+public abstract class xyz/mcxross/codegen/gradle/AptosInputSpec {
+	public fun <init> ()V
+	public abstract fun getDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getKind ()Lorg/gradle/api/provider/Property;
+	public final fun moduleAbi (Lorg/gradle/api/file/RegularFile;)V
+	public final fun moduleAbiDirectory (Lorg/gradle/api/file/Directory;)V
+}
+
+public abstract class xyz/mcxross/codegen/gradle/AptosTargetOptions {
+	public fun <init> ()V
+	public abstract fun getFunctions ()Lorg/gradle/api/provider/SetProperty;
+}
+
+public abstract class xyz/mcxross/codegen/gradle/AptosTargetSpec : org/gradle/api/Named {
+	public fun <init> (Ljava/lang/String;Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun getInput ()Lxyz/mcxross/codegen/gradle/AptosInputSpec;
+	public fun getName ()Ljava/lang/String;
+	public final fun getOptions ()Lxyz/mcxross/codegen/gradle/AptosTargetOptions;
+	public abstract fun getSourceSet ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSymbols ()Lorg/gradle/api/provider/MapProperty;
+}
+
+public abstract class xyz/mcxross/codegen/gradle/CodegenExtension {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun aptos (Lorg/gradle/api/Action;)V
+	public final fun getAptos ()Lxyz/mcxross/codegen/gradle/AptosBlock;
+	public abstract fun getBasePackage ()Lorg/gradle/api/provider/Property;
+	public final fun getSui ()Lxyz/mcxross/codegen/gradle/SuiBlock;
+	public final fun sui (Lorg/gradle/api/Action;)V
+}
+
+public final class xyz/mcxross/codegen/gradle/CodegenPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public abstract class xyz/mcxross/codegen/gradle/GenerateCodegenTargetTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getBackendId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBaseDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getBasePackage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInputKind ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInputPath ()Lorg/gradle/api/provider/Property;
+	public abstract fun getModules ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getOptionsJson ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputRoot ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getPackageId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPackageName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSemanticInputs ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getSymbols ()Lorg/gradle/api/provider/MapProperty;
+	public abstract fun getTargetName ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class xyz/mcxross/codegen/gradle/SuiBlock {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun getOptions ()Lxyz/mcxross/codegen/gradle/SuiTargetOptions;
+	public final fun getTargets ()Lorg/gradle/api/NamedDomainObjectContainer;
+	public final fun target (Ljava/lang/String;Lorg/gradle/api/Action;)V
+}
+
+public abstract class xyz/mcxross/codegen/gradle/SuiInputSpec {
+	public fun <init> ()V
+	public final fun exportedSummaries (Lorg/gradle/api/file/Directory;)V
+	public abstract fun getDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getKind ()Lorg/gradle/api/provider/Property;
+	public final fun packageSummaries (Lorg/gradle/api/file/Directory;)V
+}
+
+public abstract class xyz/mcxross/codegen/gradle/SuiTargetOptions {
+	public fun <init> ()V
+	public abstract fun getDependencies ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPrivateFunctions ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class xyz/mcxross/codegen/gradle/SuiTargetSpec : org/gradle/api/Named {
+	public fun <init> (Ljava/lang/String;Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun getInput ()Lxyz/mcxross/codegen/gradle/SuiInputSpec;
+	public abstract fun getModules ()Lorg/gradle/api/provider/ListProperty;
+	public fun getName ()Ljava/lang/String;
+	public final fun getOptions ()Lxyz/mcxross/codegen/gradle/SuiTargetOptions;
+	public abstract fun getPackageId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPackageName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSourceSet ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSymbols ()Lorg/gradle/api/provider/MapProperty;
+}
+
+public abstract class xyz/mcxross/codegen/gradle/ValidateCodegenOutputsTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getRoots ()Lorg/gradle/api/provider/MapProperty;
+	public final fun validate ()V
+}
+

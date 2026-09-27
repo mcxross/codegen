@@ -1,0 +1,27 @@
+package xyz.mcxross.codegen.aptos
+
+import xyz.mcxross.codegen.core.CodegenDsl
+import xyz.mcxross.codegen.core.CodegenRequestBuilder
+
+@CodegenDsl
+public class AptosTargetBuilder {
+  private var input: AptosInput? = null
+  public var functions: Set<AptosFunctionKind>? = null
+
+  public fun moduleAbi(path: String) { input = AptosInput("moduleAbi", path) }
+  public fun moduleAbiDirectory(path: String) { input = AptosInput("moduleAbiDirectory", path) }
+
+  internal fun build(): AptosTarget = AptosTarget(
+    input = requireNotNull(input) { "Aptos input is required" },
+    options = AptosOptions(functions),
+  )
+}
+
+public fun CodegenRequestBuilder.aptos(name: String, block: AptosTargetBuilder.() -> Unit) {
+  val target = AptosTargetBuilder().apply(block).build()
+  updateBackend(AptosBackend) { previous ->
+    val current = previous ?: AptosConfiguration(targets = emptyMap())
+    require(name !in current.targets) { "Duplicate Aptos target: $name" }
+    current.copy(targets = current.targets + (name to target))
+  }
+}

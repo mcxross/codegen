@@ -1,0 +1,73 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, macosArm64, macosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <xyz.mcxross.codegen:runtime-aptos>
+final class <#A: kotlin/Any?> xyz.mcxross.codegen.runtime.aptos/ViewRequest { // xyz.mcxross.codegen.runtime.aptos/ViewRequest|null[0]
+    constructor <init>(kotlin/String, kotlin.collections/List<xyz.mcxross.kaptos.model/TypeTag>, kotlin.collections/List<xyz.mcxross.kaptos.move/MoveArgument>, kotlin/Function1<xyz.mcxross.kaptos.view/MoveViewResult, #A>) // xyz.mcxross.codegen.runtime.aptos/ViewRequest.<init>|<init>(kotlin.String;kotlin.collections.List<xyz.mcxross.kaptos.model.TypeTag>;kotlin.collections.List<xyz.mcxross.kaptos.move.MoveArgument>;kotlin.Function1<xyz.mcxross.kaptos.view.MoveViewResult,1:0>){}[0]
+
+    final val arguments // xyz.mcxross.codegen.runtime.aptos/ViewRequest.arguments|{}arguments[0]
+        final fun <get-arguments>(): kotlin.collections/List<xyz.mcxross.kaptos.move/MoveArgument> // xyz.mcxross.codegen.runtime.aptos/ViewRequest.arguments.<get-arguments>|<get-arguments>(){}[0]
+    final val function // xyz.mcxross.codegen.runtime.aptos/ViewRequest.function|{}function[0]
+        final fun <get-function>(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/ViewRequest.function.<get-function>|<get-function>(){}[0]
+    final val typeArguments // xyz.mcxross.codegen.runtime.aptos/ViewRequest.typeArguments|{}typeArguments[0]
+        final fun <get-typeArguments>(): kotlin.collections/List<xyz.mcxross.kaptos.model/TypeTag> // xyz.mcxross.codegen.runtime.aptos/ViewRequest.typeArguments.<get-typeArguments>|<get-typeArguments>(){}[0]
+
+    final suspend fun execute(xyz.mcxross.kaptos.view/ViewService): xyz.mcxross.kaptos.model/AptosResult<#A> // xyz.mcxross.codegen.runtime.aptos/ViewRequest.execute|execute(xyz.mcxross.kaptos.view.ViewService){}[0]
+}
+
+final class xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor { // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor|null[0]
+    constructor <init>(kotlin/String, kotlin/String) // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val name // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.name|{}name[0]
+        final fun <get-name>(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.name.<get-name>|<get-name>(){}[0]
+    final val type // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.type|{}type[0]
+        final fun <get-type>(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.type.<get-type>|<get-type>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.component1|component1(){}[0]
+    final fun component2(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor { // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin.collections/List<xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor>) // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.collections.List<xyz.mcxross.codegen.runtime.aptos.AptosFieldDescriptor>){}[0]
+
+    final val address // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.address|{}address[0]
+        final fun <get-address>(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.address.<get-address>|<get-address>(){}[0]
+    final val fields // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.fields|{}fields[0]
+        final fun <get-fields>(): kotlin.collections/List<xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor> // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.fields.<get-fields>|<get-fields>(){}[0]
+    final val module // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.module|{}module[0]
+        final fun <get-module>(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.module.<get-module>|<get-module>(){}[0]
+    final val name // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.name|{}name[0]
+        final fun <get-name>(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.name.<get-name>|<get-name>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.component1|component1(){}[0]
+    final fun component2(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.component2|component2(){}[0]
+    final fun component3(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/List<xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor> // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin.collections/List<xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor> = ...): xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.collections.List<xyz.mcxross.codegen.runtime.aptos.AptosFieldDescriptor>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.runtime.aptos/EntryCall { // xyz.mcxross.codegen.runtime.aptos/EntryCall|null[0]
+    constructor <init>(kotlin/String, kotlin.collections/List<xyz.mcxross.kaptos.model/TypeTag>, kotlin.collections/List<xyz.mcxross.kaptos.move/MoveArgument>, kotlin/Int) // xyz.mcxross.codegen.runtime.aptos/EntryCall.<init>|<init>(kotlin.String;kotlin.collections.List<xyz.mcxross.kaptos.model.TypeTag>;kotlin.collections.List<xyz.mcxross.kaptos.move.MoveArgument>;kotlin.Int){}[0]
+
+    final val arguments // xyz.mcxross.codegen.runtime.aptos/EntryCall.arguments|{}arguments[0]
+        final fun <get-arguments>(): kotlin.collections/List<xyz.mcxross.kaptos.move/MoveArgument> // xyz.mcxross.codegen.runtime.aptos/EntryCall.arguments.<get-arguments>|<get-arguments>(){}[0]
+    final val function // xyz.mcxross.codegen.runtime.aptos/EntryCall.function|{}function[0]
+        final fun <get-function>(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/EntryCall.function.<get-function>|<get-function>(){}[0]
+    final val requiredSigners // xyz.mcxross.codegen.runtime.aptos/EntryCall.requiredSigners|{}requiredSigners[0]
+        final fun <get-requiredSigners>(): kotlin/Int // xyz.mcxross.codegen.runtime.aptos/EntryCall.requiredSigners.<get-requiredSigners>|<get-requiredSigners>(){}[0]
+    final val typeArguments // xyz.mcxross.codegen.runtime.aptos/EntryCall.typeArguments|{}typeArguments[0]
+        final fun <get-typeArguments>(): kotlin.collections/List<xyz.mcxross.kaptos.model/TypeTag> // xyz.mcxross.codegen.runtime.aptos/EntryCall.typeArguments.<get-typeArguments>|<get-typeArguments>(){}[0]
+
+    final fun payload(): xyz.mcxross.kaptos.model/TransactionPayload.EntryFunction // xyz.mcxross.codegen.runtime.aptos/EntryCall.payload|payload(){}[0]
+}

@@ -1,205 +1,140 @@
-# Sui Kotlin Codegen
+# Move Kotlin Codegen
 
-Kotlin/Native Move client code generation for Sui package summaries.
+Generate Kotlin clients for Sui package summaries and Aptos JSON module ABIs. The generator has a shared planning and output engine, with separate chain backends and compiled runtime libraries. Configuration uses schema version 1.
 
-- one Kotlin file per Move module
-- typed module/type/function descriptors
-- `PtbDsl` wrappers for Move calls
-- hidden `TxContext` handling
-- auto-injection for well-known objects like `Clock`
-- private function filtering with `none | entry | all`
+## Modules
 
-The repo now ships three distribution surfaces:
+- `codegen-core`: configuration, backend registry, planning, diagnostics, and owned output writing
+- `codegen-move`: shared Move type and identity model
+- `codegen-sui` and `codegen-aptos`: chain-specific input adapters and source renderers
+- `runtime-sui` and `runtime-aptos`: compiled APIs used by generated clients
+- `codegen-cli`: JVM and native command-line frontend
+- `gradle-plugin`: one generation task per configured target
 
-- a standalone native CLI
-- a JVM/Kotlin Multiplatform generator library
-- a Gradle plugin for Kotlin JVM and Kotlin Multiplatform projects
+The runtime artifacts depend on their respective SDKs. Generator modules do not appear in a generated client's runtime dependency graph.
 
-## Build
+An additional backend implements `ChainBackend<C>` with a typed serializer and returns a `PlanningResult`; it does not write files. Register it in the CLI composition root and add a Gradle DSL/task adapter if that frontend should expose it. Native CLI backends are linked at build time. The core engine and existing backends need no chain-specific changes.
 
-```bash
-./gradlew jvmTest
-./gradlew :gradle-plugin:test
-./gradlew linkDebugExecutableMacosArm64
-```
+[Backend authoring guidance](docs/backend-authoring.md) covers registration, diagnostics, Gradle inputs, runtime requirements, and version changes.
 
-On Apple Silicon, the native binary lands at:
-
-```text
-build/bin/macosArm64/debugExecutable/sui-kotlin-codegen.kexe
-```
-
-## Publish Locally
-
-Publish the library and Gradle plugin into `mavenLocal()`:
+## Build and verify
 
 ```bash
-./gradlew publishToMavenLocal
+./gradlew check
+./gradlew :consumer-fixture:compileKotlinJvm :consumer-fixture:compileKotlinMacosArm64
+./gradlew :codegen-cli:linkDebugExecutableMacosArm64
 ```
 
-That publishes:
+`codegen-cli/build/bin/macosArm64/debugExecutable/codegen.kexe` is the Apple Silicon executable. The library modules also declare JVM, macOS x64, iOS arm64, and iOS simulator arm64 variants. Native executables are linked for the build host.
 
-- the multiplatform core library as `xyz.mcxross.codegen:sui-kotlin-codegen:0.1.0`
-- the JVM library variant as `xyz.mcxross.codegen:sui-kotlin-codegen-jvm:0.1.0`
-- the Gradle plugin implementation as `xyz.mcxross.codegen:sui-kotlin-codegen-gradle-plugin:0.1.0`
-- the Gradle plugin with id `xyz.mcxross.codegen`
+## Configuration and CLI
 
-## Config
-
-Create `sui-codegen.json`:
+Create `codegen.json` (or pass another path with `--config`). Paths in JSON are relative to the config file. [The sample configuration](codegen.sample.json) generates both chains; [the JSON Schema](config/codegen.schema.json) describes the built-in configuration fields.
 
 ```json
 {
-  "outputDir": "./generated",
-  "basePackage": "com.acme.generated",
-  "prune": true,
-  "privateFunctions": "entry",
-  "packages": [
-    {
-      "package": "@local-pkg/counter",
-      "path": "./move/counter"
+  "schemaVersion": 1,
+  "output": {
+    "directory": "./generated",
+    "kotlin": { "basePackage": "com.acme.generated" }
+  },
+  "chains": {
+    "sui": {
+      "options": { "privateFunctions": "entry", "dependencies": "rootOnly" },
+      "targets": {
+        "counter": {
+          "input": { "kind": "packageSummaries", "path": "./move/sui/counter" },
+          "packageId": "@local-pkg/counter"
+        }
+      }
+    },
+    "aptos": {
+      "options": { "functions": ["entry", "view"] },
+      "targets": {
+        "counter": {
+          "input": { "kind": "moduleAbi", "path": "./abi/aptos/counter.json" }
+        }
+      }
     }
-  ]
+  }
 }
 ```
 
-`path` can point either to:
-
-- a local Move package root containing `package_summaries/`
-- an exported summary directory containing `root_package_metadata.json`
-
-## Usage
-
-Generate with the native binary:
-
 ```bash
-./build/bin/macosArm64/debugExecutable/sui-kotlin-codegen.kexe generate
+codegen validate --config codegen.json
+codegen generate --config codegen.json --dry-run
+codegen generate --config codegen.json
+codegen generate --config codegen.json --target aptos:counter
+codegen clean --config codegen.json --target aptos:counter
 ```
 
-Or point at another config file:
+The CLI accepts schema version 1 only. `validate` and `--dry-run` run backend planning without writing files. Generation writes each target under `<output.directory>/<backend>/<target>/kotlin` and keeps a manifest of files it owns. `clean` removes files listed in one target's manifest, including when that target is no longer configured, while preserving unrelated files. An unknown field, duplicate JSON key, unknown backend, unsupported input kind, or output conflict fails generation.
 
-```bash
-./build/bin/macosArm64/debugExecutable/sui-kotlin-codegen.kexe generate --config ./sui-codegen.json
-```
+Sui inputs support `packageSummaries` for a local Move package and `exportedSummaries` for an exported summary directory. `dependencies: "rootOnly"` skips dependency modules; `"all"` includes them. Aptos inputs support `moduleAbi` for one JSON ABI, including a REST response with an `abi` wrapper, and `moduleAbiDirectory` for JSON ABI files at one publishing address. Binary `.mv` and script `.abi` files are outside this input contract.
 
-## Gradle Plugin
+A target can override a module object's generated name with `kotlin.symbols`, keyed by canonical `<address>::<module>` identity. For example, `"0x42::counter": "CounterClient"` produces `CounterClient`. Overrides must be valid Kotlin identifiers and cannot collide after case folding. Chain defaults are overridden by target options; option lists replace rather than append.
 
-The Gradle plugin runs the generator in-process and adds the generated sources to the right Kotlin source set automatically:
+## Gradle plugin
 
-- Kotlin/JVM projects -> `main`
-- Kotlin Multiplatform projects -> `commonMain`
+Publish the artifacts locally with `./gradlew publishToMavenLocal`, or use a repository containing the same version. The plugin ID is `xyz.mcxross.codegen`.
 
-### Kotlin/JVM
-
-`settings.gradle.kts`:
+For a local publication, configure the consumer's `settings.gradle.kts`:
 
 ```kotlin
 pluginManagement {
-  repositories {
-    mavenLocal()
-    gradlePluginPortal()
-    mavenCentral()
-  }
+  repositories { mavenLocal(); gradlePluginPortal() }
 }
 
 dependencyResolutionManagement {
   repositories {
     mavenLocal()
     mavenCentral()
-  }
-}
-```
-
-`build.gradle.kts`:
-
-```kotlin
-plugins {
-  kotlin("jvm") version "2.3.0"
-  id("xyz.mcxross.codegen") version "0.1.0"
-}
-
-suiCodegen {
-  basePackage.set("com.acme.generated")
-
-  packageConfig("counter") {
-    packageId.set("@local-pkg/counter")
-    path.set(layout.projectDirectory.dir("move/counter"))
-  }
-}
-
-dependencies {
-  implementation("xyz.mcxross.ksui:ksui-core-jvm:<ksui-version>")
-  implementation("xyz.mcxross.bcs:bcs:<bcs-version>")
-}
-```
-
-Generated sources land in:
-
-```text
-build/generated/source/suiCodegen/main/kotlin
-```
-
-### Kotlin Multiplatform
-
-`build.gradle.kts`:
-
-```kotlin
-plugins {
-  kotlin("multiplatform") version "2.3.0"
-  id("xyz.mcxross.codegen") version "0.1.0"
-}
-
-kotlin {
-  jvm()
-  iosArm64()
-  iosSimulatorArm64()
-
-  sourceSets {
-    commonMain.dependencies {
-      implementation("xyz.mcxross.ksui:ksui-core:<ksui-version>")
-      implementation("xyz.mcxross.bcs:bcs:<bcs-version>")
+    maven("https://central.sonatype.com/repository/maven-snapshots/") {
+      content { includeGroup("xyz.mcxross.ksui") }
+      mavenContent { snapshotsOnly() }
     }
   }
 }
+```
 
-suiCodegen {
+```kotlin
+plugins {
+  kotlin("multiplatform") version "2.4.20"
+  id("xyz.mcxross.codegen") version "0.1.0"
+}
+
+codegen {
   basePackage.set("com.acme.generated")
-
-  packageConfig("counter") {
-    packageId.set("@local-pkg/counter")
-    path.set(layout.projectDirectory.dir("move/counter"))
+  sui {
+    target("counter") {
+      input.packageSummaries(layout.projectDirectory.dir("move/sui/counter"))
+      packageId.set("@local-pkg/counter")
+    }
+  }
+  aptos {
+    target("counter") {
+      input.moduleAbi(layout.projectDirectory.file("abi/aptos/counter.json"))
+    }
   }
 }
 ```
 
-Generated sources land in:
+The plugin registers `generateCodegenSuiCounter`, `generateCodegenAptosCounter`, and aggregate `generateCodegen`. It adds each generated directory to the selected Kotlin source set and adds that chain's runtime dependency. The default source set is `main` for Kotlin/JVM and `commonMain` for Kotlin Multiplatform. Each target has an independent output directory, input snapshot, and cacheable Gradle task.
 
-```text
-build/generated/source/suiCodegen/commonMain/kotlin
-```
+The verified consumer build uses Gradle 8.13, Kotlin 2.4.20, and JVM 17. The TestKit suite covers Kotlin/JVM and Multiplatform plugin application, configuration-cache reuse, and relocated build-cache reuse on that combination.
 
-### Notes
+The plugin exposes only the `codegen` extension. The new CLI accepts only the versioned configuration.
 
-- The generated sources import `ksui-core` and `bcs`, so consuming projects need both dependencies.
-- If you are using the local SDK from `~/dev/ksui`, publish that SDK to `mavenLocal()` first or include it as a composite build.
-- The plugin exposes a `generateSuiCodegen` task if you want to run generation explicitly.
+## Aptos support boundary
 
-## Generated Shape
+Entry functions produce a typed `EntryCall` with a Kaptos payload builder; the caller handles signers, gas, signing, and submission. View functions produce a typed `ViewRequest` executed through a caller-supplied Kaptos `ViewService`.
 
-For a Move module like `counter`, the generator emits a Kotlin object similar to:
+Inputs support `bool`, `u8`, `u16`, `u32`, `u64`, `u128`, `u256`, `address`, vectors, `0x1::string::String`, and `0x1::option::Option<T>` where `T` is supported. A leading `&signer` or `signer` becomes a required signer count, not a payload argument. Views support zero or one return value; their return types support the scalar types above and vectors. Multiple view returns and arbitrary struct encoding or decoding fail with a diagnostic. Struct field descriptors preserve ABI order.
 
-```kotlin
-public object CounterModule {
-  public object Types
-  public object Functions
+## Release updates
 
-  public fun create(dsl: PtbDsl, packageId: String = DEFAULT_PACKAGE): Argument.Result
-  public fun increment(
-    dsl: PtbDsl,
-    counter: MoveInput<String>,
-    packageId: String = DEFAULT_PACKAGE,
-  ): Argument.Result
-}
-```
+Update `gradle/libs.versions.toml` to change the codegen, Kotlin, SDK, serialization, and BCS versions. The build generates the runtime version constant used by both backends and the plugin from the `codegen` catalog value. Run the JVM and native consumer compilation checks before publishing; SDK and compiler changes can alter generated-source compatibility even when the emitted syntax is unchanged.
 
-The `MoveInput<T>` overload keeps PTB composition possible, and the raw overloads keep the common path terse.
+Published modules keep JVM and Klib ABI reference dumps under their `api/` directories. The root `check` task compares them with the current sources. Run `./gradlew updateKotlinAbi` when an intentional API change is ready for review, then inspect the dump diff and rerun `check`. These dumps make upgrades explicit; they do not require retaining old interfaces in this initial hard build.
+
+The pinned Ksui core dependency is currently a snapshot. The build limits [Sonatype's snapshot repository](https://central.sonatype.org/publish/publish-portal-snapshots/) to the Ksui group; consuming projects also need that repository until a compatible release is available. Snapshot contents can change under the same version, so a release should move to an immutable SDK version when one provides the required APIs.

@@ -1,71 +1,56 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
-import org.gradle.api.publish.maven.MavenPublication
+plugins { base }
 
-plugins {
-  kotlin("multiplatform") version "2.3.0"
-  kotlin("plugin.serialization") version "2.3.0"
-  id("maven-publish")
+abstract class CheckDependencyBoundariesTask : org.gradle.api.DefaultTask() {
+  @get:org.gradle.api.tasks.Input
+  abstract val allowed: org.gradle.api.provider.MapProperty<String, List<String>>
+  @get:org.gradle.api.tasks.Input
+  abstract val actual: org.gradle.api.provider.MapProperty<String, List<String>>
+
+  @org.gradle.api.tasks.TaskAction
+  fun checkBoundaries() {
+    for ((module, permitted) in allowed.get()) {
+      val forbidden = actual.get().getValue(module).toSet() - permitted.toSet()
+      check(forbidden.isEmpty()) { "$module has forbidden project dependencies: $forbidden" }
+    }
+  }
 }
 
 group = "xyz.mcxross.codegen"
-version = "0.1.0"
-description = "Sui Move smart contract Kotlin code generator core and CLI"
+version = libs.versions.codegen.get()
+description = "Kotlin code generation for Move contracts"
 
-base { archivesName.set("sui-kotlin-codegen") }
+val permittedDependencies = mapOf(
+  "codegen-core" to emptyList(),
+  "codegen-move" to listOf("codegen-core"),
+  "codegen-sui" to listOf("codegen-core", "codegen-move"),
+  "codegen-aptos" to listOf("codegen-core", "codegen-move"),
+  "runtime-sui" to emptyList(),
+  "runtime-aptos" to emptyList(),
+  "codegen-cli" to listOf("codegen-core", "codegen-sui", "codegen-aptos"),
+  "gradle-plugin" to listOf("codegen-core", "codegen-sui", "codegen-aptos"),
+)
 
-kotlin {
-  jvmToolchain(17)
-
-  jvm {
-    compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
-    testRuns["test"].executionTask.configure { useJUnitPlatform() }
-  }
-
-  val nativeTarget: KotlinNativeTarget =
-    when {
-      System.getProperty("os.name") == "Mac OS X" && System.getProperty("os.arch") == "aarch64" ->
-        macosArm64()
-      System.getProperty("os.name") == "Mac OS X" -> macosX64()
-      System.getProperty("os.name") == "Linux" -> linuxX64()
-      System.getProperty("os.name").startsWith("Windows") -> mingwX64()
-      else -> error("Unsupported host platform for Kotlin/Native")
-    }
-
-  nativeTarget.binaries {
-    executable {
-      baseName = "sui-kotlin-codegen"
-      entryPoint = "xyz.mcxross.codegen.main"
-    }
-  }
-
-  sourceSets {
-    val nativeMain by creating
-
-    commonMain.dependencies {
-      implementation("com.squareup.okio:okio:3.12.0")
-      implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
-    }
-
-    nativeMain.dependsOn(commonMain.get())
-    nativeTarget.compilations["main"].defaultSourceSet.dependsOn(nativeMain)
-
-    commonTest.dependencies { implementation(kotlin("test")) }
-  }
+val checkDependencyBoundaries by tasks.registering(CheckDependencyBoundariesTask::class) {
+  group = "verification"
+  description = "Checks the permitted dependency direction between modules."
+  allowed.set(permittedDependencies)
 }
 
-publishing {
-  publications.withType<MavenPublication>().configureEach {
-    artifactId =
-      when (name) {
-        "kotlinMultiplatform" -> "sui-kotlin-codegen"
-        else -> "sui-kotlin-codegen-$name"
+gradle.projectsEvaluated {
+  val dependenciesByModule = permittedDependencies.keys.associateWith { module ->
+    project(":$module").configurations
+      .filter { it.name.endsWith("Implementation") || it.name.endsWith("Api") || it.name in setOf("implementation", "api") }
+      .flatMap { configuration ->
+        configuration.dependencies.withType(org.gradle.api.artifacts.ProjectDependency::class.java)
+          .map { dependency -> dependency.path.substringAfterLast(':') }
       }
-
-    pom {
-      name.set("Sui Kotlin Codegen")
-      description.set(project.description)
-      url.set("https://github.com/mcxross/sui-kotlin-codegen")
-    }
+      .distinct()
   }
+  checkDependencyBoundaries.configure { actual.set(dependenciesByModule) }
+}
+
+tasks.named("check") {
+  dependsOn(checkDependencyBoundaries)
+  dependsOn(permittedDependencies.keys.map { ":$it:check" })
+  dependsOn(":consumer-fixture:check")
 }

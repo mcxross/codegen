@@ -1,0 +1,318 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, macosArm64, macosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <xyz.mcxross.codegen:codegen-core>
+open annotation class xyz.mcxross.codegen.core/CodegenDsl : kotlin/Annotation { // xyz.mcxross.codegen.core/CodegenDsl|null[0]
+    constructor <init>() // xyz.mcxross.codegen.core/CodegenDsl.<init>|<init>(){}[0]
+}
+
+abstract interface <#A: kotlin/Any> xyz.mcxross.codegen.core/ChainBackend { // xyz.mcxross.codegen.core/ChainBackend|null[0]
+    abstract val configurationSerializer // xyz.mcxross.codegen.core/ChainBackend.configurationSerializer|{}configurationSerializer[0]
+        abstract fun <get-configurationSerializer>(): kotlinx.serialization/KSerializer<#A> // xyz.mcxross.codegen.core/ChainBackend.configurationSerializer.<get-configurationSerializer>|<get-configurationSerializer>(){}[0]
+    abstract val id // xyz.mcxross.codegen.core/ChainBackend.id|{}id[0]
+        abstract fun <get-id>(): xyz.mcxross.codegen.core/BackendId // xyz.mcxross.codegen.core/ChainBackend.id.<get-id>|<get-id>(){}[0]
+    open val configurationSchema // xyz.mcxross.codegen.core/ChainBackend.configurationSchema|{}configurationSchema[0]
+        open fun <get-configurationSchema>(): kotlinx.serialization.json/JsonObject? // xyz.mcxross.codegen.core/ChainBackend.configurationSchema.<get-configurationSchema>|<get-configurationSchema>(){}[0]
+
+    abstract fun plan(#A, xyz.mcxross.codegen.core/PlanningContext): xyz.mcxross.codegen.core/PlanningResult // xyz.mcxross.codegen.core/ChainBackend.plan|plan(1:0;xyz.mcxross.codegen.core.PlanningContext){}[0]
+}
+
+final class xyz.mcxross.codegen.core/BackendId { // xyz.mcxross.codegen.core/BackendId|null[0]
+    constructor <init>(kotlin/String) // xyz.mcxross.codegen.core/BackendId.<init>|<init>(kotlin.String){}[0]
+
+    final val value // xyz.mcxross.codegen.core/BackendId.value|{}value[0]
+        final fun <get-value>(): kotlin/String // xyz.mcxross.codegen.core/BackendId.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.core/BackendId.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): xyz.mcxross.codegen.core/BackendId // xyz.mcxross.codegen.core/BackendId.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/BackendId.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/BackendId.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/BackendId.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.core/BackendRegistry { // xyz.mcxross.codegen.core/BackendRegistry|null[0]
+    constructor <init>() // xyz.mcxross.codegen.core/BackendRegistry.<init>|<init>(){}[0]
+
+    final fun <#A1: kotlin/Any> register(xyz.mcxross.codegen.core/ChainBackend<#A1>) // xyz.mcxross.codegen.core/BackendRegistry.register|register(xyz.mcxross.codegen.core.ChainBackend<0:0>){0§<kotlin.Any>}[0]
+    final fun configurationSchemas(): kotlin.collections/Map<xyz.mcxross.codegen.core/BackendId, kotlinx.serialization.json/JsonObject> // xyz.mcxross.codegen.core/BackendRegistry.configurationSchemas|configurationSchemas(){}[0]
+}
+
+final class xyz.mcxross.codegen.core/CleanResult { // xyz.mcxross.codegen.core/CleanResult|null[0]
+    constructor <init>(kotlin/Boolean, kotlin.collections/List<xyz.mcxross.codegen.core/Diagnostic> = ...) // xyz.mcxross.codegen.core/CleanResult.<init>|<init>(kotlin.Boolean;kotlin.collections.List<xyz.mcxross.codegen.core.Diagnostic>){}[0]
+
+    final val diagnostics // xyz.mcxross.codegen.core/CleanResult.diagnostics|{}diagnostics[0]
+        final fun <get-diagnostics>(): kotlin.collections/List<xyz.mcxross.codegen.core/Diagnostic> // xyz.mcxross.codegen.core/CleanResult.diagnostics.<get-diagnostics>|<get-diagnostics>(){}[0]
+    final val removed // xyz.mcxross.codegen.core/CleanResult.removed|{}removed[0]
+        final fun <get-removed>(): kotlin/Boolean // xyz.mcxross.codegen.core/CleanResult.removed.<get-removed>|<get-removed>(){}[0]
+
+    final fun component1(): kotlin/Boolean // xyz.mcxross.codegen.core/CleanResult.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<xyz.mcxross.codegen.core/Diagnostic> // xyz.mcxross.codegen.core/CleanResult.component2|component2(){}[0]
+    final fun copy(kotlin/Boolean = ..., kotlin.collections/List<xyz.mcxross.codegen.core/Diagnostic> = ...): xyz.mcxross.codegen.core/CleanResult // xyz.mcxross.codegen.core/CleanResult.copy|copy(kotlin.Boolean;kotlin.collections.List<xyz.mcxross.codegen.core.Diagnostic>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/CleanResult.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/CleanResult.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/CleanResult.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.core/CodeGenerator { // xyz.mcxross.codegen.core/CodeGenerator|null[0]
+    constructor <init>(xyz.mcxross.codegen.core/BackendRegistry, okio/FileSystem = ...) // xyz.mcxross.codegen.core/CodeGenerator.<init>|<init>(xyz.mcxross.codegen.core.BackendRegistry;okio.FileSystem){}[0]
+
+    final fun clean(kotlin/String, okio/Path, xyz.mcxross.codegen.core/BackendId, xyz.mcxross.codegen.core/TargetName): xyz.mcxross.codegen.core/CleanResult // xyz.mcxross.codegen.core/CodeGenerator.clean|clean(kotlin.String;okio.Path;xyz.mcxross.codegen.core.BackendId;xyz.mcxross.codegen.core.TargetName){}[0]
+    final fun generate(kotlin/String, okio/Path, kotlin/String? = ...): xyz.mcxross.codegen.core/PlanningResult // xyz.mcxross.codegen.core/CodeGenerator.generate|generate(kotlin.String;okio.Path;kotlin.String?){}[0]
+    final fun plan(kotlin/String, okio/Path): xyz.mcxross.codegen.core/PlanningResult // xyz.mcxross.codegen.core/CodeGenerator.plan|plan(kotlin.String;okio.Path){}[0]
+}
+
+final class xyz.mcxross.codegen.core/CodegenDocument { // xyz.mcxross.codegen.core/CodegenDocument|null[0]
+    constructor <init>(kotlin/Int, xyz.mcxross.codegen.core/OutputConfiguration, kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonObject>) // xyz.mcxross.codegen.core/CodegenDocument.<init>|<init>(kotlin.Int;xyz.mcxross.codegen.core.OutputConfiguration;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonObject>){}[0]
+
+    final val chains // xyz.mcxross.codegen.core/CodegenDocument.chains|{}chains[0]
+        final fun <get-chains>(): kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonObject> // xyz.mcxross.codegen.core/CodegenDocument.chains.<get-chains>|<get-chains>(){}[0]
+    final val output // xyz.mcxross.codegen.core/CodegenDocument.output|{}output[0]
+        final fun <get-output>(): xyz.mcxross.codegen.core/OutputConfiguration // xyz.mcxross.codegen.core/CodegenDocument.output.<get-output>|<get-output>(){}[0]
+    final val schemaVersion // xyz.mcxross.codegen.core/CodegenDocument.schemaVersion|{}schemaVersion[0]
+        final fun <get-schemaVersion>(): kotlin/Int // xyz.mcxross.codegen.core/CodegenDocument.schemaVersion.<get-schemaVersion>|<get-schemaVersion>(){}[0]
+
+    final fun component1(): kotlin/Int // xyz.mcxross.codegen.core/CodegenDocument.component1|component1(){}[0]
+    final fun component2(): xyz.mcxross.codegen.core/OutputConfiguration // xyz.mcxross.codegen.core/CodegenDocument.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonObject> // xyz.mcxross.codegen.core/CodegenDocument.component3|component3(){}[0]
+    final fun copy(kotlin/Int = ..., xyz.mcxross.codegen.core/OutputConfiguration = ..., kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonObject> = ...): xyz.mcxross.codegen.core/CodegenDocument // xyz.mcxross.codegen.core/CodegenDocument.copy|copy(kotlin.Int;xyz.mcxross.codegen.core.OutputConfiguration;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonObject>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/CodegenDocument.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/CodegenDocument.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/CodegenDocument.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.core/CodegenDocument> { // xyz.mcxross.codegen.core/CodegenDocument.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.core/CodegenDocument.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.core/CodegenDocument.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.core/CodegenDocument.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.core/CodegenDocument // xyz.mcxross.codegen.core/CodegenDocument.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.core/CodegenDocument) // xyz.mcxross.codegen.core/CodegenDocument.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.core.CodegenDocument){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.core/CodegenDocument.Companion|null[0]
+        final val $childSerializers // xyz.mcxross.codegen.core/CodegenDocument.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.core/CodegenDocument> // xyz.mcxross.codegen.core/CodegenDocument.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.core/CodegenRequest { // xyz.mcxross.codegen.core/CodegenRequest|null[0]
+    final val document // xyz.mcxross.codegen.core/CodegenRequest.document|{}document[0]
+        final fun <get-document>(): xyz.mcxross.codegen.core/CodegenDocument // xyz.mcxross.codegen.core/CodegenRequest.document.<get-document>|<get-document>(){}[0]
+
+    final fun toJson(): kotlin/String // xyz.mcxross.codegen.core/CodegenRequest.toJson|toJson(){}[0]
+}
+
+final class xyz.mcxross.codegen.core/CodegenRequestBuilder { // xyz.mcxross.codegen.core/CodegenRequestBuilder|null[0]
+    constructor <init>() // xyz.mcxross.codegen.core/CodegenRequestBuilder.<init>|<init>(){}[0]
+
+    final fun <#A1: kotlin/Any> backend(xyz.mcxross.codegen.core/ChainBackend<#A1>, #A1) // xyz.mcxross.codegen.core/CodegenRequestBuilder.backend|backend(xyz.mcxross.codegen.core.ChainBackend<0:0>;0:0){0§<kotlin.Any>}[0]
+    final fun <#A1: kotlin/Any> updateBackend(xyz.mcxross.codegen.core/ChainBackend<#A1>, kotlin/Function1<#A1?, #A1>) // xyz.mcxross.codegen.core/CodegenRequestBuilder.updateBackend|updateBackend(xyz.mcxross.codegen.core.ChainBackend<0:0>;kotlin.Function1<0:0?,0:0>){0§<kotlin.Any>}[0]
+    final fun basePackage(kotlin/String) // xyz.mcxross.codegen.core/CodegenRequestBuilder.basePackage|basePackage(kotlin.String){}[0]
+    final fun build(): xyz.mcxross.codegen.core/CodegenRequest // xyz.mcxross.codegen.core/CodegenRequestBuilder.build|build(){}[0]
+    final fun outputDirectory(kotlin/String) // xyz.mcxross.codegen.core/CodegenRequestBuilder.outputDirectory|outputDirectory(kotlin.String){}[0]
+}
+
+final class xyz.mcxross.codegen.core/Diagnostic { // xyz.mcxross.codegen.core/Diagnostic|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ...) // xyz.mcxross.codegen.core/Diagnostic.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?){}[0]
+
+    final val location // xyz.mcxross.codegen.core/Diagnostic.location|{}location[0]
+        final fun <get-location>(): kotlin/String? // xyz.mcxross.codegen.core/Diagnostic.location.<get-location>|<get-location>(){}[0]
+    final val message // xyz.mcxross.codegen.core/Diagnostic.message|{}message[0]
+        final fun <get-message>(): kotlin/String // xyz.mcxross.codegen.core/Diagnostic.message.<get-message>|<get-message>(){}[0]
+    final val target // xyz.mcxross.codegen.core/Diagnostic.target|{}target[0]
+        final fun <get-target>(): kotlin/String? // xyz.mcxross.codegen.core/Diagnostic.target.<get-target>|<get-target>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.core/Diagnostic.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // xyz.mcxross.codegen.core/Diagnostic.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // xyz.mcxross.codegen.core/Diagnostic.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ...): xyz.mcxross.codegen.core/Diagnostic // xyz.mcxross.codegen.core/Diagnostic.copy|copy(kotlin.String;kotlin.String?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/Diagnostic.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/Diagnostic.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/Diagnostic.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.core/GeneratedFile { // xyz.mcxross.codegen.core/GeneratedFile|null[0]
+    constructor <init>(kotlin/String, kotlin/String) // xyz.mcxross.codegen.core/GeneratedFile.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val content // xyz.mcxross.codegen.core/GeneratedFile.content|{}content[0]
+        final fun <get-content>(): kotlin/String // xyz.mcxross.codegen.core/GeneratedFile.content.<get-content>|<get-content>(){}[0]
+    final val relativePath // xyz.mcxross.codegen.core/GeneratedFile.relativePath|{}relativePath[0]
+        final fun <get-relativePath>(): kotlin/String // xyz.mcxross.codegen.core/GeneratedFile.relativePath.<get-relativePath>|<get-relativePath>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.core/GeneratedFile.component1|component1(){}[0]
+    final fun component2(): kotlin/String // xyz.mcxross.codegen.core/GeneratedFile.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): xyz.mcxross.codegen.core/GeneratedFile // xyz.mcxross.codegen.core/GeneratedFile.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/GeneratedFile.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/GeneratedFile.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/GeneratedFile.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.core/KotlinOutput { // xyz.mcxross.codegen.core/KotlinOutput|null[0]
+    constructor <init>(kotlin/String) // xyz.mcxross.codegen.core/KotlinOutput.<init>|<init>(kotlin.String){}[0]
+
+    final val basePackage // xyz.mcxross.codegen.core/KotlinOutput.basePackage|{}basePackage[0]
+        final fun <get-basePackage>(): kotlin/String // xyz.mcxross.codegen.core/KotlinOutput.basePackage.<get-basePackage>|<get-basePackage>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.core/KotlinOutput.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): xyz.mcxross.codegen.core/KotlinOutput // xyz.mcxross.codegen.core/KotlinOutput.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/KotlinOutput.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/KotlinOutput.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/KotlinOutput.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.core/KotlinOutput> { // xyz.mcxross.codegen.core/KotlinOutput.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.core/KotlinOutput.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.core/KotlinOutput.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.core/KotlinOutput.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.core/KotlinOutput // xyz.mcxross.codegen.core/KotlinOutput.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.core/KotlinOutput) // xyz.mcxross.codegen.core/KotlinOutput.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.core.KotlinOutput){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.core/KotlinOutput.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.core/KotlinOutput> // xyz.mcxross.codegen.core/KotlinOutput.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.core/KotlinWriter { // xyz.mcxross.codegen.core/KotlinWriter|null[0]
+    constructor <init>(kotlin/Int = ...) // xyz.mcxross.codegen.core/KotlinWriter.<init>|<init>(kotlin.Int){}[0]
+
+    final fun indented(kotlin/Function1<xyz.mcxross.codegen.core/KotlinWriter, kotlin/Unit>) // xyz.mcxross.codegen.core/KotlinWriter.indented|indented(kotlin.Function1<xyz.mcxross.codegen.core.KotlinWriter,kotlin.Unit>){}[0]
+    final fun line(kotlin/String = ...) // xyz.mcxross.codegen.core/KotlinWriter.line|line(kotlin.String){}[0]
+    final fun raw(kotlin/String) // xyz.mcxross.codegen.core/KotlinWriter.raw|raw(kotlin.String){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/KotlinWriter.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.core/OutputConfiguration { // xyz.mcxross.codegen.core/OutputConfiguration|null[0]
+    constructor <init>(kotlin/String = ..., xyz.mcxross.codegen.core/KotlinOutput) // xyz.mcxross.codegen.core/OutputConfiguration.<init>|<init>(kotlin.String;xyz.mcxross.codegen.core.KotlinOutput){}[0]
+
+    final val directory // xyz.mcxross.codegen.core/OutputConfiguration.directory|{}directory[0]
+        final fun <get-directory>(): kotlin/String // xyz.mcxross.codegen.core/OutputConfiguration.directory.<get-directory>|<get-directory>(){}[0]
+    final val kotlin // xyz.mcxross.codegen.core/OutputConfiguration.kotlin|{}kotlin[0]
+        final fun <get-kotlin>(): xyz.mcxross.codegen.core/KotlinOutput // xyz.mcxross.codegen.core/OutputConfiguration.kotlin.<get-kotlin>|<get-kotlin>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.core/OutputConfiguration.component1|component1(){}[0]
+    final fun component2(): xyz.mcxross.codegen.core/KotlinOutput // xyz.mcxross.codegen.core/OutputConfiguration.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., xyz.mcxross.codegen.core/KotlinOutput = ...): xyz.mcxross.codegen.core/OutputConfiguration // xyz.mcxross.codegen.core/OutputConfiguration.copy|copy(kotlin.String;xyz.mcxross.codegen.core.KotlinOutput){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/OutputConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/OutputConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/OutputConfiguration.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.core/OutputConfiguration> { // xyz.mcxross.codegen.core/OutputConfiguration.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.core/OutputConfiguration.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.core/OutputConfiguration.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.core/OutputConfiguration.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.core/OutputConfiguration // xyz.mcxross.codegen.core/OutputConfiguration.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.core/OutputConfiguration) // xyz.mcxross.codegen.core/OutputConfiguration.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.core.OutputConfiguration){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.core/OutputConfiguration.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.core/OutputConfiguration> // xyz.mcxross.codegen.core/OutputConfiguration.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.core/PlanningContext { // xyz.mcxross.codegen.core/PlanningContext|null[0]
+    constructor <init>(okio/FileSystem, okio/Path, kotlin/String) // xyz.mcxross.codegen.core/PlanningContext.<init>|<init>(okio.FileSystem;okio.Path;kotlin.String){}[0]
+
+    final val baseDirectory // xyz.mcxross.codegen.core/PlanningContext.baseDirectory|{}baseDirectory[0]
+        final fun <get-baseDirectory>(): okio/Path // xyz.mcxross.codegen.core/PlanningContext.baseDirectory.<get-baseDirectory>|<get-baseDirectory>(){}[0]
+    final val basePackage // xyz.mcxross.codegen.core/PlanningContext.basePackage|{}basePackage[0]
+        final fun <get-basePackage>(): kotlin/String // xyz.mcxross.codegen.core/PlanningContext.basePackage.<get-basePackage>|<get-basePackage>(){}[0]
+    final val fileSystem // xyz.mcxross.codegen.core/PlanningContext.fileSystem|{}fileSystem[0]
+        final fun <get-fileSystem>(): okio/FileSystem // xyz.mcxross.codegen.core/PlanningContext.fileSystem.<get-fileSystem>|<get-fileSystem>(){}[0]
+
+    final fun resolve(kotlin/String): okio/Path // xyz.mcxross.codegen.core/PlanningContext.resolve|resolve(kotlin.String){}[0]
+}
+
+final class xyz.mcxross.codegen.core/PlanningResult { // xyz.mcxross.codegen.core/PlanningResult|null[0]
+    constructor <init>(kotlin.collections/List<xyz.mcxross.codegen.core/TargetPlan> = ..., kotlin.collections/List<xyz.mcxross.codegen.core/Diagnostic> = ...) // xyz.mcxross.codegen.core/PlanningResult.<init>|<init>(kotlin.collections.List<xyz.mcxross.codegen.core.TargetPlan>;kotlin.collections.List<xyz.mcxross.codegen.core.Diagnostic>){}[0]
+
+    final val diagnostics // xyz.mcxross.codegen.core/PlanningResult.diagnostics|{}diagnostics[0]
+        final fun <get-diagnostics>(): kotlin.collections/List<xyz.mcxross.codegen.core/Diagnostic> // xyz.mcxross.codegen.core/PlanningResult.diagnostics.<get-diagnostics>|<get-diagnostics>(){}[0]
+    final val targets // xyz.mcxross.codegen.core/PlanningResult.targets|{}targets[0]
+        final fun <get-targets>(): kotlin.collections/List<xyz.mcxross.codegen.core/TargetPlan> // xyz.mcxross.codegen.core/PlanningResult.targets.<get-targets>|<get-targets>(){}[0]
+
+    final fun component1(): kotlin.collections/List<xyz.mcxross.codegen.core/TargetPlan> // xyz.mcxross.codegen.core/PlanningResult.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<xyz.mcxross.codegen.core/Diagnostic> // xyz.mcxross.codegen.core/PlanningResult.component2|component2(){}[0]
+    final fun copy(kotlin.collections/List<xyz.mcxross.codegen.core/TargetPlan> = ..., kotlin.collections/List<xyz.mcxross.codegen.core/Diagnostic> = ...): xyz.mcxross.codegen.core/PlanningResult // xyz.mcxross.codegen.core/PlanningResult.copy|copy(kotlin.collections.List<xyz.mcxross.codegen.core.TargetPlan>;kotlin.collections.List<xyz.mcxross.codegen.core.Diagnostic>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/PlanningResult.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/PlanningResult.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/PlanningResult.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.core/RuntimeRequirement { // xyz.mcxross.codegen.core/RuntimeRequirement|null[0]
+    constructor <init>(kotlin/String, kotlin/String) // xyz.mcxross.codegen.core/RuntimeRequirement.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val coordinate // xyz.mcxross.codegen.core/RuntimeRequirement.coordinate|{}coordinate[0]
+        final fun <get-coordinate>(): kotlin/String // xyz.mcxross.codegen.core/RuntimeRequirement.coordinate.<get-coordinate>|<get-coordinate>(){}[0]
+    final val version // xyz.mcxross.codegen.core/RuntimeRequirement.version|{}version[0]
+        final fun <get-version>(): kotlin/String // xyz.mcxross.codegen.core/RuntimeRequirement.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.core/RuntimeRequirement.component1|component1(){}[0]
+    final fun component2(): kotlin/String // xyz.mcxross.codegen.core/RuntimeRequirement.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): xyz.mcxross.codegen.core/RuntimeRequirement // xyz.mcxross.codegen.core/RuntimeRequirement.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/RuntimeRequirement.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/RuntimeRequirement.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/RuntimeRequirement.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.core/TargetName { // xyz.mcxross.codegen.core/TargetName|null[0]
+    constructor <init>(kotlin/String) // xyz.mcxross.codegen.core/TargetName.<init>|<init>(kotlin.String){}[0]
+
+    final val value // xyz.mcxross.codegen.core/TargetName.value|{}value[0]
+        final fun <get-value>(): kotlin/String // xyz.mcxross.codegen.core/TargetName.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.core/TargetName.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): xyz.mcxross.codegen.core/TargetName // xyz.mcxross.codegen.core/TargetName.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/TargetName.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/TargetName.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/TargetName.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.core/TargetPlan { // xyz.mcxross.codegen.core/TargetPlan|null[0]
+    constructor <init>(xyz.mcxross.codegen.core/BackendId, xyz.mcxross.codegen.core/TargetName, kotlin.collections/List<xyz.mcxross.codegen.core/GeneratedFile>, kotlin.collections/List<xyz.mcxross.codegen.core/RuntimeRequirement> = ...) // xyz.mcxross.codegen.core/TargetPlan.<init>|<init>(xyz.mcxross.codegen.core.BackendId;xyz.mcxross.codegen.core.TargetName;kotlin.collections.List<xyz.mcxross.codegen.core.GeneratedFile>;kotlin.collections.List<xyz.mcxross.codegen.core.RuntimeRequirement>){}[0]
+
+    final val backendId // xyz.mcxross.codegen.core/TargetPlan.backendId|{}backendId[0]
+        final fun <get-backendId>(): xyz.mcxross.codegen.core/BackendId // xyz.mcxross.codegen.core/TargetPlan.backendId.<get-backendId>|<get-backendId>(){}[0]
+    final val files // xyz.mcxross.codegen.core/TargetPlan.files|{}files[0]
+        final fun <get-files>(): kotlin.collections/List<xyz.mcxross.codegen.core/GeneratedFile> // xyz.mcxross.codegen.core/TargetPlan.files.<get-files>|<get-files>(){}[0]
+    final val runtimes // xyz.mcxross.codegen.core/TargetPlan.runtimes|{}runtimes[0]
+        final fun <get-runtimes>(): kotlin.collections/List<xyz.mcxross.codegen.core/RuntimeRequirement> // xyz.mcxross.codegen.core/TargetPlan.runtimes.<get-runtimes>|<get-runtimes>(){}[0]
+    final val targetName // xyz.mcxross.codegen.core/TargetPlan.targetName|{}targetName[0]
+        final fun <get-targetName>(): xyz.mcxross.codegen.core/TargetName // xyz.mcxross.codegen.core/TargetPlan.targetName.<get-targetName>|<get-targetName>(){}[0]
+
+    final fun component1(): xyz.mcxross.codegen.core/BackendId // xyz.mcxross.codegen.core/TargetPlan.component1|component1(){}[0]
+    final fun component2(): xyz.mcxross.codegen.core/TargetName // xyz.mcxross.codegen.core/TargetPlan.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/List<xyz.mcxross.codegen.core/GeneratedFile> // xyz.mcxross.codegen.core/TargetPlan.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/List<xyz.mcxross.codegen.core/RuntimeRequirement> // xyz.mcxross.codegen.core/TargetPlan.component4|component4(){}[0]
+    final fun copy(xyz.mcxross.codegen.core/BackendId = ..., xyz.mcxross.codegen.core/TargetName = ..., kotlin.collections/List<xyz.mcxross.codegen.core/GeneratedFile> = ..., kotlin.collections/List<xyz.mcxross.codegen.core/RuntimeRequirement> = ...): xyz.mcxross.codegen.core/TargetPlan // xyz.mcxross.codegen.core/TargetPlan.copy|copy(xyz.mcxross.codegen.core.BackendId;xyz.mcxross.codegen.core.TargetName;kotlin.collections.List<xyz.mcxross.codegen.core.GeneratedFile>;kotlin.collections.List<xyz.mcxross.codegen.core.RuntimeRequirement>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/TargetPlan.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/TargetPlan.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/TargetPlan.toString|toString(){}[0]
+}
+
+final object xyz.mcxross.codegen.core/CodegenSchema { // xyz.mcxross.codegen.core/CodegenSchema|null[0]
+    final const val currentVersion // xyz.mcxross.codegen.core/CodegenSchema.currentVersion|{}currentVersion[0]
+        final fun <get-currentVersion>(): kotlin/Int // xyz.mcxross.codegen.core/CodegenSchema.currentVersion.<get-currentVersion>|<get-currentVersion>(){}[0]
+}
+
+final object xyz.mcxross.codegen.core/CodegenVersion { // xyz.mcxross.codegen.core/CodegenVersion|null[0]
+    final const val value // xyz.mcxross.codegen.core/CodegenVersion.value|{}value[0]
+        final fun <get-value>(): kotlin/String // xyz.mcxross.codegen.core/CodegenVersion.value.<get-value>|<get-value>(){}[0]
+}
+
+final fun (xyz.mcxross.codegen.core/CodeGenerator).xyz.mcxross.codegen.core/generate(xyz.mcxross.codegen.core/CodegenRequest, okio/Path, kotlin/String? = ...): xyz.mcxross.codegen.core/PlanningResult // xyz.mcxross.codegen.core/generate|generate@xyz.mcxross.codegen.core.CodeGenerator(xyz.mcxross.codegen.core.CodegenRequest;okio.Path;kotlin.String?){}[0]
+final fun (xyz.mcxross.codegen.core/CodeGenerator).xyz.mcxross.codegen.core/plan(xyz.mcxross.codegen.core/CodegenRequest, okio/Path): xyz.mcxross.codegen.core/PlanningResult // xyz.mcxross.codegen.core/plan|plan@xyz.mcxross.codegen.core.CodeGenerator(xyz.mcxross.codegen.core.CodegenRequest;okio.Path){}[0]
+final fun xyz.mcxross.codegen.core/codegenRequest(kotlin/Function1<xyz.mcxross.codegen.core/CodegenRequestBuilder, kotlin/Unit>): xyz.mcxross.codegen.core/CodegenRequest // xyz.mcxross.codegen.core/codegenRequest|codegenRequest(kotlin.Function1<xyz.mcxross.codegen.core.CodegenRequestBuilder,kotlin.Unit>){}[0]
+final fun xyz.mcxross.codegen.core/kdoc(kotlin/String?, kotlin/String = ...): kotlin/String // xyz.mcxross.codegen.core/kdoc|kdoc(kotlin.String?;kotlin.String){}[0]
+final fun xyz.mcxross.codegen.core/moduleObjectName(kotlin/String): kotlin/String // xyz.mcxross.codegen.core/moduleObjectName|moduleObjectName(kotlin.String){}[0]
+final fun xyz.mcxross.codegen.core/quote(kotlin/String): kotlin/String // xyz.mcxross.codegen.core/quote|quote(kotlin.String){}[0]
+final fun xyz.mcxross.codegen.core/safeIdentifier(kotlin/String): kotlin/String // xyz.mcxross.codegen.core/safeIdentifier|safeIdentifier(kotlin.String){}[0]
+final fun xyz.mcxross.codegen.core/sanitizePackageSegment(kotlin/String): kotlin/String // xyz.mcxross.codegen.core/sanitizePackageSegment|sanitizePackageSegment(kotlin.String){}[0]
+final fun xyz.mcxross.codegen.core/snakeToCamel(kotlin/String): kotlin/String // xyz.mcxross.codegen.core/snakeToCamel|snakeToCamel(kotlin.String){}[0]
+final fun xyz.mcxross.codegen.core/snakeToPascal(kotlin/String): kotlin/String // xyz.mcxross.codegen.core/snakeToPascal|snakeToPascal(kotlin.String){}[0]
+final fun xyz.mcxross.codegen.core/validateExplicitSymbol(kotlin/String): kotlin/String // xyz.mcxross.codegen.core/validateExplicitSymbol|validateExplicitSymbol(kotlin.String){}[0]

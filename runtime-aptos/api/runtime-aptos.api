@@ -1,0 +1,47 @@
+public final class xyz/mcxross/codegen/runtime/aptos/AptosFieldDescriptor {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lxyz/mcxross/codegen/runtime/aptos/AptosFieldDescriptor;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/aptos/AptosFieldDescriptor;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/aptos/AptosFieldDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/aptos/AptosStructDescriptor {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lxyz/mcxross/codegen/runtime/aptos/AptosStructDescriptor;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/aptos/AptosStructDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/aptos/AptosStructDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddress ()Ljava/lang/String;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getModule ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/aptos/EntryCall {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;I)V
+	public final fun getArguments ()Ljava/util/List;
+	public final fun getFunction ()Ljava/lang/String;
+	public final fun getRequiredSigners ()I
+	public final fun getTypeArguments ()Ljava/util/List;
+	public final fun payload ()Lxyz/mcxross/kaptos/model/TransactionPayload$EntryFunction;
+}
+
+public final class xyz/mcxross/codegen/runtime/aptos/ViewRequest {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/functions/Function1;)V
+	public final fun execute (Lxyz/mcxross/kaptos/view/ViewService;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getArguments ()Ljava/util/List;
+	public final fun getFunction ()Ljava/lang/String;
+	public final fun getTypeArguments ()Ljava/util/List;
+}
+

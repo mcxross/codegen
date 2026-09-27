@@ -2,16 +2,14 @@ import org.gradle.api.publish.maven.MavenPublication
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-  kotlin("jvm")
-  `java-gradle-plugin`
-  `maven-publish`
+  id("codegen.jvm-plugin")
 }
 
 group = rootProject.group
 version = rootProject.version
-description = "Gradle plugin for generating Kotlin clients from Sui Move package summaries"
+description = "Gradle plugin for generating Kotlin clients from Move contracts"
 
-base { archivesName.set("sui-kotlin-codegen-gradle-plugin") }
+base { archivesName.set("codegen-gradle-plugin") }
 
 kotlin {
   jvmToolchain(17)
@@ -21,22 +19,27 @@ kotlin {
 java { withSourcesJar() }
 
 dependencies {
-  implementation(project(":"))
-  compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0")
+  implementation(project(":codegen-core"))
+  implementation(project(":codegen-sui"))
+  implementation(project(":codegen-aptos"))
+  implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:${libs.versions.kotlin.get()}")
 
   testImplementation(kotlin("test"))
   testImplementation(gradleTestKit())
-  testImplementation("org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0")
+  testImplementation("org.jetbrains.kotlin:kotlin-gradle-plugin:${libs.versions.kotlin.get()}")
 }
 
-tasks.test { useJUnitPlatform() }
+tasks.test {
+  useJUnitPlatform()
+  systemProperty("codegen.kotlinVersion", libs.versions.kotlin.get())
+}
 
 gradlePlugin {
   plugins {
-    create("suiCodegen") {
+    create("codegen") {
       id = "xyz.mcxross.codegen"
-      implementationClass = "xyz.mcxross.codegen.gradle.SuiCodegenPlugin"
-      displayName = "Sui Kotlin Codegen"
+      implementationClass = "xyz.mcxross.codegen.gradle.CodegenPlugin"
+      displayName = "Move Kotlin Codegen"
       description = project.description
     }
   }
@@ -45,11 +48,11 @@ gradlePlugin {
 publishing {
   publications.withType<MavenPublication>().configureEach {
     if (name == "pluginMaven") {
-      artifactId = "sui-kotlin-codegen-gradle-plugin"
+      artifactId = "codegen-gradle-plugin"
     }
 
     pom {
-      name.set("Sui Kotlin Codegen Gradle Plugin")
+      name.set("Move Kotlin Codegen Gradle Plugin")
       description.set(project.description)
       url.set("https://github.com/mcxross/sui-kotlin-codegen")
     }

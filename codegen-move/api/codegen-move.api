@@ -1,0 +1,212 @@
+public final class xyz/mcxross/codegen/move/DatatypeParameter {
+	public fun <init> (ZLjava/lang/String;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ZLjava/lang/String;)Lxyz/mcxross/codegen/move/DatatypeParameter;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/move/DatatypeParameter;ZLjava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/move/DatatypeParameter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPhantom ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/ModuleId {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lxyz/mcxross/codegen/move/ModuleId;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/move/ModuleId;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/move/ModuleId;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddress ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class xyz/mcxross/codegen/move/MoveType {
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$Address : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$Address;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$Bool : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$Bool;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$Datatype : xyz/mcxross/codegen/move/MoveType {
+	public fun <init> (Lxyz/mcxross/codegen/move/ModuleId;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Lxyz/mcxross/codegen/move/ModuleId;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Lxyz/mcxross/codegen/move/ModuleId;Ljava/lang/String;Ljava/util/List;)Lxyz/mcxross/codegen/move/MoveType$Datatype;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/move/MoveType$Datatype;Lxyz/mcxross/codegen/move/ModuleId;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lxyz/mcxross/codegen/move/MoveType$Datatype;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getModule ()Lxyz/mcxross/codegen/move/ModuleId;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getTypeArguments ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$Function : xyz/mcxross/codegen/move/MoveType {
+	public fun <init> (Ljava/util/List;Lxyz/mcxross/codegen/move/MoveType;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lxyz/mcxross/codegen/move/MoveType;
+	public final fun copy (Ljava/util/List;Lxyz/mcxross/codegen/move/MoveType;)Lxyz/mcxross/codegen/move/MoveType$Function;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/move/MoveType$Function;Ljava/util/List;Lxyz/mcxross/codegen/move/MoveType;ILjava/lang/Object;)Lxyz/mcxross/codegen/move/MoveType$Function;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getParameters ()Ljava/util/List;
+	public final fun getReturns ()Lxyz/mcxross/codegen/move/MoveType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$IndexedTypeParameter : xyz/mcxross/codegen/move/MoveType {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lxyz/mcxross/codegen/move/MoveType$IndexedTypeParameter;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/move/MoveType$IndexedTypeParameter;IILjava/lang/Object;)Lxyz/mcxross/codegen/move/MoveType$IndexedTypeParameter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$NamedTypeParameter : xyz/mcxross/codegen/move/MoveType {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lxyz/mcxross/codegen/move/MoveType$NamedTypeParameter;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/move/MoveType$NamedTypeParameter;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/move/MoveType$NamedTypeParameter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$Placeholder : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$Placeholder;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$Reference : xyz/mcxross/codegen/move/MoveType {
+	public fun <init> (ZLxyz/mcxross/codegen/move/MoveType;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Lxyz/mcxross/codegen/move/MoveType;
+	public final fun copy (ZLxyz/mcxross/codegen/move/MoveType;)Lxyz/mcxross/codegen/move/MoveType$Reference;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/move/MoveType$Reference;ZLxyz/mcxross/codegen/move/MoveType;ILjava/lang/Object;)Lxyz/mcxross/codegen/move/MoveType$Reference;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInner ()Lxyz/mcxross/codegen/move/MoveType;
+	public final fun getMutable ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$Signer : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$Signer;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$Tuple : xyz/mcxross/codegen/move/MoveType {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lxyz/mcxross/codegen/move/MoveType$Tuple;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/move/MoveType$Tuple;Ljava/util/List;ILjava/lang/Object;)Lxyz/mcxross/codegen/move/MoveType$Tuple;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getElements ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$U128 : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$U128;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$U16 : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$U16;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$U256 : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$U256;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$U32 : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$U32;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$U64 : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$U64;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$U8 : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$U8;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$Vector : xyz/mcxross/codegen/move/MoveType {
+	public fun <init> (Lxyz/mcxross/codegen/move/MoveType;)V
+	public final fun component1 ()Lxyz/mcxross/codegen/move/MoveType;
+	public final fun copy (Lxyz/mcxross/codegen/move/MoveType;)Lxyz/mcxross/codegen/move/MoveType$Vector;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/move/MoveType$Vector;Lxyz/mcxross/codegen/move/MoveType;ILjava/lang/Object;)Lxyz/mcxross/codegen/move/MoveType$Vector;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getElementType ()Lxyz/mcxross/codegen/move/MoveType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveTypeArgument {
+	public fun <init> (ZLxyz/mcxross/codegen/move/MoveType;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Lxyz/mcxross/codegen/move/MoveType;
+	public final fun copy (ZLxyz/mcxross/codegen/move/MoveType;)Lxyz/mcxross/codegen/move/MoveTypeArgument;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/move/MoveTypeArgument;ZLxyz/mcxross/codegen/move/MoveType;ILjava/lang/Object;)Lxyz/mcxross/codegen/move/MoveTypeArgument;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgument ()Lxyz/mcxross/codegen/move/MoveType;
+	public final fun getPhantom ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveVisibility : java/lang/Enum {
+	public static final field Companion Lxyz/mcxross/codegen/move/MoveVisibility$Companion;
+	public static final field FRIEND Lxyz/mcxross/codegen/move/MoveVisibility;
+	public static final field PACKAGE Lxyz/mcxross/codegen/move/MoveVisibility;
+	public static final field PRIVATE Lxyz/mcxross/codegen/move/MoveVisibility;
+	public static final field PUBLIC Lxyz/mcxross/codegen/move/MoveVisibility;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lxyz/mcxross/codegen/move/MoveVisibility;
+	public static fun values ()[Lxyz/mcxross/codegen/move/MoveVisibility;
+}
+
+public final class xyz/mcxross/codegen/move/MoveVisibility$Companion {
+	public final fun fromRaw (Ljava/lang/String;)Lxyz/mcxross/codegen/move/MoveVisibility;
+}
+

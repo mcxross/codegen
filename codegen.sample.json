@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "output": {
+    "directory": "./build/generated-sample",
+    "kotlin": { "basePackage": "com.acme.generated" }
+  },
+  "chains": {
+    "sui": {
+      "options": { "privateFunctions": "entry", "dependencies": "rootOnly" },
+      "targets": {
+        "counter": {
+          "input": { "kind": "packageSummaries", "path": "./test-fixtures/testpkg" },
+          "packageId": "@test/testpkg"
+        }
+      }
+    },
+    "aptos": {
+      "options": { "functions": ["entry", "view"] },
+      "targets": {
+        "counter": {
+          "input": { "kind": "moduleAbi", "path": "./test-fixtures/aptos/counter.json" }
+        }
+      }
+    }
+  }
+}

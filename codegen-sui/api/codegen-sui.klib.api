@@ -1,0 +1,228 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, macosArm64, macosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <xyz.mcxross.codegen:codegen-sui>
+final enum class xyz.mcxross.codegen.sui/PrivateFunctionMode : kotlin/Enum<xyz.mcxross.codegen.sui/PrivateFunctionMode> { // xyz.mcxross.codegen.sui/PrivateFunctionMode|null[0]
+    enum entry ALL // xyz.mcxross.codegen.sui/PrivateFunctionMode.ALL|null[0]
+    enum entry ENTRY // xyz.mcxross.codegen.sui/PrivateFunctionMode.ENTRY|null[0]
+    enum entry NONE // xyz.mcxross.codegen.sui/PrivateFunctionMode.NONE|null[0]
+
+    final val entries // xyz.mcxross.codegen.sui/PrivateFunctionMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<xyz.mcxross.codegen.sui/PrivateFunctionMode> // xyz.mcxross.codegen.sui/PrivateFunctionMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): xyz.mcxross.codegen.sui/PrivateFunctionMode // xyz.mcxross.codegen.sui/PrivateFunctionMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<xyz.mcxross.codegen.sui/PrivateFunctionMode> // xyz.mcxross.codegen.sui/PrivateFunctionMode.values|values#static(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // xyz.mcxross.codegen.sui/PrivateFunctionMode.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.sui/PrivateFunctionMode> // xyz.mcxross.codegen.sui/PrivateFunctionMode.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // xyz.mcxross.codegen.sui/PrivateFunctionMode.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+final enum class xyz.mcxross.codegen.sui/SuiDependencies : kotlin/Enum<xyz.mcxross.codegen.sui/SuiDependencies> { // xyz.mcxross.codegen.sui/SuiDependencies|null[0]
+    enum entry ALL // xyz.mcxross.codegen.sui/SuiDependencies.ALL|null[0]
+    enum entry ROOT_ONLY // xyz.mcxross.codegen.sui/SuiDependencies.ROOT_ONLY|null[0]
+
+    final val entries // xyz.mcxross.codegen.sui/SuiDependencies.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<xyz.mcxross.codegen.sui/SuiDependencies> // xyz.mcxross.codegen.sui/SuiDependencies.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): xyz.mcxross.codegen.sui/SuiDependencies // xyz.mcxross.codegen.sui/SuiDependencies.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<xyz.mcxross.codegen.sui/SuiDependencies> // xyz.mcxross.codegen.sui/SuiDependencies.values|values#static(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // xyz.mcxross.codegen.sui/SuiDependencies.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.sui/SuiDependencies> // xyz.mcxross.codegen.sui/SuiDependencies.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // xyz.mcxross.codegen.sui/SuiDependencies.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.sui/SuiConfiguration { // xyz.mcxross.codegen.sui/SuiConfiguration|null[0]
+    constructor <init>(xyz.mcxross.codegen.sui/SuiOptions = ..., kotlin.collections/Map<kotlin/String, xyz.mcxross.codegen.sui/SuiTarget>) // xyz.mcxross.codegen.sui/SuiConfiguration.<init>|<init>(xyz.mcxross.codegen.sui.SuiOptions;kotlin.collections.Map<kotlin.String,xyz.mcxross.codegen.sui.SuiTarget>){}[0]
+
+    final val options // xyz.mcxross.codegen.sui/SuiConfiguration.options|{}options[0]
+        final fun <get-options>(): xyz.mcxross.codegen.sui/SuiOptions // xyz.mcxross.codegen.sui/SuiConfiguration.options.<get-options>|<get-options>(){}[0]
+    final val targets // xyz.mcxross.codegen.sui/SuiConfiguration.targets|{}targets[0]
+        final fun <get-targets>(): kotlin.collections/Map<kotlin/String, xyz.mcxross.codegen.sui/SuiTarget> // xyz.mcxross.codegen.sui/SuiConfiguration.targets.<get-targets>|<get-targets>(){}[0]
+
+    final fun component1(): xyz.mcxross.codegen.sui/SuiOptions // xyz.mcxross.codegen.sui/SuiConfiguration.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/Map<kotlin/String, xyz.mcxross.codegen.sui/SuiTarget> // xyz.mcxross.codegen.sui/SuiConfiguration.component2|component2(){}[0]
+    final fun copy(xyz.mcxross.codegen.sui/SuiOptions = ..., kotlin.collections/Map<kotlin/String, xyz.mcxross.codegen.sui/SuiTarget> = ...): xyz.mcxross.codegen.sui/SuiConfiguration // xyz.mcxross.codegen.sui/SuiConfiguration.copy|copy(xyz.mcxross.codegen.sui.SuiOptions;kotlin.collections.Map<kotlin.String,xyz.mcxross.codegen.sui.SuiTarget>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.sui/SuiConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.sui/SuiConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.sui/SuiConfiguration.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.sui/SuiConfiguration> { // xyz.mcxross.codegen.sui/SuiConfiguration.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.sui/SuiConfiguration.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.sui/SuiConfiguration.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.sui/SuiConfiguration.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.sui/SuiConfiguration // xyz.mcxross.codegen.sui/SuiConfiguration.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.sui/SuiConfiguration) // xyz.mcxross.codegen.sui/SuiConfiguration.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.sui.SuiConfiguration){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.sui/SuiConfiguration.Companion|null[0]
+        final val $childSerializers // xyz.mcxross.codegen.sui/SuiConfiguration.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.sui/SuiConfiguration> // xyz.mcxross.codegen.sui/SuiConfiguration.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.sui/SuiInput { // xyz.mcxross.codegen.sui/SuiInput|null[0]
+    constructor <init>(kotlin/String, kotlin/String) // xyz.mcxross.codegen.sui/SuiInput.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val kind // xyz.mcxross.codegen.sui/SuiInput.kind|{}kind[0]
+        final fun <get-kind>(): kotlin/String // xyz.mcxross.codegen.sui/SuiInput.kind.<get-kind>|<get-kind>(){}[0]
+    final val path // xyz.mcxross.codegen.sui/SuiInput.path|{}path[0]
+        final fun <get-path>(): kotlin/String // xyz.mcxross.codegen.sui/SuiInput.path.<get-path>|<get-path>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.sui/SuiInput.component1|component1(){}[0]
+    final fun component2(): kotlin/String // xyz.mcxross.codegen.sui/SuiInput.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): xyz.mcxross.codegen.sui/SuiInput // xyz.mcxross.codegen.sui/SuiInput.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.sui/SuiInput.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.sui/SuiInput.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.sui/SuiInput.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.sui/SuiInput> { // xyz.mcxross.codegen.sui/SuiInput.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.sui/SuiInput.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.sui/SuiInput.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.sui/SuiInput.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.sui/SuiInput // xyz.mcxross.codegen.sui/SuiInput.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.sui/SuiInput) // xyz.mcxross.codegen.sui/SuiInput.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.sui.SuiInput){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.sui/SuiInput.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.sui/SuiInput> // xyz.mcxross.codegen.sui/SuiInput.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.sui/SuiKotlinOptions { // xyz.mcxross.codegen.sui/SuiKotlinOptions|null[0]
+    constructor <init>(kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // xyz.mcxross.codegen.sui/SuiKotlinOptions.<init>|<init>(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
+    final val symbols // xyz.mcxross.codegen.sui/SuiKotlinOptions.symbols|{}symbols[0]
+        final fun <get-symbols>(): kotlin.collections/Map<kotlin/String, kotlin/String> // xyz.mcxross.codegen.sui/SuiKotlinOptions.symbols.<get-symbols>|<get-symbols>(){}[0]
+
+    final fun component1(): kotlin.collections/Map<kotlin/String, kotlin/String> // xyz.mcxross.codegen.sui/SuiKotlinOptions.component1|component1(){}[0]
+    final fun copy(kotlin.collections/Map<kotlin/String, kotlin/String> = ...): xyz.mcxross.codegen.sui/SuiKotlinOptions // xyz.mcxross.codegen.sui/SuiKotlinOptions.copy|copy(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.sui/SuiKotlinOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.sui/SuiKotlinOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.sui/SuiKotlinOptions.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.sui/SuiKotlinOptions> { // xyz.mcxross.codegen.sui/SuiKotlinOptions.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.sui/SuiKotlinOptions.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.sui/SuiKotlinOptions.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.sui/SuiKotlinOptions.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.sui/SuiKotlinOptions // xyz.mcxross.codegen.sui/SuiKotlinOptions.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.sui/SuiKotlinOptions) // xyz.mcxross.codegen.sui/SuiKotlinOptions.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.sui.SuiKotlinOptions){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.sui/SuiKotlinOptions.Companion|null[0]
+        final val $childSerializers // xyz.mcxross.codegen.sui/SuiKotlinOptions.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.sui/SuiKotlinOptions> // xyz.mcxross.codegen.sui/SuiKotlinOptions.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.sui/SuiOptions { // xyz.mcxross.codegen.sui/SuiOptions|null[0]
+    constructor <init>(xyz.mcxross.codegen.sui/PrivateFunctionMode? = ..., xyz.mcxross.codegen.sui/SuiDependencies? = ...) // xyz.mcxross.codegen.sui/SuiOptions.<init>|<init>(xyz.mcxross.codegen.sui.PrivateFunctionMode?;xyz.mcxross.codegen.sui.SuiDependencies?){}[0]
+
+    final val dependencies // xyz.mcxross.codegen.sui/SuiOptions.dependencies|{}dependencies[0]
+        final fun <get-dependencies>(): xyz.mcxross.codegen.sui/SuiDependencies? // xyz.mcxross.codegen.sui/SuiOptions.dependencies.<get-dependencies>|<get-dependencies>(){}[0]
+    final val privateFunctions // xyz.mcxross.codegen.sui/SuiOptions.privateFunctions|{}privateFunctions[0]
+        final fun <get-privateFunctions>(): xyz.mcxross.codegen.sui/PrivateFunctionMode? // xyz.mcxross.codegen.sui/SuiOptions.privateFunctions.<get-privateFunctions>|<get-privateFunctions>(){}[0]
+
+    final fun component1(): xyz.mcxross.codegen.sui/PrivateFunctionMode? // xyz.mcxross.codegen.sui/SuiOptions.component1|component1(){}[0]
+    final fun component2(): xyz.mcxross.codegen.sui/SuiDependencies? // xyz.mcxross.codegen.sui/SuiOptions.component2|component2(){}[0]
+    final fun copy(xyz.mcxross.codegen.sui/PrivateFunctionMode? = ..., xyz.mcxross.codegen.sui/SuiDependencies? = ...): xyz.mcxross.codegen.sui/SuiOptions // xyz.mcxross.codegen.sui/SuiOptions.copy|copy(xyz.mcxross.codegen.sui.PrivateFunctionMode?;xyz.mcxross.codegen.sui.SuiDependencies?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.sui/SuiOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.sui/SuiOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.sui/SuiOptions.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.sui/SuiOptions> { // xyz.mcxross.codegen.sui/SuiOptions.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.sui/SuiOptions.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.sui/SuiOptions.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.sui/SuiOptions.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.sui/SuiOptions // xyz.mcxross.codegen.sui/SuiOptions.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.sui/SuiOptions) // xyz.mcxross.codegen.sui/SuiOptions.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.sui.SuiOptions){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.sui/SuiOptions.Companion|null[0]
+        final val $childSerializers // xyz.mcxross.codegen.sui/SuiOptions.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.sui/SuiOptions> // xyz.mcxross.codegen.sui/SuiOptions.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.sui/SuiTarget { // xyz.mcxross.codegen.sui/SuiTarget|null[0]
+    constructor <init>(xyz.mcxross.codegen.sui/SuiInput, kotlin/String, kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., xyz.mcxross.codegen.sui/SuiOptions = ..., xyz.mcxross.codegen.sui/SuiKotlinOptions = ...) // xyz.mcxross.codegen.sui/SuiTarget.<init>|<init>(xyz.mcxross.codegen.sui.SuiInput;kotlin.String;kotlin.String?;kotlin.collections.List<kotlin.String>?;xyz.mcxross.codegen.sui.SuiOptions;xyz.mcxross.codegen.sui.SuiKotlinOptions){}[0]
+
+    final val input // xyz.mcxross.codegen.sui/SuiTarget.input|{}input[0]
+        final fun <get-input>(): xyz.mcxross.codegen.sui/SuiInput // xyz.mcxross.codegen.sui/SuiTarget.input.<get-input>|<get-input>(){}[0]
+    final val kotlin // xyz.mcxross.codegen.sui/SuiTarget.kotlin|{}kotlin[0]
+        final fun <get-kotlin>(): xyz.mcxross.codegen.sui/SuiKotlinOptions // xyz.mcxross.codegen.sui/SuiTarget.kotlin.<get-kotlin>|<get-kotlin>(){}[0]
+    final val modules // xyz.mcxross.codegen.sui/SuiTarget.modules|{}modules[0]
+        final fun <get-modules>(): kotlin.collections/List<kotlin/String>? // xyz.mcxross.codegen.sui/SuiTarget.modules.<get-modules>|<get-modules>(){}[0]
+    final val options // xyz.mcxross.codegen.sui/SuiTarget.options|{}options[0]
+        final fun <get-options>(): xyz.mcxross.codegen.sui/SuiOptions // xyz.mcxross.codegen.sui/SuiTarget.options.<get-options>|<get-options>(){}[0]
+    final val packageId // xyz.mcxross.codegen.sui/SuiTarget.packageId|{}packageId[0]
+        final fun <get-packageId>(): kotlin/String // xyz.mcxross.codegen.sui/SuiTarget.packageId.<get-packageId>|<get-packageId>(){}[0]
+    final val packageName // xyz.mcxross.codegen.sui/SuiTarget.packageName|{}packageName[0]
+        final fun <get-packageName>(): kotlin/String? // xyz.mcxross.codegen.sui/SuiTarget.packageName.<get-packageName>|<get-packageName>(){}[0]
+
+    final fun component1(): xyz.mcxross.codegen.sui/SuiInput // xyz.mcxross.codegen.sui/SuiTarget.component1|component1(){}[0]
+    final fun component2(): kotlin/String // xyz.mcxross.codegen.sui/SuiTarget.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // xyz.mcxross.codegen.sui/SuiTarget.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/List<kotlin/String>? // xyz.mcxross.codegen.sui/SuiTarget.component4|component4(){}[0]
+    final fun component5(): xyz.mcxross.codegen.sui/SuiOptions // xyz.mcxross.codegen.sui/SuiTarget.component5|component5(){}[0]
+    final fun component6(): xyz.mcxross.codegen.sui/SuiKotlinOptions // xyz.mcxross.codegen.sui/SuiTarget.component6|component6(){}[0]
+    final fun copy(xyz.mcxross.codegen.sui/SuiInput = ..., kotlin/String = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., xyz.mcxross.codegen.sui/SuiOptions = ..., xyz.mcxross.codegen.sui/SuiKotlinOptions = ...): xyz.mcxross.codegen.sui/SuiTarget // xyz.mcxross.codegen.sui/SuiTarget.copy|copy(xyz.mcxross.codegen.sui.SuiInput;kotlin.String;kotlin.String?;kotlin.collections.List<kotlin.String>?;xyz.mcxross.codegen.sui.SuiOptions;xyz.mcxross.codegen.sui.SuiKotlinOptions){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.sui/SuiTarget.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.sui/SuiTarget.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.sui/SuiTarget.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.sui/SuiTarget> { // xyz.mcxross.codegen.sui/SuiTarget.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.sui/SuiTarget.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.sui/SuiTarget.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.sui/SuiTarget.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.sui/SuiTarget // xyz.mcxross.codegen.sui/SuiTarget.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.sui/SuiTarget) // xyz.mcxross.codegen.sui/SuiTarget.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.sui.SuiTarget){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.sui/SuiTarget.Companion|null[0]
+        final val $childSerializers // xyz.mcxross.codegen.sui/SuiTarget.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.sui/SuiTarget> // xyz.mcxross.codegen.sui/SuiTarget.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.sui/SuiTargetBuilder { // xyz.mcxross.codegen.sui/SuiTargetBuilder|null[0]
+    constructor <init>() // xyz.mcxross.codegen.sui/SuiTargetBuilder.<init>|<init>(){}[0]
+
+    final var dependencies // xyz.mcxross.codegen.sui/SuiTargetBuilder.dependencies|{}dependencies[0]
+        final fun <get-dependencies>(): xyz.mcxross.codegen.sui/SuiDependencies? // xyz.mcxross.codegen.sui/SuiTargetBuilder.dependencies.<get-dependencies>|<get-dependencies>(){}[0]
+        final fun <set-dependencies>(xyz.mcxross.codegen.sui/SuiDependencies?) // xyz.mcxross.codegen.sui/SuiTargetBuilder.dependencies.<set-dependencies>|<set-dependencies>(xyz.mcxross.codegen.sui.SuiDependencies?){}[0]
+    final var privateFunctions // xyz.mcxross.codegen.sui/SuiTargetBuilder.privateFunctions|{}privateFunctions[0]
+        final fun <get-privateFunctions>(): xyz.mcxross.codegen.sui/PrivateFunctionMode? // xyz.mcxross.codegen.sui/SuiTargetBuilder.privateFunctions.<get-privateFunctions>|<get-privateFunctions>(){}[0]
+        final fun <set-privateFunctions>(xyz.mcxross.codegen.sui/PrivateFunctionMode?) // xyz.mcxross.codegen.sui/SuiTargetBuilder.privateFunctions.<set-privateFunctions>|<set-privateFunctions>(xyz.mcxross.codegen.sui.PrivateFunctionMode?){}[0]
+
+    final fun exportedSummaries(kotlin/String) // xyz.mcxross.codegen.sui/SuiTargetBuilder.exportedSummaries|exportedSummaries(kotlin.String){}[0]
+    final fun packageId(kotlin/String) // xyz.mcxross.codegen.sui/SuiTargetBuilder.packageId|packageId(kotlin.String){}[0]
+    final fun packageSummaries(kotlin/String) // xyz.mcxross.codegen.sui/SuiTargetBuilder.packageSummaries|packageSummaries(kotlin.String){}[0]
+}
+
+final object xyz.mcxross.codegen.sui/SuiBackend : xyz.mcxross.codegen.core/ChainBackend<xyz.mcxross.codegen.sui/SuiConfiguration> { // xyz.mcxross.codegen.sui/SuiBackend|null[0]
+    final val configurationSerializer // xyz.mcxross.codegen.sui/SuiBackend.configurationSerializer|{}configurationSerializer[0]
+        final fun <get-configurationSerializer>(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.sui/SuiConfiguration> // xyz.mcxross.codegen.sui/SuiBackend.configurationSerializer.<get-configurationSerializer>|<get-configurationSerializer>(){}[0]
+    final val id // xyz.mcxross.codegen.sui/SuiBackend.id|{}id[0]
+        final fun <get-id>(): xyz.mcxross.codegen.core/BackendId // xyz.mcxross.codegen.sui/SuiBackend.id.<get-id>|<get-id>(){}[0]
+
+    final fun plan(xyz.mcxross.codegen.sui/SuiConfiguration, xyz.mcxross.codegen.core/PlanningContext): xyz.mcxross.codegen.core/PlanningResult // xyz.mcxross.codegen.sui/SuiBackend.plan|plan(xyz.mcxross.codegen.sui.SuiConfiguration;xyz.mcxross.codegen.core.PlanningContext){}[0]
+}
+
+final fun (xyz.mcxross.codegen.core/CodegenRequestBuilder).xyz.mcxross.codegen.sui/sui(kotlin/String, kotlin/Function1<xyz.mcxross.codegen.sui/SuiTargetBuilder, kotlin/Unit>) // xyz.mcxross.codegen.sui/sui|sui@xyz.mcxross.codegen.core.CodegenRequestBuilder(kotlin.String;kotlin.Function1<xyz.mcxross.codegen.sui.SuiTargetBuilder,kotlin.Unit>){}[0]

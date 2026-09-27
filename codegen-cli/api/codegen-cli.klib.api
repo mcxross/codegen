@@ -1,0 +1,15 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, macosArm64, macosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <xyz.mcxross.codegen:codegen-cli>
+final class xyz.mcxross.codegen.cli/Cli { // xyz.mcxross.codegen.cli/Cli|null[0]
+    constructor <init>(okio/FileSystem = ...) // xyz.mcxross.codegen.cli/Cli.<init>|<init>(okio.FileSystem){}[0]
+
+    final fun run(kotlin.collections/List<kotlin/String>): kotlin/Int // xyz.mcxross.codegen.cli/Cli.run|run(kotlin.collections.List<kotlin.String>){}[0]
+}
+
+final fun xyz.mcxross.codegen.cli/main(kotlin/Array<kotlin/String>) // xyz.mcxross.codegen.cli/main|main(kotlin.Array<kotlin.String>){}[0]

@@ -1,0 +1,325 @@
+public final class xyz/mcxross/codegen/runtime/sui/MoveEnumDescriptor {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)Lxyz/mcxross/codegen/runtime/sui/MoveEnumDescriptor;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveEnumDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveEnumDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddress ()Ljava/lang/String;
+	public final fun getDoc ()Ljava/lang/String;
+	public final fun getModule ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getType ()Lxyz/mcxross/codegen/runtime/sui/MoveType$Datatype;
+	public final fun getTypeParameters ()Ljava/util/List;
+	public final fun getVariants ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveFieldDescriptor {
+	public fun <init> (Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveType;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveType;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lxyz/mcxross/codegen/runtime/sui/MoveType;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveType;Ljava/lang/String;)Lxyz/mcxross/codegen/runtime/sui/MoveFieldDescriptor;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveFieldDescriptor;Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveType;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveFieldDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDoc ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getType ()Lxyz/mcxross/codegen/runtime/sui/MoveType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveFunctionDescriptor {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveVisibility;ZLjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveVisibility;ZLjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lxyz/mcxross/codegen/runtime/sui/MoveVisibility;
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveVisibility;ZLjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)Lxyz/mcxross/codegen/runtime/sui/MoveFunctionDescriptor;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveFunctionDescriptor;Ljava/lang/String;Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveVisibility;ZLjava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveFunctionDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDoc ()Ljava/lang/String;
+	public final fun getEntry ()Z
+	public final fun getModule ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getParameters ()Ljava/util/List;
+	public final fun getReturns ()Ljava/util/List;
+	public final fun getTypeParameters ()Ljava/util/List;
+	public final fun getVisibility ()Lxyz/mcxross/codegen/runtime/sui/MoveVisibility;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class xyz/mcxross/codegen/runtime/sui/MoveInput {
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveInput$Existing : xyz/mcxross/codegen/runtime/sui/MoveInput {
+	public fun <init> (Lxyz/mcxross/ksui/core/ptb/Argument;)V
+	public final fun component1 ()Lxyz/mcxross/ksui/core/ptb/Argument;
+	public final fun copy (Lxyz/mcxross/ksui/core/ptb/Argument;)Lxyz/mcxross/codegen/runtime/sui/MoveInput$Existing;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveInput$Existing;Lxyz/mcxross/ksui/core/ptb/Argument;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveInput$Existing;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgument ()Lxyz/mcxross/ksui/core/ptb/Argument;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveInput$Value : xyz/mcxross/codegen/runtime/sui/MoveInput {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveInput$Value;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveInput$Value;Ljava/lang/Object;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveInput$Value;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveParameterDescriptor {
+	public fun <init> (Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveType;Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;)V
+	public synthetic fun <init> (Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveType;Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lxyz/mcxross/codegen/runtime/sui/MoveType;
+	public final fun component3 ()Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;
+	public final fun copy (Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveType;Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;)Lxyz/mcxross/codegen/runtime/sui/MoveParameterDescriptor;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveParameterDescriptor;Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveType;Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveParameterDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSource ()Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;
+	public final fun getType ()Lxyz/mcxross/codegen/runtime/sui/MoveType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveParameterSource : java/lang/Enum {
+	public static final field CLOCK Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;
+	public static final field DENY_LIST Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;
+	public static final field RANDOM Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;
+	public static final field SYSTEM Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;
+	public static final field TX_CONTEXT Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;
+	public static final field USER Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;
+	public static fun values ()[Lxyz/mcxross/codegen/runtime/sui/MoveParameterSource;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveStructDescriptor {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)Lxyz/mcxross/codegen/runtime/sui/MoveStructDescriptor;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveStructDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveStructDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddress ()Ljava/lang/String;
+	public final fun getDoc ()Ljava/lang/String;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getModule ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getType ()Lxyz/mcxross/codegen/runtime/sui/MoveType$Datatype;
+	public final fun getTypeParameters ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class xyz/mcxross/codegen/runtime/sui/MoveType {
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$Address : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/runtime/sui/MoveType$Address;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$Bool : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/runtime/sui/MoveType$Bool;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$Datatype : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lxyz/mcxross/codegen/runtime/sui/MoveType$Datatype;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveType$Datatype;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveType$Datatype;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddress ()Ljava/lang/String;
+	public final fun getModule ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getTypeArguments ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$IndexedTypeParameter : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lxyz/mcxross/codegen/runtime/sui/MoveType$IndexedTypeParameter;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveType$IndexedTypeParameter;IILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveType$IndexedTypeParameter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$NamedTypeParameter : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lxyz/mcxross/codegen/runtime/sui/MoveType$NamedTypeParameter;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveType$NamedTypeParameter;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveType$NamedTypeParameter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$Placeholder : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/runtime/sui/MoveType$Placeholder;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$Reference : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public fun <init> (ZLxyz/mcxross/codegen/runtime/sui/MoveType;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Lxyz/mcxross/codegen/runtime/sui/MoveType;
+	public final fun copy (ZLxyz/mcxross/codegen/runtime/sui/MoveType;)Lxyz/mcxross/codegen/runtime/sui/MoveType$Reference;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveType$Reference;ZLxyz/mcxross/codegen/runtime/sui/MoveType;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveType$Reference;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInner ()Lxyz/mcxross/codegen/runtime/sui/MoveType;
+	public final fun getMutable ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$Signer : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/runtime/sui/MoveType$Signer;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$U128 : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/runtime/sui/MoveType$U128;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$U16 : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/runtime/sui/MoveType$U16;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$U256 : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/runtime/sui/MoveType$U256;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$U32 : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/runtime/sui/MoveType$U32;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$U64 : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/runtime/sui/MoveType$U64;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$U8 : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/runtime/sui/MoveType$U8;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveType$Vector : xyz/mcxross/codegen/runtime/sui/MoveType {
+	public fun <init> (Lxyz/mcxross/codegen/runtime/sui/MoveType;)V
+	public final fun component1 ()Lxyz/mcxross/codegen/runtime/sui/MoveType;
+	public final fun copy (Lxyz/mcxross/codegen/runtime/sui/MoveType;)Lxyz/mcxross/codegen/runtime/sui/MoveType$Vector;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveType$Vector;Lxyz/mcxross/codegen/runtime/sui/MoveType;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveType$Vector;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getElementType ()Lxyz/mcxross/codegen/runtime/sui/MoveType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveTypeArgument {
+	public fun <init> (ZLxyz/mcxross/codegen/runtime/sui/MoveType;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Lxyz/mcxross/codegen/runtime/sui/MoveType;
+	public final fun copy (ZLxyz/mcxross/codegen/runtime/sui/MoveType;)Lxyz/mcxross/codegen/runtime/sui/MoveTypeArgument;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveTypeArgument;ZLxyz/mcxross/codegen/runtime/sui/MoveType;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveTypeArgument;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgument ()Lxyz/mcxross/codegen/runtime/sui/MoveType;
+	public final fun getPhantom ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveVariantDescriptor {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lxyz/mcxross/codegen/runtime/sui/MoveVariantDescriptor;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/sui/MoveVariantDescriptor;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveVariantDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDoc ()Ljava/lang/String;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/MoveVisibility : java/lang/Enum {
+	public static final field FRIEND Lxyz/mcxross/codegen/runtime/sui/MoveVisibility;
+	public static final field PACKAGE Lxyz/mcxross/codegen/runtime/sui/MoveVisibility;
+	public static final field PRIVATE Lxyz/mcxross/codegen/runtime/sui/MoveVisibility;
+	public static final field PUBLIC Lxyz/mcxross/codegen/runtime/sui/MoveVisibility;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lxyz/mcxross/codegen/runtime/sui/MoveVisibility;
+	public static fun values ()[Lxyz/mcxross/codegen/runtime/sui/MoveVisibility;
+}
+
+public final class xyz/mcxross/codegen/runtime/sui/SuiRuntimeKt {
+	public static final fun buildMoveCall (Lxyz/mcxross/ksui/core/ptb/PtbDsl;Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveFunctionDescriptor;Ljava/util/List;Ljava/util/List;)Lxyz/mcxross/ksui/core/ptb/Argument$Result;
+	public static synthetic fun buildMoveCall$default (Lxyz/mcxross/ksui/core/ptb/PtbDsl;Ljava/lang/String;Lxyz/mcxross/codegen/runtime/sui/MoveFunctionDescriptor;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lxyz/mcxross/ksui/core/ptb/Argument$Result;
+	public static final fun existing (Lxyz/mcxross/ksui/core/ptb/Argument;)Lxyz/mcxross/codegen/runtime/sui/MoveInput;
+	public static final fun input (Ljava/lang/Object;)Lxyz/mcxross/codegen/runtime/sui/MoveInput;
+	public static final fun parseMoveTypeTag (Ljava/lang/String;)Lxyz/mcxross/ksui/core/model/TypeTag;
+}
+

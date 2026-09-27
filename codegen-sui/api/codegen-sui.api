@@ -1,0 +1,208 @@
+public final class xyz/mcxross/codegen/sui/PrivateFunctionMode : java/lang/Enum {
+	public static final field ALL Lxyz/mcxross/codegen/sui/PrivateFunctionMode;
+	public static final field Companion Lxyz/mcxross/codegen/sui/PrivateFunctionMode$Companion;
+	public static final field ENTRY Lxyz/mcxross/codegen/sui/PrivateFunctionMode;
+	public static final field NONE Lxyz/mcxross/codegen/sui/PrivateFunctionMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lxyz/mcxross/codegen/sui/PrivateFunctionMode;
+	public static fun values ()[Lxyz/mcxross/codegen/sui/PrivateFunctionMode;
+}
+
+public final class xyz/mcxross/codegen/sui/PrivateFunctionMode$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiBackend : xyz/mcxross/codegen/core/ChainBackend {
+	public static final field INSTANCE Lxyz/mcxross/codegen/sui/SuiBackend;
+	public fun getConfigurationSchema ()Lkotlinx/serialization/json/JsonObject;
+	public fun getConfigurationSerializer ()Lkotlinx/serialization/KSerializer;
+	public fun getId ()Lxyz/mcxross/codegen/core/BackendId;
+	public synthetic fun plan (Ljava/lang/Object;Lxyz/mcxross/codegen/core/PlanningContext;)Lxyz/mcxross/codegen/core/PlanningResult;
+	public fun plan (Lxyz/mcxross/codegen/sui/SuiConfiguration;Lxyz/mcxross/codegen/core/PlanningContext;)Lxyz/mcxross/codegen/core/PlanningResult;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiConfiguration {
+	public static final field Companion Lxyz/mcxross/codegen/sui/SuiConfiguration$Companion;
+	public fun <init> (Lxyz/mcxross/codegen/sui/SuiOptions;Ljava/util/Map;)V
+	public synthetic fun <init> (Lxyz/mcxross/codegen/sui/SuiOptions;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lxyz/mcxross/codegen/sui/SuiOptions;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Lxyz/mcxross/codegen/sui/SuiOptions;Ljava/util/Map;)Lxyz/mcxross/codegen/sui/SuiConfiguration;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/sui/SuiConfiguration;Lxyz/mcxross/codegen/sui/SuiOptions;Ljava/util/Map;ILjava/lang/Object;)Lxyz/mcxross/codegen/sui/SuiConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOptions ()Lxyz/mcxross/codegen/sui/SuiOptions;
+	public final fun getTargets ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class xyz/mcxross/codegen/sui/SuiConfiguration$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lxyz/mcxross/codegen/sui/SuiConfiguration$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lxyz/mcxross/codegen/sui/SuiConfiguration;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lxyz/mcxross/codegen/sui/SuiConfiguration;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiConfiguration$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiDependencies : java/lang/Enum {
+	public static final field ALL Lxyz/mcxross/codegen/sui/SuiDependencies;
+	public static final field Companion Lxyz/mcxross/codegen/sui/SuiDependencies$Companion;
+	public static final field ROOT_ONLY Lxyz/mcxross/codegen/sui/SuiDependencies;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lxyz/mcxross/codegen/sui/SuiDependencies;
+	public static fun values ()[Lxyz/mcxross/codegen/sui/SuiDependencies;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiDependencies$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiInput {
+	public static final field Companion Lxyz/mcxross/codegen/sui/SuiInput$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lxyz/mcxross/codegen/sui/SuiInput;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/sui/SuiInput;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/sui/SuiInput;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class xyz/mcxross/codegen/sui/SuiInput$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lxyz/mcxross/codegen/sui/SuiInput$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lxyz/mcxross/codegen/sui/SuiInput;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lxyz/mcxross/codegen/sui/SuiInput;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiInput$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiKotlinOptions {
+	public static final field Companion Lxyz/mcxross/codegen/sui/SuiKotlinOptions$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Lxyz/mcxross/codegen/sui/SuiKotlinOptions;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/sui/SuiKotlinOptions;Ljava/util/Map;ILjava/lang/Object;)Lxyz/mcxross/codegen/sui/SuiKotlinOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSymbols ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class xyz/mcxross/codegen/sui/SuiKotlinOptions$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lxyz/mcxross/codegen/sui/SuiKotlinOptions$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lxyz/mcxross/codegen/sui/SuiKotlinOptions;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lxyz/mcxross/codegen/sui/SuiKotlinOptions;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiKotlinOptions$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiOptions {
+	public static final field Companion Lxyz/mcxross/codegen/sui/SuiOptions$Companion;
+	public fun <init> ()V
+	public fun <init> (Lxyz/mcxross/codegen/sui/PrivateFunctionMode;Lxyz/mcxross/codegen/sui/SuiDependencies;)V
+	public synthetic fun <init> (Lxyz/mcxross/codegen/sui/PrivateFunctionMode;Lxyz/mcxross/codegen/sui/SuiDependencies;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lxyz/mcxross/codegen/sui/PrivateFunctionMode;
+	public final fun component2 ()Lxyz/mcxross/codegen/sui/SuiDependencies;
+	public final fun copy (Lxyz/mcxross/codegen/sui/PrivateFunctionMode;Lxyz/mcxross/codegen/sui/SuiDependencies;)Lxyz/mcxross/codegen/sui/SuiOptions;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/sui/SuiOptions;Lxyz/mcxross/codegen/sui/PrivateFunctionMode;Lxyz/mcxross/codegen/sui/SuiDependencies;ILjava/lang/Object;)Lxyz/mcxross/codegen/sui/SuiOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDependencies ()Lxyz/mcxross/codegen/sui/SuiDependencies;
+	public final fun getPrivateFunctions ()Lxyz/mcxross/codegen/sui/PrivateFunctionMode;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class xyz/mcxross/codegen/sui/SuiOptions$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lxyz/mcxross/codegen/sui/SuiOptions$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lxyz/mcxross/codegen/sui/SuiOptions;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lxyz/mcxross/codegen/sui/SuiOptions;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiOptions$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiRequestDslKt {
+	public static final fun sui (Lxyz/mcxross/codegen/core/CodegenRequestBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class xyz/mcxross/codegen/sui/SuiTarget {
+	public static final field Companion Lxyz/mcxross/codegen/sui/SuiTarget$Companion;
+	public fun <init> (Lxyz/mcxross/codegen/sui/SuiInput;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lxyz/mcxross/codegen/sui/SuiOptions;Lxyz/mcxross/codegen/sui/SuiKotlinOptions;)V
+	public synthetic fun <init> (Lxyz/mcxross/codegen/sui/SuiInput;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lxyz/mcxross/codegen/sui/SuiOptions;Lxyz/mcxross/codegen/sui/SuiKotlinOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lxyz/mcxross/codegen/sui/SuiInput;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Lxyz/mcxross/codegen/sui/SuiOptions;
+	public final fun component6 ()Lxyz/mcxross/codegen/sui/SuiKotlinOptions;
+	public final fun copy (Lxyz/mcxross/codegen/sui/SuiInput;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lxyz/mcxross/codegen/sui/SuiOptions;Lxyz/mcxross/codegen/sui/SuiKotlinOptions;)Lxyz/mcxross/codegen/sui/SuiTarget;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/sui/SuiTarget;Lxyz/mcxross/codegen/sui/SuiInput;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lxyz/mcxross/codegen/sui/SuiOptions;Lxyz/mcxross/codegen/sui/SuiKotlinOptions;ILjava/lang/Object;)Lxyz/mcxross/codegen/sui/SuiTarget;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInput ()Lxyz/mcxross/codegen/sui/SuiInput;
+	public final fun getKotlin ()Lxyz/mcxross/codegen/sui/SuiKotlinOptions;
+	public final fun getModules ()Ljava/util/List;
+	public final fun getOptions ()Lxyz/mcxross/codegen/sui/SuiOptions;
+	public final fun getPackageId ()Ljava/lang/String;
+	public final fun getPackageName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class xyz/mcxross/codegen/sui/SuiTarget$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lxyz/mcxross/codegen/sui/SuiTarget$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lxyz/mcxross/codegen/sui/SuiTarget;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lxyz/mcxross/codegen/sui/SuiTarget;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiTarget$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/sui/SuiTargetBuilder {
+	public fun <init> ()V
+	public final fun exportedSummaries (Ljava/lang/String;)V
+	public final fun getDependencies ()Lxyz/mcxross/codegen/sui/SuiDependencies;
+	public final fun getPrivateFunctions ()Lxyz/mcxross/codegen/sui/PrivateFunctionMode;
+	public final fun packageId (Ljava/lang/String;)V
+	public final fun packageSummaries (Ljava/lang/String;)V
+	public final fun setDependencies (Lxyz/mcxross/codegen/sui/SuiDependencies;)V
+	public final fun setPrivateFunctions (Lxyz/mcxross/codegen/sui/PrivateFunctionMode;)V
+}
+

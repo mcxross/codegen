@@ -1,0 +1,193 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, macosArm64, macosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <xyz.mcxross.codegen:codegen-aptos>
+final enum class xyz.mcxross.codegen.aptos/AptosFunctionKind : kotlin/Enum<xyz.mcxross.codegen.aptos/AptosFunctionKind> { // xyz.mcxross.codegen.aptos/AptosFunctionKind|null[0]
+    enum entry ENTRY // xyz.mcxross.codegen.aptos/AptosFunctionKind.ENTRY|null[0]
+    enum entry VIEW // xyz.mcxross.codegen.aptos/AptosFunctionKind.VIEW|null[0]
+
+    final val entries // xyz.mcxross.codegen.aptos/AptosFunctionKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<xyz.mcxross.codegen.aptos/AptosFunctionKind> // xyz.mcxross.codegen.aptos/AptosFunctionKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): xyz.mcxross.codegen.aptos/AptosFunctionKind // xyz.mcxross.codegen.aptos/AptosFunctionKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<xyz.mcxross.codegen.aptos/AptosFunctionKind> // xyz.mcxross.codegen.aptos/AptosFunctionKind.values|values#static(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // xyz.mcxross.codegen.aptos/AptosFunctionKind.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.aptos/AptosFunctionKind> // xyz.mcxross.codegen.aptos/AptosFunctionKind.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // xyz.mcxross.codegen.aptos/AptosFunctionKind.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.aptos/AptosConfiguration { // xyz.mcxross.codegen.aptos/AptosConfiguration|null[0]
+    constructor <init>(xyz.mcxross.codegen.aptos/AptosOptions = ..., kotlin.collections/Map<kotlin/String, xyz.mcxross.codegen.aptos/AptosTarget>) // xyz.mcxross.codegen.aptos/AptosConfiguration.<init>|<init>(xyz.mcxross.codegen.aptos.AptosOptions;kotlin.collections.Map<kotlin.String,xyz.mcxross.codegen.aptos.AptosTarget>){}[0]
+
+    final val options // xyz.mcxross.codegen.aptos/AptosConfiguration.options|{}options[0]
+        final fun <get-options>(): xyz.mcxross.codegen.aptos/AptosOptions // xyz.mcxross.codegen.aptos/AptosConfiguration.options.<get-options>|<get-options>(){}[0]
+    final val targets // xyz.mcxross.codegen.aptos/AptosConfiguration.targets|{}targets[0]
+        final fun <get-targets>(): kotlin.collections/Map<kotlin/String, xyz.mcxross.codegen.aptos/AptosTarget> // xyz.mcxross.codegen.aptos/AptosConfiguration.targets.<get-targets>|<get-targets>(){}[0]
+
+    final fun component1(): xyz.mcxross.codegen.aptos/AptosOptions // xyz.mcxross.codegen.aptos/AptosConfiguration.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/Map<kotlin/String, xyz.mcxross.codegen.aptos/AptosTarget> // xyz.mcxross.codegen.aptos/AptosConfiguration.component2|component2(){}[0]
+    final fun copy(xyz.mcxross.codegen.aptos/AptosOptions = ..., kotlin.collections/Map<kotlin/String, xyz.mcxross.codegen.aptos/AptosTarget> = ...): xyz.mcxross.codegen.aptos/AptosConfiguration // xyz.mcxross.codegen.aptos/AptosConfiguration.copy|copy(xyz.mcxross.codegen.aptos.AptosOptions;kotlin.collections.Map<kotlin.String,xyz.mcxross.codegen.aptos.AptosTarget>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.aptos/AptosConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.aptos/AptosConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.aptos/AptosConfiguration.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.aptos/AptosConfiguration> { // xyz.mcxross.codegen.aptos/AptosConfiguration.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.aptos/AptosConfiguration.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.aptos/AptosConfiguration.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.aptos/AptosConfiguration.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.aptos/AptosConfiguration // xyz.mcxross.codegen.aptos/AptosConfiguration.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.aptos/AptosConfiguration) // xyz.mcxross.codegen.aptos/AptosConfiguration.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.aptos.AptosConfiguration){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.aptos/AptosConfiguration.Companion|null[0]
+        final val $childSerializers // xyz.mcxross.codegen.aptos/AptosConfiguration.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.aptos/AptosConfiguration> // xyz.mcxross.codegen.aptos/AptosConfiguration.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.aptos/AptosInput { // xyz.mcxross.codegen.aptos/AptosInput|null[0]
+    constructor <init>(kotlin/String, kotlin/String) // xyz.mcxross.codegen.aptos/AptosInput.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val kind // xyz.mcxross.codegen.aptos/AptosInput.kind|{}kind[0]
+        final fun <get-kind>(): kotlin/String // xyz.mcxross.codegen.aptos/AptosInput.kind.<get-kind>|<get-kind>(){}[0]
+    final val path // xyz.mcxross.codegen.aptos/AptosInput.path|{}path[0]
+        final fun <get-path>(): kotlin/String // xyz.mcxross.codegen.aptos/AptosInput.path.<get-path>|<get-path>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.aptos/AptosInput.component1|component1(){}[0]
+    final fun component2(): kotlin/String // xyz.mcxross.codegen.aptos/AptosInput.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): xyz.mcxross.codegen.aptos/AptosInput // xyz.mcxross.codegen.aptos/AptosInput.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.aptos/AptosInput.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.aptos/AptosInput.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.aptos/AptosInput.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.aptos/AptosInput> { // xyz.mcxross.codegen.aptos/AptosInput.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.aptos/AptosInput.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.aptos/AptosInput.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.aptos/AptosInput.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.aptos/AptosInput // xyz.mcxross.codegen.aptos/AptosInput.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.aptos/AptosInput) // xyz.mcxross.codegen.aptos/AptosInput.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.aptos.AptosInput){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.aptos/AptosInput.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.aptos/AptosInput> // xyz.mcxross.codegen.aptos/AptosInput.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.aptos/AptosKotlinOptions { // xyz.mcxross.codegen.aptos/AptosKotlinOptions|null[0]
+    constructor <init>(kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // xyz.mcxross.codegen.aptos/AptosKotlinOptions.<init>|<init>(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
+    final val symbols // xyz.mcxross.codegen.aptos/AptosKotlinOptions.symbols|{}symbols[0]
+        final fun <get-symbols>(): kotlin.collections/Map<kotlin/String, kotlin/String> // xyz.mcxross.codegen.aptos/AptosKotlinOptions.symbols.<get-symbols>|<get-symbols>(){}[0]
+
+    final fun component1(): kotlin.collections/Map<kotlin/String, kotlin/String> // xyz.mcxross.codegen.aptos/AptosKotlinOptions.component1|component1(){}[0]
+    final fun copy(kotlin.collections/Map<kotlin/String, kotlin/String> = ...): xyz.mcxross.codegen.aptos/AptosKotlinOptions // xyz.mcxross.codegen.aptos/AptosKotlinOptions.copy|copy(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.aptos/AptosKotlinOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.aptos/AptosKotlinOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.aptos/AptosKotlinOptions.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.aptos/AptosKotlinOptions> { // xyz.mcxross.codegen.aptos/AptosKotlinOptions.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.aptos/AptosKotlinOptions.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.aptos/AptosKotlinOptions.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.aptos/AptosKotlinOptions.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.aptos/AptosKotlinOptions // xyz.mcxross.codegen.aptos/AptosKotlinOptions.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.aptos/AptosKotlinOptions) // xyz.mcxross.codegen.aptos/AptosKotlinOptions.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.aptos.AptosKotlinOptions){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.aptos/AptosKotlinOptions.Companion|null[0]
+        final val $childSerializers // xyz.mcxross.codegen.aptos/AptosKotlinOptions.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.aptos/AptosKotlinOptions> // xyz.mcxross.codegen.aptos/AptosKotlinOptions.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.aptos/AptosOptions { // xyz.mcxross.codegen.aptos/AptosOptions|null[0]
+    constructor <init>(kotlin.collections/Set<xyz.mcxross.codegen.aptos/AptosFunctionKind>? = ...) // xyz.mcxross.codegen.aptos/AptosOptions.<init>|<init>(kotlin.collections.Set<xyz.mcxross.codegen.aptos.AptosFunctionKind>?){}[0]
+
+    final val functions // xyz.mcxross.codegen.aptos/AptosOptions.functions|{}functions[0]
+        final fun <get-functions>(): kotlin.collections/Set<xyz.mcxross.codegen.aptos/AptosFunctionKind>? // xyz.mcxross.codegen.aptos/AptosOptions.functions.<get-functions>|<get-functions>(){}[0]
+
+    final fun component1(): kotlin.collections/Set<xyz.mcxross.codegen.aptos/AptosFunctionKind>? // xyz.mcxross.codegen.aptos/AptosOptions.component1|component1(){}[0]
+    final fun copy(kotlin.collections/Set<xyz.mcxross.codegen.aptos/AptosFunctionKind>? = ...): xyz.mcxross.codegen.aptos/AptosOptions // xyz.mcxross.codegen.aptos/AptosOptions.copy|copy(kotlin.collections.Set<xyz.mcxross.codegen.aptos.AptosFunctionKind>?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.aptos/AptosOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.aptos/AptosOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.aptos/AptosOptions.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.aptos/AptosOptions> { // xyz.mcxross.codegen.aptos/AptosOptions.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.aptos/AptosOptions.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.aptos/AptosOptions.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.aptos/AptosOptions.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.aptos/AptosOptions // xyz.mcxross.codegen.aptos/AptosOptions.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.aptos/AptosOptions) // xyz.mcxross.codegen.aptos/AptosOptions.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.aptos.AptosOptions){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.aptos/AptosOptions.Companion|null[0]
+        final val $childSerializers // xyz.mcxross.codegen.aptos/AptosOptions.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.aptos/AptosOptions> // xyz.mcxross.codegen.aptos/AptosOptions.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.aptos/AptosTarget { // xyz.mcxross.codegen.aptos/AptosTarget|null[0]
+    constructor <init>(xyz.mcxross.codegen.aptos/AptosInput, xyz.mcxross.codegen.aptos/AptosOptions = ..., xyz.mcxross.codegen.aptos/AptosKotlinOptions = ...) // xyz.mcxross.codegen.aptos/AptosTarget.<init>|<init>(xyz.mcxross.codegen.aptos.AptosInput;xyz.mcxross.codegen.aptos.AptosOptions;xyz.mcxross.codegen.aptos.AptosKotlinOptions){}[0]
+
+    final val input // xyz.mcxross.codegen.aptos/AptosTarget.input|{}input[0]
+        final fun <get-input>(): xyz.mcxross.codegen.aptos/AptosInput // xyz.mcxross.codegen.aptos/AptosTarget.input.<get-input>|<get-input>(){}[0]
+    final val kotlin // xyz.mcxross.codegen.aptos/AptosTarget.kotlin|{}kotlin[0]
+        final fun <get-kotlin>(): xyz.mcxross.codegen.aptos/AptosKotlinOptions // xyz.mcxross.codegen.aptos/AptosTarget.kotlin.<get-kotlin>|<get-kotlin>(){}[0]
+    final val options // xyz.mcxross.codegen.aptos/AptosTarget.options|{}options[0]
+        final fun <get-options>(): xyz.mcxross.codegen.aptos/AptosOptions // xyz.mcxross.codegen.aptos/AptosTarget.options.<get-options>|<get-options>(){}[0]
+
+    final fun component1(): xyz.mcxross.codegen.aptos/AptosInput // xyz.mcxross.codegen.aptos/AptosTarget.component1|component1(){}[0]
+    final fun component2(): xyz.mcxross.codegen.aptos/AptosOptions // xyz.mcxross.codegen.aptos/AptosTarget.component2|component2(){}[0]
+    final fun component3(): xyz.mcxross.codegen.aptos/AptosKotlinOptions // xyz.mcxross.codegen.aptos/AptosTarget.component3|component3(){}[0]
+    final fun copy(xyz.mcxross.codegen.aptos/AptosInput = ..., xyz.mcxross.codegen.aptos/AptosOptions = ..., xyz.mcxross.codegen.aptos/AptosKotlinOptions = ...): xyz.mcxross.codegen.aptos/AptosTarget // xyz.mcxross.codegen.aptos/AptosTarget.copy|copy(xyz.mcxross.codegen.aptos.AptosInput;xyz.mcxross.codegen.aptos.AptosOptions;xyz.mcxross.codegen.aptos.AptosKotlinOptions){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.aptos/AptosTarget.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.aptos/AptosTarget.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.aptos/AptosTarget.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.aptos/AptosTarget> { // xyz.mcxross.codegen.aptos/AptosTarget.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.aptos/AptosTarget.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.aptos/AptosTarget.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.aptos/AptosTarget.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.aptos/AptosTarget // xyz.mcxross.codegen.aptos/AptosTarget.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.aptos/AptosTarget) // xyz.mcxross.codegen.aptos/AptosTarget.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.aptos.AptosTarget){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.aptos/AptosTarget.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.aptos/AptosTarget> // xyz.mcxross.codegen.aptos/AptosTarget.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class xyz.mcxross.codegen.aptos/AptosTargetBuilder { // xyz.mcxross.codegen.aptos/AptosTargetBuilder|null[0]
+    constructor <init>() // xyz.mcxross.codegen.aptos/AptosTargetBuilder.<init>|<init>(){}[0]
+
+    final var functions // xyz.mcxross.codegen.aptos/AptosTargetBuilder.functions|{}functions[0]
+        final fun <get-functions>(): kotlin.collections/Set<xyz.mcxross.codegen.aptos/AptosFunctionKind>? // xyz.mcxross.codegen.aptos/AptosTargetBuilder.functions.<get-functions>|<get-functions>(){}[0]
+        final fun <set-functions>(kotlin.collections/Set<xyz.mcxross.codegen.aptos/AptosFunctionKind>?) // xyz.mcxross.codegen.aptos/AptosTargetBuilder.functions.<set-functions>|<set-functions>(kotlin.collections.Set<xyz.mcxross.codegen.aptos.AptosFunctionKind>?){}[0]
+
+    final fun moduleAbi(kotlin/String) // xyz.mcxross.codegen.aptos/AptosTargetBuilder.moduleAbi|moduleAbi(kotlin.String){}[0]
+    final fun moduleAbiDirectory(kotlin/String) // xyz.mcxross.codegen.aptos/AptosTargetBuilder.moduleAbiDirectory|moduleAbiDirectory(kotlin.String){}[0]
+}
+
+final object xyz.mcxross.codegen.aptos/AptosBackend : xyz.mcxross.codegen.core/ChainBackend<xyz.mcxross.codegen.aptos/AptosConfiguration> { // xyz.mcxross.codegen.aptos/AptosBackend|null[0]
+    final val configurationSerializer // xyz.mcxross.codegen.aptos/AptosBackend.configurationSerializer|{}configurationSerializer[0]
+        final fun <get-configurationSerializer>(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.aptos/AptosConfiguration> // xyz.mcxross.codegen.aptos/AptosBackend.configurationSerializer.<get-configurationSerializer>|<get-configurationSerializer>(){}[0]
+    final val id // xyz.mcxross.codegen.aptos/AptosBackend.id|{}id[0]
+        final fun <get-id>(): xyz.mcxross.codegen.core/BackendId // xyz.mcxross.codegen.aptos/AptosBackend.id.<get-id>|<get-id>(){}[0]
+
+    final fun plan(xyz.mcxross.codegen.aptos/AptosConfiguration, xyz.mcxross.codegen.core/PlanningContext): xyz.mcxross.codegen.core/PlanningResult // xyz.mcxross.codegen.aptos/AptosBackend.plan|plan(xyz.mcxross.codegen.aptos.AptosConfiguration;xyz.mcxross.codegen.core.PlanningContext){}[0]
+}
+
+final fun (xyz.mcxross.codegen.core/CodegenRequestBuilder).xyz.mcxross.codegen.aptos/aptos(kotlin/String, kotlin/Function1<xyz.mcxross.codegen.aptos/AptosTargetBuilder, kotlin/Unit>) // xyz.mcxross.codegen.aptos/aptos|aptos@xyz.mcxross.codegen.core.CodegenRequestBuilder(kotlin.String;kotlin.Function1<xyz.mcxross.codegen.aptos.AptosTargetBuilder,kotlin.Unit>){}[0]

@@ -1,0 +1,21 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+  id("org.jetbrains.kotlin.multiplatform")
+  id("org.jetbrains.kotlin.plugin.serialization")
+}
+
+kotlin {
+  jvmToolchain(17)
+  jvm {
+    compilerOptions.jvmTarget.set(JvmTarget.JVM_17)
+    testRuns["test"].executionTask.configure { useJUnitPlatform() }
+  }
+  macosArm64()
+  macosX64()
+  iosArm64()
+  iosSimulatorArm64()
+  sourceSets {
+    commonTest.dependencies { implementation(kotlin("test")) }
+  }
+}
