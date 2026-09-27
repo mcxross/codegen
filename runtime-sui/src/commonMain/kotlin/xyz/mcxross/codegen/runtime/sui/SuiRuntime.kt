@@ -145,10 +145,9 @@ public fun buildMoveCall(
 
   val resolvedTypeArguments =
     typeArgumentStrings.map { parseMoveTypeTag(it) }.toList()
+  val resolvedMoveTypes = resolvedTypeArguments.map(MoveTypeResolver::resolve)
   val namedTypeArguments =
-    function.typeParameters.withIndex().associate { indexed ->
-      indexed.value to MoveTypeResolver.resolveNamed(function, indexed.index, resolvedTypeArguments)
-    }
+    function.typeParameters.zip(resolvedMoveTypes).toMap()
 
   val arguments = ArrayList<Argument>(function.parameters.size)
   var inputIndex = 0
@@ -159,7 +158,7 @@ public fun buildMoveCall(
         val input =
           inputs.getOrNull(inputIndex)
             ?: error("Missing input $inputIndex for ${function.name}")
-        arguments += encodeInput(dsl.builder, parameter.type, input, namedTypeArguments)
+        arguments += encodeInput(dsl.builder, parameter.type, input, namedTypeArguments, resolvedMoveTypes)
         inputIndex += 1
       }
 
@@ -183,36 +182,6 @@ public fun buildMoveCall(
 }
 
 private object MoveTypeResolver {
-  fun resolveNamed(
-    function: MoveFunctionDescriptor,
-    index: Int,
-    typeArguments: List<TypeTag>,
-  ): MoveType {
-    val typeName = function.typeParameters[index]
-    return when (val tag = typeArguments[index]) {
-      is TypeTag.Bool -> MoveType.Bool
-      is TypeTag.U8 -> MoveType.U8
-      is TypeTag.U16 -> MoveType.U16
-      is TypeTag.U32 -> MoveType.U32
-      is TypeTag.U64 -> MoveType.U64
-      is TypeTag.U128 -> MoveType.U128
-      is TypeTag.U256 -> MoveType.U256
-      is TypeTag.Address -> MoveType.Address
-      is TypeTag.Signer -> MoveType.Signer
-      is TypeTag.Vector -> MoveType.Vector(resolve(tag.elementType))
-      is TypeTag.Struct ->
-        MoveType.Datatype(
-          address = tag.tag.address.toString(),
-          module = tag.tag.module,
-          name = tag.tag.name,
-          typeArguments =
-            tag.tag.typeParams.map {
-              MoveTypeArgument(phantom = false, argument = resolve(it))
-            },
-        )
-    }
-  }
-
   fun resolve(typeTag: TypeTag): MoveType =
     when (typeTag) {
       is TypeTag.Bool -> MoveType.Bool
@@ -243,17 +212,24 @@ private fun encodeInput(
   type: MoveType,
   input: MoveInput<*>,
   namedTypeArguments: Map<String, MoveType>,
+  indexedTypeArguments: List<MoveType>,
 ): Argument =
   when (input) {
     is MoveInput.Existing -> input.argument
-    is MoveInput.Value -> encodeValue(builder, resolveType(type, namedTypeArguments), input.value)
+    is MoveInput.Value -> encodeValue(builder, resolveType(type, namedTypeArguments, indexedTypeArguments), input.value)
   }
 
-private fun resolveType(type: MoveType, namedTypeArguments: Map<String, MoveType>): MoveType =
+private fun resolveType(
+  type: MoveType,
+  namedTypeArguments: Map<String, MoveType>,
+  indexedTypeArguments: List<MoveType>,
+): MoveType =
   when (type) {
     is MoveType.NamedTypeParameter -> namedTypeArguments[type.name] ?: error("Unknown type parameter ${type.name}")
-    is MoveType.Reference -> MoveType.Reference(type.mutable, resolveType(type.inner, namedTypeArguments))
-    is MoveType.Vector -> MoveType.Vector(resolveType(type.elementType, namedTypeArguments))
+    is MoveType.IndexedTypeParameter -> indexedTypeArguments.getOrNull(type.index)
+      ?: error("Unknown type parameter index ${type.index}")
+    is MoveType.Reference -> MoveType.Reference(type.mutable, resolveType(type.inner, namedTypeArguments, indexedTypeArguments))
+    is MoveType.Vector -> MoveType.Vector(resolveType(type.elementType, namedTypeArguments, indexedTypeArguments))
     is MoveType.Datatype ->
       MoveType.Datatype(
         address = type.address,
@@ -261,7 +237,7 @@ private fun resolveType(type: MoveType, namedTypeArguments: Map<String, MoveType
         name = type.name,
         typeArguments =
           type.typeArguments.map { argument ->
-            argument.copy(argument = resolveType(argument.argument, namedTypeArguments))
+            argument.copy(argument = resolveType(argument.argument, namedTypeArguments, indexedTypeArguments))
           },
       )
 
@@ -282,6 +258,12 @@ private fun encodeValue(builder: ProgrammableTransactionBuilder, type: MoveType,
     }
 
     is MoveType.Datatype -> {
+      require(!isObjectUid(type)) {
+        "UID cannot be supplied as an object ID; pass a transaction result with MoveInput.Existing"
+      }
+      require(!isMoveOption(type)) {
+        "Option of a non-pure type requires a transaction result with MoveInput.Existing"
+      }
       require(value is String) { "Expected object id string for $type, got $value" }
       builder.`object`(value)
     }
@@ -315,15 +297,21 @@ private fun isPureDatatype(type: MoveType.Datatype): Boolean {
   val address = canonicalAddress(type.address)
   if (address == MOVE_STDLIB) {
     if ((type.module == "ascii" || type.module == "string") && type.name == "String") return true
-    if (type.module == "option" && type.name == "Option") return true
+    if (isMoveOption(type)) return type.typeArguments.singleOrNull()?.argument?.let(::isPure) == true
   }
 
-  if (address == SUI_FRAMEWORK && type.module == "object" && (type.name == "ID" || type.name == "UID")) {
+  if (address == SUI_FRAMEWORK && type.module == "object" && type.name == "ID") {
     return true
   }
 
   return false
 }
+
+private fun isMoveOption(type: MoveType.Datatype): Boolean =
+  canonicalAddress(type.address) == MOVE_STDLIB && type.module == "option" && type.name == "Option"
+
+private fun isObjectUid(type: MoveType.Datatype): Boolean =
+  canonicalAddress(type.address) == SUI_FRAMEWORK && type.module == "object" && type.name == "UID"
 
 @OptIn(ExperimentalUnsignedTypes::class)
 private fun encodePure(type: MoveType, value: Any?): ByteArray {
@@ -336,8 +324,8 @@ private fun encodePure(type: MoveType, value: Any?): ByteArray {
     MoveType.U16 -> output.addAll(bcs.encodeToByteArray(value as UShort))
     MoveType.U32 -> output.addAll(bcs.encodeToByteArray(value as UInt))
     MoveType.U64 -> output.addAll(bcs.encodeToByteArray(value as ULong))
-    MoveType.U128 -> output.addAll(bcs.encodeToByteArray(value as UByteArray))
-    MoveType.U256 -> output.addAll(bcs.encodeToByteArray(value as UByteArray))
+    MoveType.U128 -> output.addAll(fixedWidthInteger(value, 16, "u128"))
+    MoveType.U256 -> output.addAll(fixedWidthInteger(value, 32, "u256"))
     MoveType.Address -> output.addAll(AccountAddress.fromString(value.toString()).data)
     MoveType.Signer -> error("signer is not a valid pure argument")
     MoveType.Placeholder -> error("Placeholder Move type cannot be encoded as a pure argument")
@@ -353,7 +341,11 @@ private fun encodePure(type: MoveType, value: Any?): ByteArray {
       when {
         address == MOVE_STDLIB &&
           (type.module == "ascii" || type.module == "string") &&
-          type.name == "String" -> output.addAll(bcs.encodeToByteArray(value as String))
+          type.name == "String" -> {
+            val text = value as String
+            require(type.module != "ascii" || text.all { it.code <= 0x7f }) { "ascii::String requires ASCII text" }
+            output.addAll(bcs.encodeToByteArray(text))
+          }
 
         address == MOVE_STDLIB && type.module == "option" && type.name == "Option" -> {
           val innerType = type.typeArguments.singleOrNull()?.argument ?: error("Option requires one type argument")
@@ -365,8 +357,8 @@ private fun encodePure(type: MoveType, value: Any?): ByteArray {
           }
         }
 
-        address == SUI_FRAMEWORK && type.module == "object" && (type.name == "ID" || type.name == "UID") ->
-          output.addAll(bcs.encodeToByteArray(value as String))
+        address == SUI_FRAMEWORK && type.module == "object" && type.name == "ID" ->
+          output.addAll(AccountAddress.fromString(value as String).data)
 
         else -> error("Unsupported pure datatype $type")
       }
@@ -377,6 +369,14 @@ private fun encodePure(type: MoveType, value: Any?): ByteArray {
   }
 
   return output.toByteArray()
+}
+
+@OptIn(ExperimentalUnsignedTypes::class)
+private fun fixedWidthInteger(value: Any?, bytes: Int, name: String): ByteArray {
+  require(value is UByteArray && value.size == bytes) {
+    "$name requires exactly $bytes little-endian bytes"
+  }
+  return ByteArray(bytes) { value[it].toByte() }
 }
 
 public fun parseMoveTypeTag(value: String): TypeTag {

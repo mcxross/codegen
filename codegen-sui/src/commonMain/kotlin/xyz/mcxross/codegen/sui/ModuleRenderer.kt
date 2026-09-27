@@ -92,7 +92,7 @@ internal class ModuleRenderer(
             line("typeParameters = ${renderTypeParameterNames(summary.typeParameters)},")
             line("fields = listOf(")
             indented {
-              summary.fields.fields.entries.sortedBy { it.key }.forEach { (fieldName, field) ->
+              summary.fields.fields.entries.sortedBy { it.value.index }.forEach { (fieldName, field) ->
                 line(
                   "MoveFieldDescriptor(name = ${quote(fieldName)}, type = ${renderMoveType(field.type)}, doc = ${renderNullableString(field.doc)}),"
                 )
@@ -118,9 +118,9 @@ internal class ModuleRenderer(
             line("typeParameters = ${renderTypeParameterNames(summary.typeParameters)},")
             line("variants = listOf(")
             indented {
-              summary.variants.entries.sortedBy { it.key }.forEach { (variantName, variant) ->
+              summary.variants.entries.sortedBy { it.value.index }.forEach { (variantName, variant) ->
                 line(
-                  "MoveVariantDescriptor(name = ${quote(variantName)}, fields = listOf(${variant.fields.fields.entries.sortedBy { it.key }.joinToString(", ") { (fieldName, field) -> "MoveFieldDescriptor(name = ${quote(fieldName)}, type = ${renderMoveType(field.type)}, doc = ${renderNullableString(field.doc)})" }}), doc = ${renderNullableString(variant.doc)}),"
+                  "MoveVariantDescriptor(name = ${quote(variantName)}, fields = listOf(${variant.fields.fields.entries.sortedBy { it.value.index }.joinToString(", ") { (fieldName, field) -> "MoveFieldDescriptor(name = ${quote(fieldName)}, type = ${renderMoveType(field.type)}, doc = ${renderNullableString(field.doc)})" }}), doc = ${renderNullableString(variant.doc)}),"
                 )
               }
             }
@@ -208,7 +208,7 @@ internal class ModuleRenderer(
       }
       writer.line()
 
-      if (rawParameters.isNotEmpty()) {
+      if (rawParameters.isNotEmpty() && userParameters.none { containsObjectUid(it.type) }) {
         writer.line(
           "public fun $functionName(dsl: PtbDsl, ${typeArgumentsParameter}${rawParameters.joinToString(", ")}${if (rawParameters.isNotEmpty()) ", " else ""}packageId: String = DEFAULT_PACKAGE): Argument.Result ="
         )
@@ -306,6 +306,7 @@ internal class ModuleRenderer(
         when {
           isStringType(type) -> "String"
           isOptionType(type) -> "${renderRawType(type.typeArguments.single().argument)}?"
+          isObjectUidType(type) -> "Nothing"
           isObjectIdType(type) -> "String"
           else -> "String"
         }
@@ -360,6 +361,19 @@ internal class ModuleRenderer(
       type.module.name == "object" &&
       (type.name == "ID" || type.name == "UID")
   }
+
+  private fun isObjectUidType(type: MoveType.Datatype): Boolean =
+    resolveAddress(type.module.address) == "0x0000000000000000000000000000000000000000000000000000000000000002" &&
+      type.module.name == "object" && type.name == "UID"
+
+  private fun containsObjectUid(type: MoveType): Boolean =
+    when (type) {
+      is MoveType.Reference -> containsObjectUid(type.inner)
+      is MoveType.Vector -> containsObjectUid(type.elementType)
+      is MoveType.Datatype ->
+        isObjectUidType(type) || type.typeArguments.any { containsObjectUid(it.argument) }
+      else -> false
+    }
 }
 
 private fun canonicalAddress(value: String): String {
