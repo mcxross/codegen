@@ -9,6 +9,7 @@ import xyz.mcxross.codegen.core.CodeGenerator
 import xyz.mcxross.codegen.core.CodegenSchema
 import xyz.mcxross.codegen.core.TargetName
 import xyz.mcxross.codegen.sui.SuiBackend
+import xyz.mcxross.codegen.network.KtorRemoteJsonClient
 
 public class Cli(private val fileSystem: FileSystem = FileSystem.SYSTEM) {
   public fun run(arguments: List<String>): Int {
@@ -42,13 +43,12 @@ public class Cli(private val fileSystem: FileSystem = FileSystem.SYSTEM) {
     val baseDirectory = path.parent ?: ".".toPath()
     if (!content.contains("\"schemaVersion\"")) return usageError("Configuration requires schemaVersion ${CodegenSchema.currentVersion}")
     val registry = BackendRegistry().apply { register(SuiBackend); register(AptosBackend) }
-    val generator = CodeGenerator(registry, fileSystem)
     if (command == "clean") {
       val parts = target!!.split(':')
       if (parts.size != 2) return usageError("Target must be backend:target")
       val id = try { BackendId(parts[0]) } catch (error: IllegalArgumentException) { return usageError(error.message ?: "Invalid backend") }
       val name = try { TargetName(parts[1]) } catch (error: IllegalArgumentException) { return usageError(error.message ?: "Invalid target") }
-      val cleaned = generator.clean(content, baseDirectory, id, name)
+      val cleaned = CodeGenerator(registry, fileSystem).clean(content, baseDirectory, id, name)
       if (cleaned.diagnostics.isNotEmpty()) {
         cleaned.diagnostics.forEach { println(it.message) }
         return 1
@@ -56,7 +56,11 @@ public class Cli(private val fileSystem: FileSystem = FileSystem.SYSTEM) {
       println(if (cleaned.removed) "Cleaned $target" else "No owned output for $target")
       return 0
     }
-    val report = if (command == "validate" || dryRun) generator.plan(content, baseDirectory) else generator.generate(content, baseDirectory, target)
+    val client = if (content.contains("\"onChainPackage\"") || content.contains("\"accountModules\"") || content.contains("\"onChainModule\"")) KtorRemoteJsonClient() else null
+    val report = try {
+      val generator = CodeGenerator(registry, fileSystem, client)
+      if (command == "validate" || dryRun) generator.plan(content, baseDirectory) else generator.generate(content, baseDirectory, target)
+    } finally { client?.close() }
     if (report.diagnostics.isNotEmpty()) {
       report.diagnostics.forEach { diagnostic -> println("${diagnostic.target?.let { "$it: " } ?: ""}${diagnostic.message}${diagnostic.location?.let { " ($it)" } ?: ""}") }
       return 1

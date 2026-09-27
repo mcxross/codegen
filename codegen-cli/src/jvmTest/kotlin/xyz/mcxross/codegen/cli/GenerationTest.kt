@@ -15,10 +15,74 @@ import xyz.mcxross.codegen.core.BackendRegistry
 import xyz.mcxross.codegen.core.BackendId
 import xyz.mcxross.codegen.core.CodeGenerator
 import xyz.mcxross.codegen.core.TargetName
+import xyz.mcxross.codegen.core.RemoteJsonClient
+import xyz.mcxross.codegen.core.RemoteJsonResponse
 import xyz.mcxross.codegen.sui.SuiBackend
 
 class GenerationTest {
   private fun engine(): CodeGenerator = CodeGenerator(BackendRegistry().apply { register(SuiBackend); register(AptosBackend) })
+
+  @Test
+  fun networkPackageInputsFetchBothChainsWithoutLocalAbiFiles() {
+    val root = Files.createTempDirectory("on-chain-codegen")
+    val aptosAbi = Path("../test-fixtures/aptos/counter.json").readText()
+    val requests = mutableListOf<String>()
+    val remote = object : RemoteJsonClient {
+      override fun get(url: String): RemoteJsonResponse {
+        requests += url
+        return when {
+          url.contains("cursor=next-page") -> RemoteJsonResponse("[]")
+          url.contains("/modules?") -> RemoteJsonResponse("[$aptosAbi]", "next-page")
+          else -> error("Unexpected GET $url")
+        }
+      }
+
+      override fun post(url: String, body: String): String {
+        requests += url
+        assertContains(body, "object(address:")
+        val page = when {
+          body.contains("modules(first:") -> "\"modules\":{\"nodes\":[{\"name\":\"counter\"}],\"pageInfo\":{\"hasNextPage\":false,\"endCursor\":null}}"
+          body.contains("functions(first:") -> "\"module\":{\"functions\":{\"nodes\":[{\"name\":\"set_value\",\"visibility\":\"PUBLIC\",\"isEntry\":true,\"typeParameters\":[],\"parameters\":[{\"signature\":{\"body\":\"u64\"}}],\"return\":[]}],\"pageInfo\":{\"hasNextPage\":false,\"endCursor\":null}}}"
+          body.contains("structs(first:") -> "\"module\":{\"structs\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false,\"endCursor\":null}}}"
+          body.contains("enums(first:") -> "\"module\":{\"enums\":{\"nodes\":[],\"pageInfo\":{\"hasNextPage\":false,\"endCursor\":null}}}"
+          else -> error("Unexpected GraphQL query $body")
+        }
+        return "{\"data\":{\"object\":{\"asMovePackage\":{\"address\":\"0x42\",$page}}}}"
+      }
+    }
+    val config = """
+      {"schemaVersion":1,"output":{"directory":${q("$root/generated")},"kotlin":{"basePackage":"com.acme.generated"}},
+       "chains":{
+         "sui":{"targets":{"counter":{"input":{"kind":"onChainPackage","packageId":"0x42","network":"custom","url":"https://sui.example/graphql"}}}},
+         "aptos":{"targets":{"counter":{"input":{"kind":"accountModules","address":"0x42","network":"custom","url":"https://aptos.example/v1"}}}}
+       }}
+    """.trimIndent()
+    val engine = CodeGenerator(BackendRegistry().apply { register(SuiBackend); register(AptosBackend) }, remoteJson = remote)
+    val report = engine.generate(config, root.toString().toPath())
+    assertTrue(report.diagnostics.isEmpty(), report.diagnostics.toString())
+    assertEquals(2, report.targets.size)
+    assertContains(root.resolve("generated/sui/counter/kotlin/com/acme/generated/sui/counter/Counter.kt").readText(), "arg0")
+    assertTrue(Files.exists(root.resolve("generated/aptos/counter/kotlin/com/acme/generated/aptos/counter/Counter.kt")))
+    assertTrue(requests.any { it.contains("cursor=next-page") })
+  }
+
+  @Test
+  fun onChainSuiInputRejectsAResolvedPackageWithADifferentId() {
+    val root = Files.createTempDirectory("sui-package-id")
+    val remote = object : RemoteJsonClient {
+      override fun get(url: String): RemoteJsonResponse = error("Unexpected GET $url")
+      override fun post(url: String, body: String): String =
+        """{"data":{"object":{"asMovePackage":{"address":"0x43","modules":{"nodes":[{"name":"counter"}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}}}}"""
+    }
+    val config = """
+      {"schemaVersion":1,"output":{"directory":${q("$root/generated")},"kotlin":{"basePackage":"com.acme.generated"}},
+       "chains":{"sui":{"targets":{"counter":{"input":{"kind":"onChainPackage","packageId":"0x42","network":"mainnet"}}}}}}
+    """.trimIndent()
+    val report = CodeGenerator(BackendRegistry().apply { register(SuiBackend) }, remoteJson = remote)
+      .generate(config, root.toString().toPath())
+    assertTrue(report.diagnostics.any { it.message.contains("for requested package") })
+    assertFalse(Files.exists(root.resolve("generated/sui")))
+  }
 
   @Test
   fun sameNamedSuiAndAptosTargetsCoexist() {

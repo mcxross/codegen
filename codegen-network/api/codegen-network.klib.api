@@ -1,0 +1,15 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, macosArm64, macosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <xyz.mcxross.codegen:codegen-network>
+final class xyz.mcxross.codegen.network/KtorRemoteJsonClient : kotlin/AutoCloseable, xyz.mcxross.codegen.core/RemoteJsonClient { // xyz.mcxross.codegen.network/KtorRemoteJsonClient|null[0]
+    constructor <init>() // xyz.mcxross.codegen.network/KtorRemoteJsonClient.<init>|<init>(){}[0]
+
+    final fun close() // xyz.mcxross.codegen.network/KtorRemoteJsonClient.close|close(){}[0]
+    final fun get(kotlin/String): xyz.mcxross.codegen.core/RemoteJsonResponse // xyz.mcxross.codegen.network/KtorRemoteJsonClient.get|get(kotlin.String){}[0]
+    final fun post(kotlin/String, kotlin/String): kotlin/String // xyz.mcxross.codegen.network/KtorRemoteJsonClient.post|post(kotlin.String;kotlin.String){}[0]
+}

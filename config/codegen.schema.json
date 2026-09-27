@@ -77,17 +77,24 @@
     },
     "suiTarget": {
       "type": "object",
-      "required": ["input", "packageId"],
+      "required": ["input"],
       "additionalProperties": false,
+      "allOf": [
+        { "if": { "properties": { "input": { "properties": { "kind": { "enum": ["packageSummaries", "exportedSummaries"] } } } } }, "then": { "required": ["packageId"] } }
+      ],
       "properties": {
         "input": {
-          "type": "object",
-          "required": ["kind", "path"],
-          "additionalProperties": false,
-          "properties": {
-            "kind": { "enum": ["packageSummaries", "exportedSummaries"] },
-            "path": { "type": "string", "minLength": 1 }
-          }
+          "oneOf": [
+            { "type": "object", "required": ["kind", "path"], "additionalProperties": false,
+              "properties": { "kind": { "const": "packageSummaries" }, "path": { "type": "string", "minLength": 1 } } },
+            { "type": "object", "required": ["kind", "path"], "additionalProperties": false,
+              "properties": { "kind": { "const": "exportedSummaries" }, "path": { "type": "string", "minLength": 1 } } },
+            { "type": "object", "required": ["kind", "packageId", "network"], "additionalProperties": false,
+              "if": { "properties": { "network": { "const": "custom" } } },
+              "then": { "required": ["url"] }, "else": { "not": { "required": ["url"] } },
+              "properties": { "kind": { "const": "onChainPackage" }, "packageId": { "type": "string", "pattern": "^0x[0-9a-fA-F]{1,64}$" },
+                "network": { "enum": ["mainnet", "testnet", "devnet", "custom"] }, "url": { "type": "string", "minLength": 1 } } }
+          ]
         },
         "packageId": { "type": "string", "minLength": 1 },
         "packageName": { "type": "string", "minLength": 1 },
@@ -120,13 +127,23 @@
       "additionalProperties": false,
       "properties": {
         "input": {
-          "type": "object",
-          "required": ["kind", "path"],
-          "additionalProperties": false,
-          "properties": {
-            "kind": { "enum": ["moduleAbi", "moduleAbiDirectory"] },
-            "path": { "type": "string", "minLength": 1 }
-          }
+          "oneOf": [
+            { "type": "object", "required": ["kind", "path"], "additionalProperties": false,
+              "properties": { "kind": { "const": "moduleAbi" }, "path": { "type": "string", "minLength": 1 } } },
+            { "type": "object", "required": ["kind", "path"], "additionalProperties": false,
+              "properties": { "kind": { "const": "moduleAbiDirectory" }, "path": { "type": "string", "minLength": 1 } } },
+            { "type": "object", "required": ["kind", "address", "network"], "additionalProperties": false,
+              "if": { "properties": { "network": { "const": "custom" } } },
+              "then": { "required": ["url"] }, "else": { "not": { "required": ["url"] } },
+              "properties": { "kind": { "const": "accountModules" }, "address": { "type": "string", "pattern": "^0x[0-9a-fA-F]{1,64}$" },
+                "network": { "enum": ["mainnet", "testnet", "devnet", "custom"] }, "url": { "type": "string", "minLength": 1 } } },
+            { "type": "object", "required": ["kind", "address", "module", "network"], "additionalProperties": false,
+              "if": { "properties": { "network": { "const": "custom" } } },
+              "then": { "required": ["url"] }, "else": { "not": { "required": ["url"] } },
+              "properties": { "kind": { "const": "onChainModule" }, "address": { "type": "string", "pattern": "^0x[0-9a-fA-F]{1,64}$" },
+                "module": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+                "network": { "enum": ["mainnet", "testnet", "devnet", "custom"] }, "url": { "type": "string", "minLength": 1 } } }
+          ]
         },
         "options": { "$ref": "#/$defs/aptosOptions" },
         "kotlin": {

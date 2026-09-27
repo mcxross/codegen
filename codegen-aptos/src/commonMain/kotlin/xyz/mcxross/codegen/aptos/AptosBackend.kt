@@ -37,7 +37,14 @@ public enum class AptosFunctionKind {
 public data class AptosOptions(public val functions: Set<AptosFunctionKind>? = null)
 
 @Serializable
-public data class AptosInput(public val kind: String, public val path: String)
+public data class AptosInput(
+  public val kind: String,
+  public val path: String? = null,
+  public val address: String? = null,
+  public val module: String? = null,
+  public val network: String? = null,
+  public val url: String? = null,
+)
 
 @Serializable
 public data class AptosKotlinOptions(public val symbols: Map<String, String> = emptyMap())
@@ -97,15 +104,25 @@ public object AptosBackend : ChainBackend<AptosConfiguration> {
         continue
       }
       val identity = "aptos:$name"
-      if (target.input.kind !in setOf("moduleAbi", "moduleAbiDirectory")) {
+      if (target.input.kind !in setOf("moduleAbi", "moduleAbiDirectory", "accountModules", "onChainModule")) {
         diagnostics += Diagnostic("Unknown Aptos input kind: ${target.input.kind}", identity)
         continue
       }
-      val inputPath = context.resolve(target.input.path)
+      val inputPath = target.input.path?.let(context::resolve)
       try {
-        val files = inputFiles(context, target.input.kind, inputPath)
-        require(files.isNotEmpty()) { "No JSON module ABIs found at $inputPath" }
-        val modules = files.map { path -> parseAbi(context.fileSystem.read(path) { readUtf8() }) }
+        val modules = if (target.input.kind in setOf("accountModules", "onChainModule")) {
+          require(inputPath == null) { "On-chain Aptos input cannot have path" }
+          AptosNetworkDiscovery.fetch(context, target.input).map(::parseAbi)
+        } else {
+          require(target.input.address == null && target.input.module == null && target.input.network == null && target.input.url == null) {
+            "Local Aptos input cannot specify network fields"
+          }
+          val path = requireNotNull(inputPath) { "${target.input.kind} requires path" }
+          val files = inputFiles(context, target.input.kind, path)
+          require(files.isNotEmpty()) { "No JSON module ABIs found at $path" }
+          files.map { file -> parseAbi(context.fileSystem.read(file) { readUtf8() }) }
+        }
+        require(modules.isNotEmpty()) { "No Aptos module ABIs found for ${target.input.address ?: inputPath}" }
         val addresses = modules.map { canonicalAddress(it.address) }.toSet()
         require(addresses.size == 1) { "Aptos target $name contains multiple publishing addresses: $addresses" }
         val packageName = "${context.basePackage}.aptos.$name"
@@ -125,11 +142,11 @@ public object AptosBackend : ChainBackend<AptosConfiguration> {
         require(usedOverrides == target.kotlin.symbols.keys) { "Unknown Aptos symbol override identities: ${target.kotlin.symbols.keys - usedOverrides}" }
         targets += TargetPlan(id, name, output, listOf(RuntimeRequirement("xyz.mcxross.codegen:runtime-aptos", CodegenVersion.value)))
       } catch (error: IllegalArgumentException) {
-        diagnostics += Diagnostic(error.message ?: "Invalid Aptos ABI", identity, inputPath.toString())
+        diagnostics += Diagnostic(error.message ?: "Invalid Aptos ABI", identity, inputPath?.toString() ?: target.input.address)
       } catch (error: kotlinx.serialization.SerializationException) {
-        diagnostics += Diagnostic(error.message ?: "Invalid Aptos ABI", identity, inputPath.toString())
+        diagnostics += Diagnostic(error.message ?: "Invalid Aptos ABI", identity, inputPath?.toString() ?: target.input.address)
       } catch (error: okio.IOException) {
-        diagnostics += Diagnostic(error.message ?: "Cannot read Aptos ABI", identity, inputPath.toString())
+        diagnostics += Diagnostic(error.message ?: "Cannot read Aptos ABI", identity, inputPath?.toString() ?: target.input.address)
       }
     }
     return PlanningResult(targets, diagnostics)

@@ -75,16 +75,42 @@ abstract class AptosTargetSpec @Inject constructor(private val targetName: Strin
 abstract class SuiInputSpec {
   abstract val kind: Property<String>
   abstract val directory: DirectoryProperty
+  abstract val packageId: Property<String>
+  abstract val network: Property<String>
+  abstract val url: Property<String>
   fun packageSummaries(value: Directory) { kind.set("packageSummaries"); directory.set(value) }
   fun exportedSummaries(value: Directory) { kind.set("exportedSummaries"); directory.set(value) }
+  fun onChainPackage(packageId: String, network: String, url: String? = null) {
+    kind.set("onChainPackage")
+    this.packageId.set(packageId)
+    this.network.set(network)
+    if (url != null) this.url.set(url)
+  }
 }
 
 abstract class AptosInputSpec {
   abstract val kind: Property<String>
   abstract val file: RegularFileProperty
   abstract val directory: DirectoryProperty
+  abstract val address: Property<String>
+  abstract val module: Property<String>
+  abstract val network: Property<String>
+  abstract val url: Property<String>
   fun moduleAbi(value: RegularFile) { kind.set("moduleAbi"); file.set(value) }
   fun moduleAbiDirectory(value: Directory) { kind.set("moduleAbiDirectory"); directory.set(value) }
+  fun accountModules(address: String, network: String, url: String? = null) {
+    kind.set("accountModules")
+    this.address.set(address)
+    this.network.set(network)
+    if (url != null) this.url.set(url)
+  }
+  fun onChainModule(address: String, module: String, network: String, url: String? = null) {
+    kind.set("onChainModule")
+    this.address.set(address)
+    this.module.set(module)
+    this.network.set(network)
+    if (url != null) this.url.set(url)
+  }
 }
 
 abstract class SuiTargetOptions {

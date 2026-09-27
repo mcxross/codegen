@@ -65,14 +65,19 @@ class CodegenPlugin : Plugin<Project> {
       task.targetName.set(target.name)
       task.basePackage.set(extension.basePackage)
       task.inputKind.set(target.input.kind)
-      task.packageId.set(target.packageId)
+      task.packageId.set(target.packageId.orElse(target.input.packageId).orElse(""))
+      task.inputPackageId.set(target.input.packageId)
+      task.inputNetwork.set(target.input.network)
+      task.inputUrl.set(target.input.url)
       task.optionsJson.set(project.provider { Json.encodeToString(SuiOptions(target.options.privateFunctions.orNull ?: extension.sui.options.privateFunctions.orNull, target.options.dependencies.orNull ?: extension.sui.options.dependencies.orNull)) })
       task.packageName.set(target.packageName)
       task.modules.set(target.modules)
       task.symbols.set(target.symbols.orElse(emptyMap()))
-      task.inputPath.set(target.input.directory.map { it.asFile.absolutePath })
+      task.inputPath.set(project.provider { if (target.input.kind.get() == "onChainPackage") "" else target.input.directory.get().asFile.absolutePath })
       task.baseDirectory.set(project.layout.projectDirectory)
-      task.semanticInputs.from(target.input.directory.map { dir -> project.fileTree(dir.asFile) { it.include("**/*.json", "Move.toml") } })
+      task.semanticInputs.from(project.provider { if (target.input.kind.get() == "onChainPackage") emptyList<java.io.File>() else project.fileTree(target.input.directory.get().asFile) { it.include("**/*.json", "Move.toml") } })
+      task.outputs.upToDateWhen { target.input.kind.get() != "onChainPackage" }
+      task.outputs.cacheIf { target.input.kind.get() != "onChainPackage" }
       task.outputRoot.set(project.layout.buildDirectory.dir(target.sourceSet.map { "generated/codegen/$it/sui/${target.name}" }))
     }
   }
@@ -86,11 +91,25 @@ class CodegenPlugin : Plugin<Project> {
       task.basePackage.set(extension.basePackage)
       task.inputKind.set(target.input.kind)
       task.packageId.set("")
+      task.inputAddress.set(target.input.address)
+      task.inputModule.set(target.input.module)
+      task.inputNetwork.set(target.input.network)
+      task.inputUrl.set(target.input.url)
       task.optionsJson.set(project.provider { Json.encodeToString(AptosOptions(target.options.functions.orNull ?: extension.aptos.options.functions.orNull)) })
       task.symbols.set(target.symbols.orElse(emptyMap()))
-      task.inputPath.set(project.provider { if (target.input.kind.get() == "moduleAbi") target.input.file.get().asFile.absolutePath else target.input.directory.get().asFile.absolutePath })
+      task.inputPath.set(project.provider { when (target.input.kind.get()) {
+        "moduleAbi" -> target.input.file.get().asFile.absolutePath
+        "moduleAbiDirectory" -> target.input.directory.get().asFile.absolutePath
+        else -> ""
+      } })
       task.baseDirectory.set(project.layout.projectDirectory)
-      task.semanticInputs.from(project.provider { if (target.input.kind.get() == "moduleAbi") target.input.file.get().asFile else project.fileTree(target.input.directory.get().asFile) { it.include("*.json") } })
+      task.semanticInputs.from(project.provider { when (target.input.kind.get()) {
+        "moduleAbi" -> target.input.file.get().asFile
+        "moduleAbiDirectory" -> project.fileTree(target.input.directory.get().asFile) { it.include("*.json") }
+        else -> emptyList<java.io.File>()
+      } })
+      task.outputs.upToDateWhen { target.input.kind.get() !in setOf("accountModules", "onChainModule") }
+      task.outputs.cacheIf { target.input.kind.get() !in setOf("accountModules", "onChainModule") }
       task.outputRoot.set(project.layout.buildDirectory.dir(target.sourceSet.map { "generated/codegen/$it/aptos/${target.name}" }))
     }
   }

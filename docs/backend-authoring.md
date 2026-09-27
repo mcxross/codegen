@@ -2,6 +2,8 @@
 
 A backend owns its input format and chain semantics. The core engine owns configuration dispatch, target identity, generated path checks, and file replacement. Keep this boundary: `plan` reads declared inputs and returns source files; it does not write output.
 
+For a network-backed input, read through `PlanningContext.remoteJson`. The CLI and Gradle frontend supply the multiplatform transport from `codegen-network`; tests can supply a small `RemoteJsonClient` fixture. Validate the network and address before making requests, check response identities before rendering, and report remote failures as diagnostics. A Gradle adapter for a remote input must disable up-to-date and build-cache reuse unless it first materializes a versioned local snapshot as an input file.
+
 ```kotlin
 @Serializable
 public data class ExampleConfiguration(val targets: Map<String, String>)

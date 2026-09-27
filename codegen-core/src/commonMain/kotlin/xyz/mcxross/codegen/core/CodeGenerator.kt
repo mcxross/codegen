@@ -77,12 +77,21 @@ public class PlanningContext(
   public val fileSystem: FileSystem,
   public val baseDirectory: Path,
   public val basePackage: String,
+  public val remoteJson: RemoteJsonClient? = null,
 ) {
   public fun resolve(path: String): Path {
     val value = path.toPath(normalize = true)
     return if (value.isAbsolute) value else baseDirectory / value
   }
 }
+
+/** Transport supplied by a frontend for chain-specific on-chain inputs. */
+public interface RemoteJsonClient {
+  public fun get(url: String): RemoteJsonResponse
+  public fun post(url: String, body: String): String
+}
+
+public data class RemoteJsonResponse(public val body: String, public val nextCursor: String? = null)
 
 public interface ChainBackend<C : Any> {
   public val id: BackendId
@@ -120,6 +129,7 @@ public class BackendRegistry {
 public class CodeGenerator(
   private val registry: BackendRegistry,
   private val fileSystem: FileSystem = FileSystem.SYSTEM,
+  private val remoteJson: RemoteJsonClient? = null,
 ) {
   private val json = Json { ignoreUnknownKeys = false }
 
@@ -140,7 +150,7 @@ public class CodeGenerator(
     if (!isPackageName(basePackage)) {
       return PlanningResult(diagnostics = listOf(Diagnostic("Invalid Kotlin basePackage: $basePackage")))
     }
-    val context = PlanningContext(fileSystem, baseDirectory, basePackage)
+    val context = PlanningContext(fileSystem, baseDirectory, basePackage, remoteJson)
     val plans = mutableListOf<TargetPlan>()
     val diagnostics = mutableListOf<Diagnostic>()
     for ((rawId, value) in document.chains.toList().sortedBy { it.first }) {

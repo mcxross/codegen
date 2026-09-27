@@ -6,12 +6,16 @@ serialization = "1.9.0"
 kaptos = "1.0.0"
 ksui = "2.2.8-SNAPSHOT"
 bcs = "0.1.3"
+ktor = "3.6.0"
 
 [libraries]
 okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 kaptos = { module = "xyz.mcxross.kaptos:kaptos", version.ref = "kaptos" }
 bcs = { module = "xyz.mcxross.bcs:bcs", version.ref = "bcs" }
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-engine-defaults = { module = "io.ktor:ktor-client-engine-defaults", version.ref = "ktor" }
+coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version = "1.10.2" }
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

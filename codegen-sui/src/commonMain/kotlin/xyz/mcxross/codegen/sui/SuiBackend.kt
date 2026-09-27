@@ -30,7 +30,13 @@ public data class SuiOptions(
 )
 
 @Serializable
-public data class SuiInput(public val kind: String, public val path: String)
+public data class SuiInput(
+  public val kind: String,
+  public val path: String? = null,
+  public val packageId: String? = null,
+  public val network: String? = null,
+  public val url: String? = null,
+)
 
 @Serializable
 public data class SuiKotlinOptions(public val symbols: Map<String, String> = emptyMap())
@@ -38,7 +44,7 @@ public data class SuiKotlinOptions(public val symbols: Map<String, String> = emp
 @Serializable
 public data class SuiTarget(
   public val input: SuiInput,
-  public val packageId: String,
+  public val packageId: String? = null,
   public val packageName: String? = null,
   public val modules: List<String>? = null,
   public val options: SuiOptions = SuiOptions(),
@@ -64,26 +70,41 @@ public object SuiBackend : ChainBackend<SuiConfiguration> {
         continue
       }
       val identity = "sui:$name"
-      if (target.input.kind !in setOf("packageSummaries", "exportedSummaries")) {
+      if (target.input.kind !in setOf("packageSummaries", "exportedSummaries", "onChainPackage")) {
         diagnostics += Diagnostic("Unknown Sui input kind: ${target.input.kind}", identity)
         continue
       }
-      val inputPath = context.resolve(target.input.path)
+      val inputPath = target.input.path?.let(context::resolve)
       val renderConfig = SuiRenderConfig(
         basePackage = "${context.basePackage}.sui.$name",
         privateFunctions = target.options.privateFunctions ?: configuration.options.privateFunctions ?: PrivateFunctionMode.ENTRY,
       )
       val includeDependencies = (target.options.dependencies ?: configuration.options.dependencies ?: SuiDependencies.ROOT_ONLY) == SuiDependencies.ALL
-      val packageConfig = PackageConfig(target.packageId, inputPath.toString(), target.packageName, target.modules)
       try {
-        if (target.input.kind == "exportedSummaries") {
-          require(context.fileSystem.exists(inputPath / "root_package_metadata.json")) {
-            "exportedSummaries requires root_package_metadata.json at $inputPath"
-          }
+        val packageId = target.input.packageId ?: target.packageId
+        requireNotNull(packageId) { "Sui packageId is required" }
+        require(target.input.packageId == null || target.packageId == null || target.input.packageId == target.packageId) {
+          "Sui input packageId conflicts with target packageId"
         }
-        val resolved = PackageDiscovery.resolve(context.fileSystem, packageConfig)
+        val resolved = if (target.input.kind == "onChainPackage") {
+          require(inputPath == null) { "onChainPackage cannot have path" }
+          require(!includeDependencies) { "onChainPackage supports dependencies=rootOnly; use exportedSummaries for dependency modules" }
+          SuiNetworkDiscovery.resolve(context, packageId, target.input.network, target.input.url, target.packageName, target.modules)
+        } else {
+          val path = requireNotNull(inputPath) { "${target.input.kind} requires path" }
+          require(target.input.packageId == null && target.input.network == null && target.input.url == null) {
+            "Local Sui input cannot specify network fields"
+          }
+          val packageConfig = PackageConfig(packageId, path.toString(), target.packageName, target.modules)
+          if (target.input.kind == "exportedSummaries") {
+            require(context.fileSystem.exists(path / "root_package_metadata.json")) {
+              "exportedSummaries requires root_package_metadata.json at $path"
+            }
+          }
+          PackageDiscovery.resolve(context.fileSystem, packageConfig)
+        }
         val selected = resolved.modules.filter { it.isMainPackage || includeDependencies }
-        require(selected.any { it.isMainPackage }) { "No root-package Sui modules found at $inputPath" }
+        require(selected.any { it.isMainPackage }) { "No root-package Sui modules found for $packageId" }
         val files = mutableListOf<GeneratedFile>()
         val symbols = mutableSetOf<String>()
         val usedOverrides = mutableSetOf<String>()
@@ -107,13 +128,15 @@ public object SuiBackend : ChainBackend<SuiConfiguration> {
         require(usedOverrides == target.kotlin.symbols.keys) { "Unknown Sui symbol override identities: ${target.kotlin.symbols.keys - usedOverrides}" }
         targets += TargetPlan(id, name, files, listOf(RuntimeRequirement("xyz.mcxross.codegen:runtime-sui", CodegenVersion.value)))
       } catch (error: IllegalArgumentException) {
-        diagnostics += Diagnostic(error.message ?: "Invalid Sui input", identity, inputPath.toString())
+        diagnostics += Diagnostic(error.message ?: "Invalid Sui input", identity, inputPath?.toString() ?: packageIdLocation(target))
       } catch (error: IllegalStateException) {
-        diagnostics += Diagnostic(error.message ?: "Invalid Sui input", identity, inputPath.toString())
+        diagnostics += Diagnostic(error.message ?: "Invalid Sui input", identity, inputPath?.toString() ?: packageIdLocation(target))
       } catch (error: okio.IOException) {
-        diagnostics += Diagnostic(error.message ?: "Cannot read Sui input", identity, inputPath.toString())
+        diagnostics += Diagnostic(error.message ?: "Cannot read Sui input", identity, inputPath?.toString() ?: packageIdLocation(target))
       }
     }
     return PlanningResult(targets, diagnostics)
   }
 }
+
+private fun packageIdLocation(target: SuiTarget): String? = target.input.packageId ?: target.packageId

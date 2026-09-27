@@ -18,6 +18,7 @@ kotlin {
   }
   sourceSets { commonMain.dependencies {
     implementation(project(":codegen-core"))
+    implementation(project(":codegen-network"))
     implementation(project(":codegen-sui"))
     implementation(project(":codegen-aptos"))
   } }

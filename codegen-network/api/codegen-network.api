@@ -1,0 +1,7 @@
+public final class xyz/mcxross/codegen/network/KtorRemoteJsonClient : java/lang/AutoCloseable, xyz/mcxross/codegen/core/RemoteJsonClient {
+	public fun <init> ()V
+	public fun close ()V
+	public fun get (Ljava/lang/String;)Lxyz/mcxross/codegen/core/RemoteJsonResponse;
+	public fun post (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+

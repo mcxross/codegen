@@ -2,12 +2,59 @@ package xyz.mcxross.codegen.gradle
 
 import java.io.File
 import java.nio.file.Files
+import java.net.InetSocketAddress
+import java.util.concurrent.atomic.AtomicInteger
+import com.sun.net.httpserver.HttpServer
 import kotlin.test.Test
 import kotlin.test.assertTrue
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.testkit.runner.TaskOutcome
 
 class CodegenTestKitTest {
+  @Test
+  fun `on-chain target fetches again on the next Gradle run`() {
+    val calls = AtomicInteger()
+    val abi = File("../test-fixtures/aptos/counter.json").readBytes()
+    val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+    server.createContext("/v1/accounts/0x42/module/counter") { exchange ->
+      calls.incrementAndGet()
+      exchange.responseHeaders.add("Content-Type", "application/json")
+      exchange.sendResponseHeaders(200, abi.size.toLong())
+      exchange.responseBody.use { it.write(abi) }
+    }
+    server.start()
+    try {
+      val project = Files.createTempDirectory("codegen-network-testkit").toFile()
+      val kotlinVersion = System.getProperty("codegen.kotlinVersion")
+      File(project, "settings.gradle.kts").writeText("rootProject.name = \"network-consumer\"\n")
+      File(project, "build.gradle.kts").writeText("""
+        plugins {
+          id("org.jetbrains.kotlin.jvm") version "$kotlinVersion"
+          id("xyz.mcxross.codegen")
+        }
+
+        codegen {
+          aptos {
+            target("counter") {
+              input.onChainModule("0x42", "counter", "custom", "http://127.0.0.1:${server.address.port}/v1")
+            }
+          }
+        }
+      """.trimIndent())
+      fun run() = GradleRunner.create()
+        .withProjectDir(project)
+        .withArguments("generateCodegenAptosCounter", "--configuration-cache")
+        .withPluginClasspath()
+        .build()
+      assertTrue(run().task(":generateCodegenAptosCounter")?.outcome == TaskOutcome.SUCCESS)
+      val second = run()
+      assertTrue(second.task(":generateCodegenAptosCounter")?.outcome == TaskOutcome.SUCCESS, second.output)
+      assertTrue(calls.get() == 2)
+    } finally {
+      server.stop(0)
+    }
+  }
+
   @Test
   fun `two independent targets generate and become up to date`() {
     val project = Files.createTempDirectory("codegen-testkit").toFile()

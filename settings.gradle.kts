@@ -26,6 +26,7 @@ rootProject.name = "codegen"
 
 include(
   ":codegen-core",
+  ":codegen-network",
   ":codegen-move",
   ":codegen-sui",
   ":codegen-aptos",

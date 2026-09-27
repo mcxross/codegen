@@ -71,16 +71,25 @@ final class xyz.mcxross.codegen.sui/SuiConfiguration { // xyz.mcxross.codegen.su
 }
 
 final class xyz.mcxross.codegen.sui/SuiInput { // xyz.mcxross.codegen.sui/SuiInput|null[0]
-    constructor <init>(kotlin/String, kotlin/String) // xyz.mcxross.codegen.sui/SuiInput.<init>|<init>(kotlin.String;kotlin.String){}[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ...) // xyz.mcxross.codegen.sui/SuiInput.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?){}[0]
 
     final val kind // xyz.mcxross.codegen.sui/SuiInput.kind|{}kind[0]
         final fun <get-kind>(): kotlin/String // xyz.mcxross.codegen.sui/SuiInput.kind.<get-kind>|<get-kind>(){}[0]
+    final val network // xyz.mcxross.codegen.sui/SuiInput.network|{}network[0]
+        final fun <get-network>(): kotlin/String? // xyz.mcxross.codegen.sui/SuiInput.network.<get-network>|<get-network>(){}[0]
+    final val packageId // xyz.mcxross.codegen.sui/SuiInput.packageId|{}packageId[0]
+        final fun <get-packageId>(): kotlin/String? // xyz.mcxross.codegen.sui/SuiInput.packageId.<get-packageId>|<get-packageId>(){}[0]
     final val path // xyz.mcxross.codegen.sui/SuiInput.path|{}path[0]
-        final fun <get-path>(): kotlin/String // xyz.mcxross.codegen.sui/SuiInput.path.<get-path>|<get-path>(){}[0]
+        final fun <get-path>(): kotlin/String? // xyz.mcxross.codegen.sui/SuiInput.path.<get-path>|<get-path>(){}[0]
+    final val url // xyz.mcxross.codegen.sui/SuiInput.url|{}url[0]
+        final fun <get-url>(): kotlin/String? // xyz.mcxross.codegen.sui/SuiInput.url.<get-url>|<get-url>(){}[0]
 
     final fun component1(): kotlin/String // xyz.mcxross.codegen.sui/SuiInput.component1|component1(){}[0]
-    final fun component2(): kotlin/String // xyz.mcxross.codegen.sui/SuiInput.component2|component2(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ...): xyz.mcxross.codegen.sui/SuiInput // xyz.mcxross.codegen.sui/SuiInput.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun component2(): kotlin/String? // xyz.mcxross.codegen.sui/SuiInput.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // xyz.mcxross.codegen.sui/SuiInput.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // xyz.mcxross.codegen.sui/SuiInput.component4|component4(){}[0]
+    final fun component5(): kotlin/String? // xyz.mcxross.codegen.sui/SuiInput.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ...): xyz.mcxross.codegen.sui/SuiInput // xyz.mcxross.codegen.sui/SuiInput.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.sui/SuiInput.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.sui/SuiInput.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // xyz.mcxross.codegen.sui/SuiInput.toString|toString(){}[0]
@@ -159,7 +168,7 @@ final class xyz.mcxross.codegen.sui/SuiOptions { // xyz.mcxross.codegen.sui/SuiO
 }
 
 final class xyz.mcxross.codegen.sui/SuiTarget { // xyz.mcxross.codegen.sui/SuiTarget|null[0]
-    constructor <init>(xyz.mcxross.codegen.sui/SuiInput, kotlin/String, kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., xyz.mcxross.codegen.sui/SuiOptions = ..., xyz.mcxross.codegen.sui/SuiKotlinOptions = ...) // xyz.mcxross.codegen.sui/SuiTarget.<init>|<init>(xyz.mcxross.codegen.sui.SuiInput;kotlin.String;kotlin.String?;kotlin.collections.List<kotlin.String>?;xyz.mcxross.codegen.sui.SuiOptions;xyz.mcxross.codegen.sui.SuiKotlinOptions){}[0]
+    constructor <init>(xyz.mcxross.codegen.sui/SuiInput, kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., xyz.mcxross.codegen.sui/SuiOptions = ..., xyz.mcxross.codegen.sui/SuiKotlinOptions = ...) // xyz.mcxross.codegen.sui/SuiTarget.<init>|<init>(xyz.mcxross.codegen.sui.SuiInput;kotlin.String?;kotlin.String?;kotlin.collections.List<kotlin.String>?;xyz.mcxross.codegen.sui.SuiOptions;xyz.mcxross.codegen.sui.SuiKotlinOptions){}[0]
 
     final val input // xyz.mcxross.codegen.sui/SuiTarget.input|{}input[0]
         final fun <get-input>(): xyz.mcxross.codegen.sui/SuiInput // xyz.mcxross.codegen.sui/SuiTarget.input.<get-input>|<get-input>(){}[0]
@@ -170,17 +179,17 @@ final class xyz.mcxross.codegen.sui/SuiTarget { // xyz.mcxross.codegen.sui/SuiTa
     final val options // xyz.mcxross.codegen.sui/SuiTarget.options|{}options[0]
         final fun <get-options>(): xyz.mcxross.codegen.sui/SuiOptions // xyz.mcxross.codegen.sui/SuiTarget.options.<get-options>|<get-options>(){}[0]
     final val packageId // xyz.mcxross.codegen.sui/SuiTarget.packageId|{}packageId[0]
-        final fun <get-packageId>(): kotlin/String // xyz.mcxross.codegen.sui/SuiTarget.packageId.<get-packageId>|<get-packageId>(){}[0]
+        final fun <get-packageId>(): kotlin/String? // xyz.mcxross.codegen.sui/SuiTarget.packageId.<get-packageId>|<get-packageId>(){}[0]
     final val packageName // xyz.mcxross.codegen.sui/SuiTarget.packageName|{}packageName[0]
         final fun <get-packageName>(): kotlin/String? // xyz.mcxross.codegen.sui/SuiTarget.packageName.<get-packageName>|<get-packageName>(){}[0]
 
     final fun component1(): xyz.mcxross.codegen.sui/SuiInput // xyz.mcxross.codegen.sui/SuiTarget.component1|component1(){}[0]
-    final fun component2(): kotlin/String // xyz.mcxross.codegen.sui/SuiTarget.component2|component2(){}[0]
+    final fun component2(): kotlin/String? // xyz.mcxross.codegen.sui/SuiTarget.component2|component2(){}[0]
     final fun component3(): kotlin/String? // xyz.mcxross.codegen.sui/SuiTarget.component3|component3(){}[0]
     final fun component4(): kotlin.collections/List<kotlin/String>? // xyz.mcxross.codegen.sui/SuiTarget.component4|component4(){}[0]
     final fun component5(): xyz.mcxross.codegen.sui/SuiOptions // xyz.mcxross.codegen.sui/SuiTarget.component5|component5(){}[0]
     final fun component6(): xyz.mcxross.codegen.sui/SuiKotlinOptions // xyz.mcxross.codegen.sui/SuiTarget.component6|component6(){}[0]
-    final fun copy(xyz.mcxross.codegen.sui/SuiInput = ..., kotlin/String = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., xyz.mcxross.codegen.sui/SuiOptions = ..., xyz.mcxross.codegen.sui/SuiKotlinOptions = ...): xyz.mcxross.codegen.sui/SuiTarget // xyz.mcxross.codegen.sui/SuiTarget.copy|copy(xyz.mcxross.codegen.sui.SuiInput;kotlin.String;kotlin.String?;kotlin.collections.List<kotlin.String>?;xyz.mcxross.codegen.sui.SuiOptions;xyz.mcxross.codegen.sui.SuiKotlinOptions){}[0]
+    final fun copy(xyz.mcxross.codegen.sui/SuiInput = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., xyz.mcxross.codegen.sui/SuiOptions = ..., xyz.mcxross.codegen.sui/SuiKotlinOptions = ...): xyz.mcxross.codegen.sui/SuiTarget // xyz.mcxross.codegen.sui/SuiTarget.copy|copy(xyz.mcxross.codegen.sui.SuiInput;kotlin.String?;kotlin.String?;kotlin.collections.List<kotlin.String>?;xyz.mcxross.codegen.sui.SuiOptions;xyz.mcxross.codegen.sui.SuiKotlinOptions){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.sui/SuiTarget.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.sui/SuiTarget.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // xyz.mcxross.codegen.sui/SuiTarget.toString|toString(){}[0]
@@ -212,6 +221,7 @@ final class xyz.mcxross.codegen.sui/SuiTargetBuilder { // xyz.mcxross.codegen.su
         final fun <set-privateFunctions>(xyz.mcxross.codegen.sui/PrivateFunctionMode?) // xyz.mcxross.codegen.sui/SuiTargetBuilder.privateFunctions.<set-privateFunctions>|<set-privateFunctions>(xyz.mcxross.codegen.sui.PrivateFunctionMode?){}[0]
 
     final fun exportedSummaries(kotlin/String) // xyz.mcxross.codegen.sui/SuiTargetBuilder.exportedSummaries|exportedSummaries(kotlin.String){}[0]
+    final fun onChainPackage(kotlin/String, kotlin/String, kotlin/String? = ...) // xyz.mcxross.codegen.sui/SuiTargetBuilder.onChainPackage|onChainPackage(kotlin.String;kotlin.String;kotlin.String?){}[0]
     final fun packageId(kotlin/String) // xyz.mcxross.codegen.sui/SuiTargetBuilder.packageId|packageId(kotlin.String){}[0]
     final fun packageSummaries(kotlin/String) // xyz.mcxross.codegen.sui/SuiTargetBuilder.packageSummaries|packageSummaries(kotlin.String){}[0]
 }

@@ -41,8 +41,8 @@ public final class xyz/mcxross/codegen/core/CleanResult {
 }
 
 public final class xyz/mcxross/codegen/core/CodeGenerator {
-	public fun <init> (Lxyz/mcxross/codegen/core/BackendRegistry;Lokio/FileSystem;)V
-	public synthetic fun <init> (Lxyz/mcxross/codegen/core/BackendRegistry;Lokio/FileSystem;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lxyz/mcxross/codegen/core/BackendRegistry;Lokio/FileSystem;Lxyz/mcxross/codegen/core/RemoteJsonClient;)V
+	public synthetic fun <init> (Lxyz/mcxross/codegen/core/BackendRegistry;Lokio/FileSystem;Lxyz/mcxross/codegen/core/RemoteJsonClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun clean (Ljava/lang/String;Lokio/Path;Lxyz/mcxross/codegen/core/BackendId;Lxyz/mcxross/codegen/core/TargetName;)Lxyz/mcxross/codegen/core/CleanResult;
 	public final fun generate (Ljava/lang/String;Lokio/Path;Ljava/lang/String;)Lxyz/mcxross/codegen/core/PlanningResult;
 	public static synthetic fun generate$default (Lxyz/mcxross/codegen/core/CodeGenerator;Ljava/lang/String;Lokio/Path;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/core/PlanningResult;
@@ -227,10 +227,12 @@ public final class xyz/mcxross/codegen/core/OutputConfiguration$Companion {
 }
 
 public final class xyz/mcxross/codegen/core/PlanningContext {
-	public fun <init> (Lokio/FileSystem;Lokio/Path;Ljava/lang/String;)V
+	public fun <init> (Lokio/FileSystem;Lokio/Path;Ljava/lang/String;Lxyz/mcxross/codegen/core/RemoteJsonClient;)V
+	public synthetic fun <init> (Lokio/FileSystem;Lokio/Path;Ljava/lang/String;Lxyz/mcxross/codegen/core/RemoteJsonClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getBaseDirectory ()Lokio/Path;
 	public final fun getBasePackage ()Ljava/lang/String;
 	public final fun getFileSystem ()Lokio/FileSystem;
+	public final fun getRemoteJson ()Lxyz/mcxross/codegen/core/RemoteJsonClient;
 	public final fun resolve (Ljava/lang/String;)Lokio/Path;
 }
 
@@ -245,6 +247,25 @@ public final class xyz/mcxross/codegen/core/PlanningResult {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDiagnostics ()Ljava/util/List;
 	public final fun getTargets ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class xyz/mcxross/codegen/core/RemoteJsonClient {
+	public abstract fun get (Ljava/lang/String;)Lxyz/mcxross/codegen/core/RemoteJsonResponse;
+	public abstract fun post (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/core/RemoteJsonResponse {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lxyz/mcxross/codegen/core/RemoteJsonResponse;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/core/RemoteJsonResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/core/RemoteJsonResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getNextCursor ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

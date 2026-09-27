@@ -37,6 +37,7 @@ import xyz.mcxross.codegen.sui.SuiOptions
 import xyz.mcxross.codegen.sui.SuiKotlinOptions
 import xyz.mcxross.codegen.sui.SuiTarget
 import xyz.mcxross.codegen.aptos.AptosKotlinOptions
+import xyz.mcxross.codegen.network.KtorRemoteJsonClient
 
 @CacheableTask
 abstract class GenerateCodegenTargetTask : DefaultTask() {
@@ -45,6 +46,11 @@ abstract class GenerateCodegenTargetTask : DefaultTask() {
   @get:Input abstract val basePackage: Property<String>
   @get:Input abstract val inputKind: Property<String>
   @get:Input abstract val packageId: Property<String>
+  @get:Input @get:Optional abstract val inputPackageId: Property<String>
+  @get:Input @get:Optional abstract val inputAddress: Property<String>
+  @get:Input @get:Optional abstract val inputModule: Property<String>
+  @get:Input @get:Optional abstract val inputNetwork: Property<String>
+  @get:Input @get:Optional abstract val inputUrl: Property<String>
   @get:Input @get:Optional abstract val packageName: Property<String>
   @get:Input @get:Optional abstract val modules: ListProperty<String>
   @get:Input abstract val symbols: MapProperty<String, String>
@@ -63,18 +69,28 @@ abstract class GenerateCodegenTargetTask : DefaultTask() {
     val chain = when (backend) {
       "sui" -> {
         val options = json.decodeFromString<SuiOptions>(optionsJson.get())
-        json.encodeToJsonElement(SuiConfiguration.serializer(), SuiConfiguration(targets = mapOf(name to SuiTarget(SuiInput(inputKind.get(), inputPath.get()), packageId.get(), packageName.orNull, modules.orNull?.takeIf { it.isNotEmpty() }, options, SuiKotlinOptions(symbols.get()))))).jsonObject
+        json.encodeToJsonElement(SuiConfiguration.serializer(), SuiConfiguration(targets = mapOf(name to SuiTarget(
+          SuiInput(inputKind.get(), inputPath.orNull?.takeIf(String::isNotBlank), inputPackageId.orNull, inputNetwork.orNull, inputUrl.orNull),
+          packageId.get().takeIf { it.isNotEmpty() }, packageName.orNull, modules.orNull?.takeIf { it.isNotEmpty() }, options, SuiKotlinOptions(symbols.get()),
+        )))).jsonObject
       }
       "aptos" -> {
         val options = json.decodeFromString<AptosOptions>(optionsJson.get())
-        json.encodeToJsonElement(AptosConfiguration.serializer(), AptosConfiguration(targets = mapOf(name to AptosTarget(AptosInput(inputKind.get(), inputPath.get()), options, AptosKotlinOptions(symbols.get()))))).jsonObject
+        json.encodeToJsonElement(AptosConfiguration.serializer(), AptosConfiguration(targets = mapOf(name to AptosTarget(
+          AptosInput(inputKind.get(), inputPath.orNull?.takeIf(String::isNotBlank), inputAddress.orNull, inputModule.orNull, inputNetwork.orNull, inputUrl.orNull),
+          options, AptosKotlinOptions(symbols.get()),
+        )))).jsonObject
       }
       else -> error("Unknown built-in backend: $backend")
     }
     val parent = outputRoot.get().asFile.parentFile.parentFile
     val document = CodegenDocument(CodegenSchema.currentVersion, OutputConfiguration(parent.absolutePath, KotlinOutput(basePackage.get())), mapOf(backend to chain))
     val registry = BackendRegistry().apply { register(SuiBackend); register(AptosBackend) }
-    val report = CodeGenerator(registry).generate(json.encodeToString(document), baseDirectory.get().asFile.absolutePath.toPath())
+    val network = inputKind.get() in setOf("onChainPackage", "accountModules", "onChainModule")
+    val client = if (network) KtorRemoteJsonClient() else null
+    val report = try {
+      CodeGenerator(registry, remoteJson = client).generate(json.encodeToString(document), baseDirectory.get().asFile.absolutePath.toPath())
+    } finally { client?.close() }
     require(report.diagnostics.isEmpty()) { report.diagnostics.joinToString("\n") { it.message } }
   }
 }

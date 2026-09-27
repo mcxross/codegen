@@ -21,13 +21,14 @@ description = "Kotlin code generation for Move contracts"
 
 val permittedDependencies = mapOf(
   "codegen-core" to emptyList(),
+  "codegen-network" to listOf("codegen-core"),
   "codegen-move" to listOf("codegen-core"),
   "codegen-sui" to listOf("codegen-core", "codegen-move"),
   "codegen-aptos" to listOf("codegen-core", "codegen-move"),
   "runtime-sui" to emptyList(),
   "runtime-aptos" to emptyList(),
-  "codegen-cli" to listOf("codegen-core", "codegen-sui", "codegen-aptos"),
-  "gradle-plugin" to listOf("codegen-core", "codegen-sui", "codegen-aptos"),
+  "codegen-cli" to listOf("codegen-core", "codegen-network", "codegen-sui", "codegen-aptos"),
+  "gradle-plugin" to listOf("codegen-core", "codegen-network", "codegen-sui", "codegen-aptos"),
 )
 
 val checkDependencyBoundaries by tasks.registering(CheckDependencyBoundariesTask::class) {

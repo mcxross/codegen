@@ -20,6 +20,7 @@ java { withSourcesJar() }
 
 dependencies {
   implementation(project(":codegen-core"))
+  implementation(project(":codegen-network"))
   implementation(project(":codegen-sui"))
   implementation(project(":codegen-aptos"))
   implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:${libs.versions.kotlin.get()}")

@@ -7,11 +7,19 @@ public abstract class xyz/mcxross/codegen/gradle/AptosBlock {
 
 public abstract class xyz/mcxross/codegen/gradle/AptosInputSpec {
 	public fun <init> ()V
+	public final fun accountModules (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public static synthetic fun accountModules$default (Lxyz/mcxross/codegen/gradle/AptosInputSpec;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
+	public abstract fun getAddress ()Lorg/gradle/api/provider/Property;
 	public abstract fun getDirectory ()Lorg/gradle/api/file/DirectoryProperty;
 	public abstract fun getFile ()Lorg/gradle/api/file/RegularFileProperty;
 	public abstract fun getKind ()Lorg/gradle/api/provider/Property;
+	public abstract fun getModule ()Lorg/gradle/api/provider/Property;
+	public abstract fun getNetwork ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUrl ()Lorg/gradle/api/provider/Property;
 	public final fun moduleAbi (Lorg/gradle/api/file/RegularFile;)V
 	public final fun moduleAbiDirectory (Lorg/gradle/api/file/Directory;)V
+	public final fun onChainModule (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public static synthetic fun onChainModule$default (Lxyz/mcxross/codegen/gradle/AptosInputSpec;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
 }
 
 public abstract class xyz/mcxross/codegen/gradle/AptosTargetOptions {
@@ -49,8 +57,13 @@ public abstract class xyz/mcxross/codegen/gradle/GenerateCodegenTargetTask : org
 	public abstract fun getBackendId ()Lorg/gradle/api/provider/Property;
 	public abstract fun getBaseDirectory ()Lorg/gradle/api/file/DirectoryProperty;
 	public abstract fun getBasePackage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInputAddress ()Lorg/gradle/api/provider/Property;
 	public abstract fun getInputKind ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInputModule ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInputNetwork ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInputPackageId ()Lorg/gradle/api/provider/Property;
 	public abstract fun getInputPath ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInputUrl ()Lorg/gradle/api/provider/Property;
 	public abstract fun getModules ()Lorg/gradle/api/provider/ListProperty;
 	public abstract fun getOptionsJson ()Lorg/gradle/api/provider/Property;
 	public abstract fun getOutputRoot ()Lorg/gradle/api/file/DirectoryProperty;
@@ -73,6 +86,11 @@ public abstract class xyz/mcxross/codegen/gradle/SuiInputSpec {
 	public final fun exportedSummaries (Lorg/gradle/api/file/Directory;)V
 	public abstract fun getDirectory ()Lorg/gradle/api/file/DirectoryProperty;
 	public abstract fun getKind ()Lorg/gradle/api/provider/Property;
+	public abstract fun getNetwork ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPackageId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUrl ()Lorg/gradle/api/provider/Property;
+	public final fun onChainPackage (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public static synthetic fun onChainPackage$default (Lxyz/mcxross/codegen/gradle/SuiInputSpec;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
 	public final fun packageSummaries (Lorg/gradle/api/file/Directory;)V
 }
 

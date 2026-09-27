@@ -21,6 +21,11 @@ abstract interface <#A: kotlin/Any> xyz.mcxross.codegen.core/ChainBackend { // x
     abstract fun plan(#A, xyz.mcxross.codegen.core/PlanningContext): xyz.mcxross.codegen.core/PlanningResult // xyz.mcxross.codegen.core/ChainBackend.plan|plan(1:0;xyz.mcxross.codegen.core.PlanningContext){}[0]
 }
 
+abstract interface xyz.mcxross.codegen.core/RemoteJsonClient { // xyz.mcxross.codegen.core/RemoteJsonClient|null[0]
+    abstract fun get(kotlin/String): xyz.mcxross.codegen.core/RemoteJsonResponse // xyz.mcxross.codegen.core/RemoteJsonClient.get|get(kotlin.String){}[0]
+    abstract fun post(kotlin/String, kotlin/String): kotlin/String // xyz.mcxross.codegen.core/RemoteJsonClient.post|post(kotlin.String;kotlin.String){}[0]
+}
+
 final class xyz.mcxross.codegen.core/BackendId { // xyz.mcxross.codegen.core/BackendId|null[0]
     constructor <init>(kotlin/String) // xyz.mcxross.codegen.core/BackendId.<init>|<init>(kotlin.String){}[0]
 
@@ -58,7 +63,7 @@ final class xyz.mcxross.codegen.core/CleanResult { // xyz.mcxross.codegen.core/C
 }
 
 final class xyz.mcxross.codegen.core/CodeGenerator { // xyz.mcxross.codegen.core/CodeGenerator|null[0]
-    constructor <init>(xyz.mcxross.codegen.core/BackendRegistry, okio/FileSystem = ...) // xyz.mcxross.codegen.core/CodeGenerator.<init>|<init>(xyz.mcxross.codegen.core.BackendRegistry;okio.FileSystem){}[0]
+    constructor <init>(xyz.mcxross.codegen.core/BackendRegistry, okio/FileSystem = ..., xyz.mcxross.codegen.core/RemoteJsonClient? = ...) // xyz.mcxross.codegen.core/CodeGenerator.<init>|<init>(xyz.mcxross.codegen.core.BackendRegistry;okio.FileSystem;xyz.mcxross.codegen.core.RemoteJsonClient?){}[0]
 
     final fun clean(kotlin/String, okio/Path, xyz.mcxross.codegen.core/BackendId, xyz.mcxross.codegen.core/TargetName): xyz.mcxross.codegen.core/CleanResult // xyz.mcxross.codegen.core/CodeGenerator.clean|clean(kotlin.String;okio.Path;xyz.mcxross.codegen.core.BackendId;xyz.mcxross.codegen.core.TargetName){}[0]
     final fun generate(kotlin/String, okio/Path, kotlin/String? = ...): xyz.mcxross.codegen.core/PlanningResult // xyz.mcxross.codegen.core/CodeGenerator.generate|generate(kotlin.String;okio.Path;kotlin.String?){}[0]
@@ -216,7 +221,7 @@ final class xyz.mcxross.codegen.core/OutputConfiguration { // xyz.mcxross.codege
 }
 
 final class xyz.mcxross.codegen.core/PlanningContext { // xyz.mcxross.codegen.core/PlanningContext|null[0]
-    constructor <init>(okio/FileSystem, okio/Path, kotlin/String) // xyz.mcxross.codegen.core/PlanningContext.<init>|<init>(okio.FileSystem;okio.Path;kotlin.String){}[0]
+    constructor <init>(okio/FileSystem, okio/Path, kotlin/String, xyz.mcxross.codegen.core/RemoteJsonClient? = ...) // xyz.mcxross.codegen.core/PlanningContext.<init>|<init>(okio.FileSystem;okio.Path;kotlin.String;xyz.mcxross.codegen.core.RemoteJsonClient?){}[0]
 
     final val baseDirectory // xyz.mcxross.codegen.core/PlanningContext.baseDirectory|{}baseDirectory[0]
         final fun <get-baseDirectory>(): okio/Path // xyz.mcxross.codegen.core/PlanningContext.baseDirectory.<get-baseDirectory>|<get-baseDirectory>(){}[0]
@@ -224,6 +229,8 @@ final class xyz.mcxross.codegen.core/PlanningContext { // xyz.mcxross.codegen.co
         final fun <get-basePackage>(): kotlin/String // xyz.mcxross.codegen.core/PlanningContext.basePackage.<get-basePackage>|<get-basePackage>(){}[0]
     final val fileSystem // xyz.mcxross.codegen.core/PlanningContext.fileSystem|{}fileSystem[0]
         final fun <get-fileSystem>(): okio/FileSystem // xyz.mcxross.codegen.core/PlanningContext.fileSystem.<get-fileSystem>|<get-fileSystem>(){}[0]
+    final val remoteJson // xyz.mcxross.codegen.core/PlanningContext.remoteJson|{}remoteJson[0]
+        final fun <get-remoteJson>(): xyz.mcxross.codegen.core/RemoteJsonClient? // xyz.mcxross.codegen.core/PlanningContext.remoteJson.<get-remoteJson>|<get-remoteJson>(){}[0]
 
     final fun resolve(kotlin/String): okio/Path // xyz.mcxross.codegen.core/PlanningContext.resolve|resolve(kotlin.String){}[0]
 }
@@ -242,6 +249,22 @@ final class xyz.mcxross.codegen.core/PlanningResult { // xyz.mcxross.codegen.cor
     final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/PlanningResult.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/PlanningResult.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // xyz.mcxross.codegen.core/PlanningResult.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.core/RemoteJsonResponse { // xyz.mcxross.codegen.core/RemoteJsonResponse|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ...) // xyz.mcxross.codegen.core/RemoteJsonResponse.<init>|<init>(kotlin.String;kotlin.String?){}[0]
+
+    final val body // xyz.mcxross.codegen.core/RemoteJsonResponse.body|{}body[0]
+        final fun <get-body>(): kotlin/String // xyz.mcxross.codegen.core/RemoteJsonResponse.body.<get-body>|<get-body>(){}[0]
+    final val nextCursor // xyz.mcxross.codegen.core/RemoteJsonResponse.nextCursor|{}nextCursor[0]
+        final fun <get-nextCursor>(): kotlin/String? // xyz.mcxross.codegen.core/RemoteJsonResponse.nextCursor.<get-nextCursor>|<get-nextCursor>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.core/RemoteJsonResponse.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // xyz.mcxross.codegen.core/RemoteJsonResponse.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ...): xyz.mcxross.codegen.core/RemoteJsonResponse // xyz.mcxross.codegen.core/RemoteJsonResponse.copy|copy(kotlin.String;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/RemoteJsonResponse.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/RemoteJsonResponse.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.core/RemoteJsonResponse.toString|toString(){}[0]
 }
 
 final class xyz.mcxross.codegen.core/RuntimeRequirement { // xyz.mcxross.codegen.core/RuntimeRequirement|null[0]

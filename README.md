@@ -1,10 +1,11 @@
 # Move Kotlin Codegen
 
-Generate Kotlin clients for Sui package summaries and Aptos JSON module ABIs. The generator has a shared planning and output engine, with separate chain backends and compiled runtime libraries. Configuration uses schema version 1.
+Generate Kotlin clients from local Sui package summaries, local Aptos module ABIs, or package definitions fetched from either chain. The generator has a shared planning and output engine, with separate chain backends and compiled runtime libraries. Configuration uses schema version 1.
 
 ## Modules
 
 - `codegen-core`: configuration, backend registry, planning, diagnostics, and owned output writing
+- `codegen-network`: multiplatform HTTP transport for network inputs
 - `codegen-move`: shared Move type and identity model
 - `codegen-sui` and `codegen-aptos`: chain-specific input adapters and source renderers
 - `runtime-sui` and `runtime-aptos`: compiled APIs used by generated clients
@@ -72,6 +73,24 @@ The CLI accepts schema version 1 only. `validate` and `--dry-run` run backend pl
 
 Sui inputs support `packageSummaries` for a local Move package and `exportedSummaries` for an exported summary directory. `dependencies: "rootOnly"` skips dependency modules; `"all"` includes them. Aptos inputs support `moduleAbi` for one JSON ABI, including a REST response with an `abi` wrapper, and `moduleAbiDirectory` for JSON ABI files at one publishing address. Binary `.mv` and script `.abi` files are outside this input contract.
 
+Network inputs fetch definitions from a chain. Sui uses [GraphQL package definitions](https://raw.githubusercontent.com/MystenLabs/sui/main/crates/sui-indexer-alt-graphql/schema.graphql); Aptos uses the [fullnode REST API](https://aptos.dev/build/apis/fullnode-rest-api). For example, put these targets under the corresponding entries in `chains`:
+
+```json
+{
+  "sui": { "targets": { "coin": {
+    "input": { "kind": "onChainPackage", "packageId": "0x2", "network": "mainnet" },
+    "modules": ["coin"]
+  } } },
+  "aptos": { "targets": { "chain": {
+    "input": { "kind": "onChainModule", "address": "0x1", "module": "chain_id", "network": "mainnet" }
+  } } }
+}
+```
+
+Aptos also supports `accountModules` with `address` and `network` to fetch every module at that address. Sui resolves `packageId` as an exact package object ID, so an upgrade requires supplying the new package ID. Networks are `mainnet`, `testnet`, or `devnet`. Use `network: "custom"` with `url` for another HTTPS endpoint or a localhost HTTP node. The custom Aptos URL is the REST `/v1` base; the Sui URL is the GraphQL endpoint. `validate` and `--dry-run` fetch network data during planning. A fetch error leaves generated files intact.
+
+Network targets fetch on every Gradle run because on-chain ABI content can change without a local file change. Use local ABI or package-summary inputs for reproducible offline builds. Sui network input generates the requested package's own modules; `dependencies: "all"` requires exported summaries.
+
 A target can override a module object's generated name with `kotlin.symbols`, keyed by canonical `<address>::<module>` identity. For example, `"0x42::counter": "CounterClient"` produces `CounterClient`. Overrides must be valid Kotlin identifiers and cannot collide after case folding. Chain defaults are overridden by target options; option lists replace rather than append.
 
 ## Gradle plugin
@@ -119,7 +138,9 @@ codegen {
 }
 ```
 
-The plugin registers `generateCodegenSuiCounter`, `generateCodegenAptosCounter`, and aggregate `generateCodegen`. It adds each generated directory to the selected Kotlin source set and adds that chain's runtime dependency. The default source set is `main` for Kotlin/JVM and `commonMain` for Kotlin Multiplatform. Each target has an independent output directory, input snapshot, and cacheable Gradle task.
+The plugin registers `generateCodegenSuiCounter`, `generateCodegenAptosCounter`, and aggregate `generateCodegen`. It adds each generated directory to the selected Kotlin source set and adds that chain's runtime dependency. The default source set is `main` for Kotlin/JVM and `commonMain` for Kotlin Multiplatform. Each target has an independent output directory. Local inputs use cacheable Gradle tasks.
+
+The same target blocks accept `input.onChainPackage("0x2", "mainnet")` for Sui, `input.accountModules("0x1", "mainnet")` for Aptos, or `input.onChainModule("0x1", "chain_id", "mainnet")` for one Aptos module. Local inputs retain independent task caching; network inputs refetch each run.
 
 The verified consumer build uses Gradle 8.13, Kotlin 2.4.20, and JVM 17. The TestKit suite covers Kotlin/JVM and Multiplatform plugin application, configuration-cache reuse, and relocated build-cache reuse on that combination.
 
@@ -133,7 +154,7 @@ Inputs support `bool`, `u8`, `u16`, `u32`, `u64`, `u128`, `u256`, `address`, vec
 
 ## Release updates
 
-Update `gradle/libs.versions.toml` to change the codegen, Kotlin, SDK, serialization, and BCS versions. The build generates the runtime version constant used by both backends and the plugin from the `codegen` catalog value. Run the JVM and native consumer compilation checks before publishing; SDK and compiler changes can alter generated-source compatibility even when the emitted syntax is unchanged.
+Update `gradle/libs.versions.toml` to change the codegen, Kotlin, SDK, serialization, BCS, and Ktor versions. The build generates the runtime version constant used by both backends and the plugin from the `codegen` catalog value. Run the JVM and native consumer compilation checks before publishing; SDK and compiler changes can alter generated-source compatibility even when the emitted syntax is unchanged.
 
 Published modules keep JVM and Klib ABI reference dumps under their `api/` directories. The root `check` task compares them with the current sources. Run `./gradlew updateKotlinAbi` when an intentional API change is ready for review, then inspect the dump diff and rerun `check`. These dumps make upgrades explicit; they do not require retaining old interfaces in this initial hard build.
 
