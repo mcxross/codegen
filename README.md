@@ -60,3 +60,7 @@ Requires JDK 17; use the included Gradle wrapper.
 `check` validates module boundaries and public APIs, compiles generated consumers, and tests them against recorded DeepBook, Decibel, and framework inputs without submitting transactions. Publication writes to the local `build/release-repository`. [CI](.github/workflows/verify.yml) also compiles the native consumer and links the native CLI.
 
 Additional Python test runners in `scripts/` are local-only, ignored by Git, and absent from clones and CI. See the [test plan](docs/artifact-test-plan.md), [recorded results](docs/test-results/2026-09-30.md), and [corpus guide](test-fixtures/corpus/README.md) for coverage and fixture maintenance.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
