@@ -24,31 +24,24 @@ An additional backend implements `ChainBackend<C>` with a typed serializer and r
 ./gradlew check
 ./gradlew :consumer-fixture:compileKotlinJvm :consumer-fixture:compileKotlinMacosArm64
 ./gradlew :codegen-cli:linkDebugExecutableMacosArm64
+./gradlew publishAllPublicationsToConformanceRepository
 ```
 
 `codegen-cli/build/bin/macosArm64/debugExecutable/codegen.kexe` is the Apple Silicon executable. The library modules declare JVM, Apple Silicon macOS, iOS arm64, and iOS simulator arm64 variants. Modules other than `runtime-sui` also retain Intel macOS; the combined consumer fixture excludes Intel macOS because published Ksui 3.0.0 has no matching artifact. Native executables are linked for the build host.
 
 [The artifact test plan](docs/artifact-test-plan.md) defines release gates, the hardening matrix, and testnet scenarios. The consumer fixture also compiles a recorded testnet corpus containing all modules in a pinned DeepBook V3 package, selected Sui framework modules, supported Aptos framework modules, a Sui PTB oracle, and Decibel. All 119 Decibel module ABIs are assessed; 118 modules compile as consumers, covering 451 entry/view functions. `check` replays these inputs offline and runs generated-client and encoding tests; it never submits transactions.
 
+[CI](.github/workflows/verify.yml) runs the module checks, ABI checks, native consumer compilation, native CLI linking, and artifact publication. The publication task writes to `build/release-repository`; it does not upload artifacts to a public registry.
+
+The tracked consumer fixture also provides a read-only Testnet view check:
+
 ```bash
-# The Python commands require the maintainer's local, ignored scripts/ directory.
-# Simulate generated DeepBook payloads on Sui testnet.
-python3 scripts/sui-testnet-smoke.py
-# Explicitly submit one lifecycle, then verify the receipt and state.
-python3 scripts/sui-testnet-smoke.py --submit
-# Simulate PTB chaining and eight negative cases; add --submit for one positive transaction.
-python3 scripts/sui-ptb-conformance.py --output build/testnet/ptb-run
-# Decibel: generated payloads, node simulations, views, and optional bounded mint.
-python3 scripts/aptos-decibel-conformance.py --profile <testnet-profile> \
-  --profile-directory <directory-containing-.aptos> --sender <address> \
-  --public-key <ed25519-public-key-hex> --output build/testnet/decibel-run
-# Execute a generated Aptos view on testnet without signing.
 ./gradlew :consumer-fixture:aptosTestnetView
 ```
 
-The Sui harness uses the existing CLI `testnet` environment and signer, verifies the testnet chain ID, caps gas at 0.02 SUI, and returns its temporary 0.001 SUI deposit to the sender. It preserves receipts and assertions under `build/testnet/<run>/`. After a committed transaction whose readback was interrupted, use `--verify-existing --output <run-directory>` to verify the saved digest without resubmitting. The Decibel runner supports `--submit` and read-only `--verify-existing`; its 0.02 APT gas cap applies to the single positive mint. The public mint starts a cooldown, so immediate fresh runs may fail the eligibility precondition. See the [corpus guide](test-fixtures/corpus/README.md) for fixture refresh and the [latest execution report](docs/test-results/2026-09-30.md) for measured coverage and remaining boundaries.
+The Python integration, isolated-consumer, and mutation runners are maintainer-local tools in the ignored `scripts/` directory. They are not included in a clone and are not run by CI. Their recorded results remain available in the [latest execution report](docs/test-results/2026-09-30.md), including measured coverage and remaining boundaries. See the [corpus guide](test-fixtures/corpus/README.md) for refreshing the tracked fixtures.
 
-[The hardening migration guide](docs/hardening-migration.md) describes explicit options, typed Aptos objects, structured views, SDK targets, and the additional test commands. Live runners use Testnet only and refuse an existing evidence directory to prevent an accidental repeat submission. Inspect saved transaction hashes before restarting an interrupted run.
+[The hardening migration guide](docs/hardening-migration.md) describes explicit options, typed Aptos objects, structured views, SDK targets, and the distinction between repository checks and local test tools.
 
 ## Configuration and CLI
 
@@ -178,4 +171,4 @@ Update `gradle/libs.versions.toml` to change the codegen, Kotlin, SDK, serializa
 
 Published modules keep JVM and Klib ABI reference dumps under their `api/` directories. The root `check` task compares them with the current sources. Run `./gradlew updateKotlinAbi` when an intentional API change is ready for review, then inspect the dump diff and rerun `check`. These dumps make upgrades explicit; they do not require retaining old interfaces in this initial hard build.
 
-Ksui is pinned to published `3.0.0` and Kaptos to `1.0.0`; neither requires a snapshot repository. The Sui runtime and combined consumer support JVM, Apple Silicon macOS, and iOS, with Intel macOS removed because Ksui 3.0.0 does not publish that target. Release verification also consumes the published plugin and runtimes from an isolated Maven repository with a fresh Gradle user home; see [the execution report](docs/test-results/2026-09-30.md).
+Ksui is pinned to published `3.0.0` and Kaptos to `1.0.0`; neither requires a snapshot repository. The Sui runtime and combined consumer support JVM, Apple Silicon macOS, and iOS, with Intel macOS removed because Ksui 3.0.0 does not publish that target. The recorded hardening run also verified the published plugin and runtimes from an isolated Maven repository with a fresh Gradle user home. That consumer check uses a maintainer-local script; see [the execution report](docs/test-results/2026-09-30.md) for its results.
