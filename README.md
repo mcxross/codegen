@@ -4,6 +4,14 @@ Codegen is an extensible code generation framework for **Kotlin Multiplatform (K
 
 It currently supports **Sui and Aptos**, with backends that generate Kotlin bindings for Move smart contracts. Other backends can be added through the same framework interfaces.
 
+## Table of contents
+
+- [The framework](#the-framework)
+- [Current backends](#current-backends)
+- [Try it](#try-it)
+- [Build and verify](#build-and-verify)
+- [License](#license)
+
 ## The framework
 
 - **Shared generation engine:** validates configuration, plans changes before writing, and tracks generated files so cleanup preserves unrelated files.
