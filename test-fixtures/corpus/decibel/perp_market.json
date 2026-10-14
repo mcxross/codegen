@@ -1,0 +1,408 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "perp_market",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_management",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_placement_utils",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::public_read_api"
+  ],
+  "exposed_functions": [
+    {
+      "name": "get_remaining_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x5::order_book_types::OrderId"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "best_ask_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0x1::option::Option<u64>"
+      ]
+    },
+    {
+      "name": "best_bid_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0x1::option::Option<u64>"
+      ]
+    },
+    {
+      "name": "decrease_order_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "address",
+        "0x5::order_book_types::OrderId",
+        "u64",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMatchingActions>"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_slippage_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "u64"
+      ],
+      "return": [
+        "0x1::option::Option<u64>"
+      ]
+    },
+    {
+      "name": "is_taker_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "0x1::option::Option<0x5::order_book_types::TriggerCondition>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "take_ready_price_based_orders",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "u32"
+      ],
+      "return": [
+        "vector<0x5::single_order_types::SingleOrder<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata>>"
+      ]
+    },
+    {
+      "name": "take_ready_time_based_orders",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u32"
+      ],
+      "return": [
+        "vector<0x5::single_order_types::SingleOrder<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata>>"
+      ]
+    },
+    {
+      "name": "cancel_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "address",
+        "0x5::order_book_types::OrderId",
+        "bool",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::OrderCancellationReason",
+        "0x1::string::String",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMatchingActions>"
+      ],
+      "return": [
+        "0x5::single_order_types::SingleOrder<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata>"
+      ]
+    },
+    {
+      "name": "try_cancel_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "address",
+        "0x5::order_book_types::OrderId",
+        "bool",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::OrderCancellationReason",
+        "0x1::string::String",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMatchingActions>"
+      ],
+      "return": [
+        "0x1::option::Option<0x5::single_order_types::SingleOrder<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata>>"
+      ]
+    },
+    {
+      "name": "cancel_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMatchingActions>"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "address"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::BulkOrderView"
+      ]
+    },
+    {
+      "name": "place_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "address",
+        "u64",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMatchingActions>"
+      ],
+      "return": [
+        "0x1::option::Option<0x5::order_book_types::OrderId>"
+      ]
+    },
+    {
+      "name": "emit_event_for_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestExtendedArgs",
+        "u64",
+        "u64",
+        "bool",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::OrderStatus",
+        "0x1::string::String",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMatchingActions>"
+      ],
+      "return": []
+    },
+    {
+      "name": "place_order_with_order_id",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestExtendedArgs",
+        "u64",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit",
+        "bool",
+        "bool",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMatchingActions>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_placement::OrderMatchResult<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMatchingActions>"
+      ]
+    },
+    {
+      "name": "cancel_bulk_order_at_price_level",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "address",
+        "u64",
+        "bool",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMatchingActions>"
+      ],
+      "return": []
+    },
+    {
+      "name": "place_bulk_order_with_repricing",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "address",
+        "u64",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMatchingActions>",
+        "0x1::option::Option<u64>",
+        "u64",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "0x1::option::Option<0x5::order_book_types::OrderId>"
+      ]
+    },
+    {
+      "name": "cancel_client_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "0x1::string::String",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMatchingActions>"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_best_bid_and_ask_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>"
+      ]
+    },
+    {
+      "name": "register_market",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::Market<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata>"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "BulkOrderView",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "order_id",
+              "type": "0x5::order_book_types::OrderId"
+            },
+            {
+              "name": "order_sequence_number",
+              "type": "u64"
+            },
+            {
+              "name": "bid_prices",
+              "type": "vector<u64>"
+            },
+            {
+              "name": "bid_sizes",
+              "type": "vector<u64>"
+            },
+            {
+              "name": "ask_prices",
+              "type": "vector<u64>"
+            },
+            {
+              "name": "ask_sizes",
+              "type": "vector<u64>"
+            },
+            {
+              "name": "creation_time_micros",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PerpMarket",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::Market<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

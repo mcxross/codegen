@@ -1,0 +1,207 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "dead_mans_switch_tracker",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types"
+  ],
+  "exposed_functions": [
+    {
+      "name": "is_order_valid",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::dead_mans_switch_tracker::DeadMansSwitchTracker",
+        "address",
+        "0x1::option::Option<u64>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "new_dead_mans_switch_tracker",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::dead_mans_switch_tracker::DeadMansSwitchTracker"
+      ]
+    },
+    {
+      "name": "set_min_keep_alive_time_secs",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::dead_mans_switch_tracker::DeadMansSwitchTracker",
+        "address",
+        "address",
+        "u64"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "DeadMansSwitchTracker",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "min_keep_alive_time_secs",
+          "type": "u64"
+        },
+        {
+          "name": "state",
+          "type": "0x1::big_ordered_map::BigOrderedMap<address, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::dead_mans_switch_tracker::KeepAliveState>"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "KeepAliveDisabledEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "parent",
+              "type": "address"
+            },
+            {
+              "name": "market",
+              "type": "address"
+            },
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "was_registered",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "KeepAliveState",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "session_start_time_secs",
+          "type": "u64"
+        },
+        {
+          "name": "expiration_time_secs",
+          "type": "u64"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "KeepAliveUpdateEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "parent",
+              "type": "address"
+            },
+            {
+              "name": "market",
+              "type": "address"
+            },
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "session_start_time_secs",
+              "type": "u64"
+            },
+            {
+              "name": "expiration_time_secs",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MinKeepAliveTimeUpdatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "parent",
+              "type": "address"
+            },
+            {
+              "name": "market",
+              "type": "address"
+            },
+            {
+              "name": "old_min_keep_alive_time_secs",
+              "type": "u64"
+            },
+            {
+              "name": "new_min_keep_alive_time_secs",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

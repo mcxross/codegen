@@ -1,0 +1,243 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "work_unit_utils",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::backstop_liquidation",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_placement_utils",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::adl",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::public_apis"
+  ],
+  "exposed_functions": [
+    {
+      "name": "consume_adl_work_units",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": []
+    },
+    {
+      "name": "consume_backstop_liquidation_work_units",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit",
+        "u32"
+      ],
+      "return": []
+    },
+    {
+      "name": "consume_bulk_order_work_units",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": []
+    },
+    {
+      "name": "consume_order_match_work_units",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit",
+        "u32"
+      ],
+      "return": []
+    },
+    {
+      "name": "consume_order_placement_work_units",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": []
+    },
+    {
+      "name": "consume_position_status_work_units_from_work_used",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit",
+        "u32"
+      ],
+      "return": []
+    },
+    {
+      "name": "consume_queue_liquidations_work_units",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit",
+        "u32"
+      ],
+      "return": []
+    },
+    {
+      "name": "consume_refresh_mark_price_work_units",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": []
+    },
+    {
+      "name": "consume_small_work_units",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_default_work_unit_progress_not_necessary",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ]
+    },
+    {
+      "name": "get_finish_or_abort_work_units",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ]
+    },
+    {
+      "name": "get_max_match_limit",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": [
+        "u32"
+      ]
+    },
+    {
+      "name": "get_max_order_placement_limit",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit",
+        "u32"
+      ],
+      "return": [
+        "u32"
+      ]
+    },
+    {
+      "name": "get_work_units_from_argument_must_allow_progress",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u32"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ]
+    },
+    {
+      "name": "has_more_work",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "mark_progress_not_necessary_any_more",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "WorkUnit",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "amount",
+              "type": "u32"
+            }
+          ]
+        },
+        {
+          "name": "V2",
+          "fields": [
+            {
+              "name": "amount",
+              "type": "u32"
+            },
+            {
+              "name": "must_allow_progress",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

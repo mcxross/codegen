@@ -1,0 +1,1026 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "async_matching_engine",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine"
+  ],
+  "exposed_functions": [
+    {
+      "name": "register_market",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "count_pending_individual_jobs_in_queue_capped",
+      "visibility": "private",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "cancel_twap_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "0x5::order_book_types::OrderId"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_async_queue_length",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "place_maker_or_queue_taker",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "address",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs",
+        "0x1::option::Option<0x5::order_book_types::OrderId>",
+        "bool",
+        "0x1::option::Option<u64>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestTpSlArgs",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>",
+        "bool",
+        "u64"
+      ],
+      "return": [
+        "0x5::order_book_types::OrderId"
+      ]
+    },
+    {
+      "name": "place_twap_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "u64",
+        "bool",
+        "bool",
+        "0x1::option::Option<0x1::string::String>",
+        "u64",
+        "u64",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+      ],
+      "return": [
+        "0x5::order_book_types::OrderId"
+      ]
+    },
+    {
+      "name": "process_pending_requests",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": []
+    },
+    {
+      "name": "process_queue_backstop_liquidations_and_adl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::AsyncMatchingEngine",
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::QueueBackstopLiquidationsAndADLPayload",
+        "u128",
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "queue_backstop_liquidations_direct",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<address>",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "schedule_commit_mark_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "schedule_queue_backstop_liquidations",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<address>",
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "schedule_queue_margin_call_liquidations",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<address>",
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "trigger_matching_sometimes",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": []
+    },
+    {
+      "name": "trigger_price_based_conditional_orders",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "trigger_twap_orders",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "unschedule_all_commit_mark_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "view_backstop_liquidations_length",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "view_first_n_backstop_liquidations",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "vector<address>",
+        "vector<bool>"
+      ]
+    },
+    {
+      "name": "view_first_n_margin_call_liquidations",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "vector<address>",
+        "vector<bool>"
+      ]
+    },
+    {
+      "name": "view_first_n_mark_prices_in_queue",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "vector<u64>"
+      ]
+    },
+    {
+      "name": "view_first_n_pending_requests",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::PendingRequestKey>",
+        "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::PendingRequest>"
+      ]
+    },
+    {
+      "name": "view_margin_call_liquidations_length",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "view_mark_prices_in_queue_length",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "view_nth_backstop_liquidation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "0x1::option::Option<address>",
+        "0x1::option::Option<bool>"
+      ]
+    },
+    {
+      "name": "view_nth_margin_call_liquidation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "0x1::option::Option<address>",
+        "0x1::option::Option<bool>"
+      ]
+    },
+    {
+      "name": "view_nth_mark_price_in_queue",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "0x1::option::Option<u64>"
+      ]
+    },
+    {
+      "name": "view_nth_pending_request",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::PendingRequestKey>",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::PendingRequest>"
+      ]
+    },
+    {
+      "name": "view_pending_requests_length",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "PendingRequest",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Order",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::PendingOrder"
+            }
+          ]
+        },
+        {
+          "name": "Twap",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::PendingTwap"
+            }
+          ]
+        },
+        {
+          "name": "ContinuedOrder",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::ContinuedPendingOrder"
+            }
+          ]
+        },
+        {
+          "name": "BackstopLiquidation",
+          "fields": [
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "batch_key",
+              "type": "u128"
+            }
+          ]
+        },
+        {
+          "name": "MarginCall",
+          "fields": [
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "continuation",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation::MarginCallContinuation"
+            },
+            {
+              "name": "batch_key",
+              "type": "u128"
+            }
+          ]
+        },
+        {
+          "name": "CheckADL",
+          "fields": [
+            {
+              "name": "batch_key",
+              "type": "u128"
+            }
+          ]
+        },
+        {
+          "name": "TriggerADL",
+          "fields": [
+            {
+              "name": "adl_price",
+              "type": "u64"
+            },
+            {
+              "name": "batch_key",
+              "type": "u128"
+            }
+          ]
+        },
+        {
+          "name": "CommitMarkPrice",
+          "fields": [
+            {
+              "name": "mark_px",
+              "type": "u64"
+            },
+            {
+              "name": "batch_key",
+              "type": "u128"
+            }
+          ]
+        },
+        {
+          "name": "QueueBackstopLiquidationsAndADL",
+          "fields": [
+            {
+              "name": "payload",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::QueueBackstopLiquidationsAndADLPayload"
+            },
+            {
+              "name": "batch_key",
+              "type": "u128"
+            }
+          ]
+        },
+        {
+          "name": "QueueMarginCallLiquidations",
+          "fields": [
+            {
+              "name": "payload",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::QueueMarginCallLiquidationsPayload"
+            },
+            {
+              "name": "batch_key",
+              "type": "u128"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ACKEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "accounts",
+              "type": "vector<address>"
+            },
+            {
+              "name": "batch_key",
+              "type": "u128"
+            },
+            {
+              "name": "ack_phase",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::AckPhase"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AckPhase",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "BackstopLiquidation",
+          "fields": []
+        },
+        {
+          "name": "MarginCall",
+          "fields": []
+        },
+        {
+          "name": "CheckADL",
+          "fields": []
+        },
+        {
+          "name": "TriggerADL",
+          "fields": []
+        },
+        {
+          "name": "CommitMarkPrice",
+          "fields": []
+        },
+        {
+          "name": "QueueBackstopLiquidationsAndADL",
+          "fields": []
+        },
+        {
+          "name": "QueueMarginCallLiquidations",
+          "fields": []
+        },
+        {
+          "name": "InitialEnqueue",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "AsyncMatchingEngine",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "pending_requests",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::PendingRequestKey, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::PendingRequest>"
+            },
+            {
+              "name": "async_matching_enabled",
+              "type": "bool"
+            },
+            {
+              "name": "backstop_liquidations_in_queue",
+              "type": "0x1::big_ordered_map::BigOrderedMap<address, bool>"
+            },
+            {
+              "name": "margin_call_liquidations_in_queue",
+              "type": "0x1::big_ordered_map::BigOrderedMap<address, bool>"
+            },
+            {
+              "name": "mark_prices_in_queue",
+              "type": "vector<u64>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ContinuedPendingOrder",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "order_args",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestExtendedArgs"
+            },
+            {
+              "name": "order_metadata",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata"
+            },
+            {
+              "name": "remaining_size",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingOrder",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "order_args",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestExtendedArgs"
+            },
+            {
+              "name": "order_metadata",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::OrderMetadata"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingRequestKey",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "time",
+              "type": "u64"
+            },
+            {
+              "name": "priority",
+              "type": "u8"
+            },
+            {
+              "name": "tie_breaker",
+              "type": "u128"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingTwap",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "order_id",
+              "type": "0x5::order_book_types::OrderId"
+            },
+            {
+              "name": "is_buy",
+              "type": "bool"
+            },
+            {
+              "name": "orig_size",
+              "type": "u64"
+            },
+            {
+              "name": "instance_remaining_size",
+              "type": "0x1::option::Option<u64>"
+            },
+            {
+              "name": "remaining_size",
+              "type": "u64"
+            },
+            {
+              "name": "is_reduce_only",
+              "type": "bool"
+            },
+            {
+              "name": "twap_start_time_s",
+              "type": "u64"
+            },
+            {
+              "name": "twap_frequency_s",
+              "type": "u64"
+            },
+            {
+              "name": "twap_end_time_s",
+              "type": "u64"
+            },
+            {
+              "name": "builder_code",
+              "type": "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+            },
+            {
+              "name": "client_order_id",
+              "type": "0x1::option::Option<0x1::string::String>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "QueueBackstopLiquidationsAndADLPayload",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "backstop_liquidations",
+              "type": "vector<address>"
+            },
+            {
+              "name": "backstop_liquidation_keys",
+              "type": "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::PendingRequestKey>"
+            },
+            {
+              "name": "check_adl_key",
+              "type": "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::PendingRequestKey>"
+            },
+            {
+              "name": "any_backstop_liquidation_added",
+              "type": "bool"
+            },
+            {
+              "name": "needs_adl_check",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "QueueMarginCallLiquidationsPayload",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "margin_call_liquidations",
+              "type": "vector<address>"
+            },
+            {
+              "name": "margin_call_liquidation_keys",
+              "type": "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::PendingRequestKey>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SystemPurgedOrderEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "order_id",
+              "type": "0x5::order_book_types::OrderId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TwapEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "is_buy",
+              "type": "bool"
+            },
+            {
+              "name": "order_id",
+              "type": "0x5::order_book_types::OrderId"
+            },
+            {
+              "name": "is_reduce_only",
+              "type": "bool"
+            },
+            {
+              "name": "start_time_s",
+              "type": "u64"
+            },
+            {
+              "name": "frequency_s",
+              "type": "u64"
+            },
+            {
+              "name": "duration_s",
+              "type": "u64"
+            },
+            {
+              "name": "orig_size",
+              "type": "u64"
+            },
+            {
+              "name": "remaining_size",
+              "type": "u64"
+            },
+            {
+              "name": "status",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine::TwapOrderStatus"
+            },
+            {
+              "name": "client_order_id",
+              "type": "0x1::option::Option<0x1::string::String>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TwapOrderStatus",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Open",
+          "fields": []
+        },
+        {
+          "name": "Triggered",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "0x5::order_book_types::OrderId"
+            },
+            {
+              "name": "_1",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "name": "Cancelled",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "0x1::string::String"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

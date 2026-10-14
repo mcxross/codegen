@@ -1,0 +1,60 @@
+{
+    "method": "GET",
+    "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/module/chain_id",
+    "request": "",
+    "response": {
+        "bytecode": "0xa11ceb0b0a00000a0c010004020404030817051f0a072953087c20069c012210be013d0afb01050c8002220da202020fa402020000000500010800000300010001010100040200000100010603000001010100010202060c0201060c08636861696e5f696407436861696e4964026964036765740a696e697469616c697a651073797374656d5f616464726573736573166173736572745f6170746f735f6672616d65776f726b0767656e6573697300000000000000000000000000000000000000000000000000000000000000010520000000000000000000000000000000000000000000000000000000000000000114636f6d70696c6174696f6e5f6d65746164617461090003322e3003322e34126170746f733a3a6d657461646174615f76310a0000010367657401010000020102020001000100000507002b00100014020103000000070a0011020b000b0112002d00020000000700",
+        "abi": {
+            "address": "0x1",
+            "name": "chain_id",
+            "friends": [
+                "0x1::genesis"
+            ],
+            "exposed_functions": [
+                {
+                    "name": "get",
+                    "visibility": "public",
+                    "is_entry": false,
+                    "is_view": true,
+                    "generic_type_params": [],
+                    "params": [],
+                    "return": [
+                        "u8"
+                    ]
+                },
+                {
+                    "name": "initialize",
+                    "visibility": "friend",
+                    "is_entry": false,
+                    "is_view": false,
+                    "generic_type_params": [],
+                    "params": [
+                        "&signer",
+                        "u8"
+                    ],
+                    "return": []
+                }
+            ],
+            "structs": [
+                {
+                    "name": "ChainId",
+                    "is_native": false,
+                    "is_event": false,
+                    "is_enum": false,
+                    "abilities": [
+                        "key"
+                    ],
+                    "generic_type_params": [],
+                    "fields": [
+                        {
+                            "name": "id",
+                            "type": "u8"
+                        }
+                    ],
+                    "variants": []
+                }
+            ]
+        }
+    },
+    "nextCursor": null
+}

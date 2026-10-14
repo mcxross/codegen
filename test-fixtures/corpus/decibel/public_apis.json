@@ -1,0 +1,78 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "public_apis",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "close_delisted_position",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "backstop_liquidate_no_positions",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<address>"
+      ],
+      "return": []
+    },
+    {
+      "name": "liquidate_positions",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<address>",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "liquidate_position",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "process_perp_collateral_withdrawals",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u32"
+      ],
+      "return": []
+    },
+    {
+      "name": "process_perp_market_pending_requests",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u32"
+      ],
+      "return": []
+    }
+  ],
+  "structs": []
+}

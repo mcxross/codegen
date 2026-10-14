@@ -1,0 +1,2281 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "admin_apis",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "initialize",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "increment_time",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_max_referral_codes_for_address",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_max_usage_per_referral_code_for_address",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_max_deviation_bps",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_max_deviation_chainlink_override",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "vector<u8>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_max_deviation_internal_override",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_blended_chainlink_feed",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::string::String",
+        "vector<u8>",
+        "u64",
+        "i8"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_single_or_composite_chainlink_feed",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<u8>",
+        "u64",
+        "i8"
+      ],
+      "return": []
+    },
+    {
+      "name": "adjust_max_price_within_notice_limits",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "vector<0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>>"
+      ],
+      "return": []
+    },
+    {
+      "name": "delist_market",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_secondary_asset_with_liquidation_burn",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64",
+        "u64",
+        "||u64",
+        "u64",
+        "|0x1::fungible_asset::FungibleAsset,address|",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "convert_primary_asset_to_stablecoin",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "i64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_primary_asset_paired_config",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "bool",
+        "bool",
+        "u64",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "upgrade_primary_asset_to_paired_stablecoin",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "bool",
+        "bool",
+        "u64",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_all_uncommitted_mark_prices",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_blp_margin_as_profit_percentage",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "admin_register_referral_code",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address",
+        "0x1::string::String"
+      ],
+      "return": []
+    },
+    {
+      "name": "admin_register_referrer",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address",
+        "0x1::string::String"
+      ],
+      "return": []
+    },
+    {
+      "name": "withdraw_from_fee_treasury",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_to_account_creation_allow_list",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "vector<address>"
+      ],
+      "return": []
+    },
+    {
+      "name": "decrease_market_lot_size",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "decrease_market_notional_open_interest",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "decrease_market_open_interest",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "delist_market_with_mark_price",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": []
+    },
+    {
+      "name": "increase_market_lot_size",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "increase_market_notional_open_interest",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "increase_market_open_interest",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_composite_oracle_primary_chainlink",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "vector<u8>",
+        "u64",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_composite_oracle_primary_pyth",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "vector<u8>",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_internal_oracle",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "u64",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_pyth_oracle",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "vector<u8>",
+        "u64",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_blended_oracle_component",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::string::String"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_backstop_liquidator_high_watermark",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "i64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_invite_only_account_creation",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_allowlist_only",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<address>",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_cooldown_period_micros",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_halted",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_margin_call_backstop_pct",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_margin_call_fee_pct",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_max_leverage",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_max_leverage_with_fee_scaling",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_min_size",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_open",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_reduce_only",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<address>",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_slippage_increment_pct",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_starting_slippage_pct",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_unrealized_pnl_haircut",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_blended_oracle_component_weights",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<0x1::string::String>",
+        "vector<u64>"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_secondary_asset_oracle",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<vector<u8>>",
+        "0x1::option::Option<vector<u8>>",
+        "vector<address>"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_access_control_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_access_control_guardian",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_fee_config_governor",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_fee_treasury_withdraw_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_global_pause_guardian",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_global_unpause_council",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_invite_only_referral_management_permission",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_market_delist_council",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_market_list_admin",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_market_mode_guardian",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_market_open_admin",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_market_risk_governor",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_market_risk_tightener",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_oracle_and_mark_update_permission",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_oracle_circuit_breaker_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_oracle_operation_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_order_management_admin",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_primary_paired_stablecoin_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_secondary_collateral_manager_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_vault_global_config_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_withdraw_rate_limit_governor",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "admin_register_affiliate",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "allow_market_cross_margin_mode",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "assert_deployer_or_object_owner_capability",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "assert_oracle_circuit_breaker_admin_capability",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "assert_primary_paired_stablecoin_admin_capability",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "assert_secondary_collateral_manager_admin_capability",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "assert_vault_global_config_admin_capability",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "assert_vault_global_config_signer",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "configure_withdraw_rate_limit",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "bool",
+        "u64",
+        "u64",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "drain_async_queue",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "drain_async_queue_with_limit",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "enable_order_id_tracking_for_vault",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "init_account_status_cache_for_subaccount",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "pause_global_exchange",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_chainlink_blended_oracle",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "vector<0x1::string::String>",
+        "vector<vector<u8>>",
+        "vector<u64>",
+        "vector<u64>",
+        "u64",
+        "u8",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_chainlink_blended_oracle_v2",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "vector<0x1::string::String>",
+        "vector<vector<u8>>",
+        "vector<u64>",
+        "vector<u64>",
+        "u64",
+        "u8",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_composite_oracle_primary_chainlink_v2",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "vector<u8>",
+        "u64",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_composite_oracle_primary_chainlink_v3",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "vector<u8>",
+        "u64",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_composite_oracle_primary_pyth_v2",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "vector<u8>",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_internal_oracle_v2",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_internal_oracle_v3",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "u64",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_pyth_oracle_v2",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "vector<u8>",
+        "u64",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_access_control_admin",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_access_control_guardian",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_fee_config_governor",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_fee_treasury_withdraw_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_global_pause_guardian",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_global_unpause_council",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_invite_only_referral_management_permission",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_market_delist_council",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_market_list_admin",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_market_mode_guardian",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_market_open_admin",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_market_risk_governor",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_market_risk_tightener",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_oracle_and_mark_update_permission",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_oracle_circuit_breaker_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_oracle_operation_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_order_management_admin",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_primary_paired_stablecoin_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_secondary_collateral_manager_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_vault_global_config_admin",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_withdraw_rate_limit_governor",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_async_matching_queue_taker_delay_millis",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_global_max_builder_fee",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_adl_trigger_threshold",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_book_oracle_ratio_cap_bps",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_funding_mode",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_funding_rate_multiplier",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_funding_rate_pause_timeout_microseconds",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_withdrawable_margin_leverage",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_withdraw_can_deposit_callback",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "|address,u64|bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_withdraw_rate_limit_enabled",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "unpause_global_exchange",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_fee_config",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "vector<u128>",
+        "vector<u64>",
+        "vector<u64>",
+        "u128",
+        "vector<u64>",
+        "vector<u64>",
+        "u64",
+        "u64",
+        "bool",
+        "u64",
+        "u64",
+        "u128",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_mark_for_chainlink_oracle",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<u8>",
+        "vector<address>",
+        "vector<address>",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_mark_for_chainlink_oracle_with_batch_key",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<u8>",
+        "vector<address>",
+        "vector<address>",
+        "bool",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_mark_for_composite_chainlink",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<vector<u8>>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "vector<address>",
+        "vector<address>",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_mark_for_composite_chainlink_with_batch_key",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<vector<u8>>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "vector<address>",
+        "vector<address>",
+        "bool",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_mark_for_internal_oracle",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "vector<address>",
+        "vector<address>",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_mark_for_internal_oracle_with_batch_key",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "vector<address>",
+        "vector<address>",
+        "bool",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_mark_for_pyth_oracle",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<u8>",
+        "vector<address>",
+        "vector<address>",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_mark_for_pyth_oracle_with_batch_key",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<u8>",
+        "vector<address>",
+        "vector<address>",
+        "bool",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_mark_with_blended_chainlink_feeds",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<vector<u8>>",
+        "vector<0x1::string::String>",
+        "vector<u64>",
+        "vector<u32>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "vector<address>",
+        "vector<address>",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_mark_with_blended_chainlink_feeds_with_batch_key",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<vector<u8>>",
+        "vector<0x1::string::String>",
+        "vector<u64>",
+        "vector<u32>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "vector<address>",
+        "vector<address>",
+        "bool",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_perp_product_fee_config",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u128",
+        "vector<u64>",
+        "vector<u64>",
+        "u64",
+        "u64",
+        "bool",
+        "u64",
+        "u64",
+        "u128",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_secondary_asset_max_notional_usd",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_withdraw_absolute_rate_limit",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_withdraw_rate_limit_bps",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_withdraw_window_duration",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "view_fee_treasury_balance",
+      "visibility": "private",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u64"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "StoredPermission",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Unlimited",
+          "fields": []
+        },
+        {
+          "name": "UnlimitedUntil",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AdminPermissionType",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "OracleAndMarkUpdate",
+          "fields": []
+        },
+        {
+          "name": "ReferralManagementAdmin",
+          "fields": []
+        },
+        {
+          "name": "AccessControlAdmin",
+          "fields": []
+        },
+        {
+          "name": "AccessControlGuardian",
+          "fields": []
+        },
+        {
+          "name": "GlobalPauseGuardian",
+          "fields": []
+        },
+        {
+          "name": "GlobalUnpauseCouncil",
+          "fields": []
+        },
+        {
+          "name": "MarketModeGuardian",
+          "fields": []
+        },
+        {
+          "name": "MarketListAdmin",
+          "fields": []
+        },
+        {
+          "name": "MarketDelistCouncil",
+          "fields": []
+        },
+        {
+          "name": "MarketOpenAdmin",
+          "fields": []
+        },
+        {
+          "name": "MarketRiskTightener",
+          "fields": []
+        },
+        {
+          "name": "MarketRiskGovernor",
+          "fields": []
+        },
+        {
+          "name": "FeeConfigGovernor",
+          "fields": []
+        },
+        {
+          "name": "OrderManagementAdmin",
+          "fields": []
+        },
+        {
+          "name": "WithdrawRateLimitGovernor",
+          "fields": []
+        },
+        {
+          "name": "VaultGlobalConfigAdmin",
+          "fields": []
+        },
+        {
+          "name": "PrimaryPairedStablecoinAdmin",
+          "fields": []
+        },
+        {
+          "name": "SecondaryCollateralManagerAdmin",
+          "fields": []
+        },
+        {
+          "name": "OracleCircuitBreakerAdmin",
+          "fields": []
+        },
+        {
+          "name": "OracleOperationAdmin",
+          "fields": []
+        },
+        {
+          "name": "FeeTreasuryWithdrawAdmin",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "DelegatedAdminPermissions",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "delegated_permissions",
+              "type": "0x1::ordered_map::OrderedMap<address, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::admin_apis::DelegatedPermissions>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DelegatedPermissions",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "perms",
+              "type": "0x1::ordered_map::OrderedMap<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::admin_apis::AdminPermissionType, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::admin_apis::StoredPermission>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PermissionGranted",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "permission_type",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::admin_apis::AdminPermissionType"
+            },
+            {
+              "name": "target_address",
+              "type": "address"
+            },
+            {
+              "name": "granted_by",
+              "type": "address"
+            },
+            {
+              "name": "timestamp",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PermissionRevoked",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "permission_type",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::admin_apis::AdminPermissionType"
+            },
+            {
+              "name": "target_address",
+              "type": "address"
+            },
+            {
+              "name": "revoked_by",
+              "type": "address"
+            },
+            {
+              "name": "timestamp",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

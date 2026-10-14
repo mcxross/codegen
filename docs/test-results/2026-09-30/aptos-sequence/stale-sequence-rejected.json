@@ -1,0 +1,3 @@
+{
+    "result": "Failure(error=Api(message=Invalid transaction: Type: Validation Code: SEQUENCE_NUMBER_TOO_OLD, errorCode=vm_error, vmErrorCode=3, cause=ApiError(apiError=AptosApiError(message=Invalid transaction: Type: Validation Code: SEQUENCE_NUMBER_TOO_OLD, errorCode=vm_error, vmErrorCode=3))))"
+}

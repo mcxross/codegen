@@ -1,0 +1,283 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { structs(first: 50, after: $after) { nodes { \\n        name typeParameters { isPhantom constraints }\\n        fields { name type { signature } }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24\",\"after\":null,\"module\":\"registry\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+                    "module": {
+                        "structs": {
+                            "nodes": [
+                                {
+                                    "name": "AllowedPauseCapsKey",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "dummy_field",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "bool"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "AppKey",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": [
+                                                "DROP"
+                                            ]
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "dummy_field",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "bool"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "AppKeyV2",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": [
+                                                "DROP"
+                                            ]
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "dummy_field",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "bool"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "BalanceManagerKey",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "dummy_field",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "bool"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "DeepbookAdminCap",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "UID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "DeepbookCorePauseCap",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "UID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "PoolKey",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "base",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                            "module": "type_name",
+                                                            "type": "TypeName",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "quote",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                            "module": "type_name",
+                                                            "type": "TypeName",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "REGISTRY",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "dummy_field",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "bool"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Registry",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "UID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "inner",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "versioned",
+                                                            "type": "Versioned",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "RegistryInner",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "allowed_versions",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "vec_set",
+                                                            "type": "VecSet",
+                                                            "typeParameters": [
+                                                                "u64"
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "pools",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "bag",
+                                                            "type": "Bag",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "treasury_address",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "address"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "StableCoinKey",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "dummy_field",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "bool"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "IlN0YWJsZUNvaW5LZXki"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

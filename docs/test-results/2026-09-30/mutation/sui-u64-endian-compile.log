@@ -1,0 +1,14 @@
+Reusing configuration cache.
+> Task :runtime-sui:jvmProcessResources NO-SOURCE
+> Task :runtime-sui:processJvmMainResources SKIPPED
+> Task :runtime-sui:kmpPartiallyResolvedDependenciesChecker
+> Task :runtime-sui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :runtime-sui:compileKotlinJvm
+> Task :runtime-sui:compileJvmMainJava NO-SOURCE
+> Task :runtime-sui:jvmMainClasses
+> Task :runtime-sui:jvmJar
+> Task :runtime-sui:compileTestKotlinJvm UP-TO-DATE
+
+BUILD SUCCESSFUL in 618ms
+4 actionable tasks: 3 executed, 1 up-to-date
+Configuration cache entry reused.

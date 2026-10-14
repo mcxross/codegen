@@ -17,11 +17,22 @@ class SuiRuntimeEncodingTest {
     assertContentEquals(addressBytes, pure(id, "0x42"))
     assertContentEquals(byteArrayOf(1) + addressBytes, pure(optionId, "0x42"))
     assertContentEquals(byteArrayOf(0), pure(optionId, null))
-    assertContentEquals(ByteArray(16) { it.toByte() }, pure(MoveType.U128, UByteArray(16) { it.toUByte() }))
-    assertContentEquals(ByteArray(32) { it.toByte() }, pure(MoveType.U256, UByteArray(32) { it.toUByte() }))
-    assertContentEquals(byteArrayOf(42) + ByteArray(7), pure(MoveType.IndexedTypeParameter(0), 42uL, listOf("u64")))
-    assertContentEquals(byteArrayOf(2, 1) + ByteArray(7) + byteArrayOf(2) + ByteArray(7),
-      pure(MoveType.Vector(MoveType.IndexedTypeParameter(0)), listOf(1uL, 2uL), listOf("u64")))
+    assertContentEquals(
+      ByteArray(16) { it.toByte() },
+      pure(MoveType.U128, UByteArray(16) { it.toUByte() }),
+    )
+    assertContentEquals(
+      ByteArray(32) { it.toByte() },
+      pure(MoveType.U256, UByteArray(32) { it.toUByte() }),
+    )
+    assertContentEquals(
+      byteArrayOf(42) + ByteArray(7),
+      pure(MoveType.IndexedTypeParameter(0), 42uL, listOf("u64")),
+    )
+    assertContentEquals(
+      byteArrayOf(2, 1) + ByteArray(7) + byteArrayOf(2) + ByteArray(7),
+      pure(MoveType.Vector(MoveType.IndexedTypeParameter(0)), listOf(1uL, 2uL), listOf("u64")),
+    )
   }
 
   @Test
@@ -32,12 +43,24 @@ class SuiRuntimeEncodingTest {
     }
   }
 
-  private fun pure(type: MoveType, value: Any?, typeArguments: List<String> = emptyList()): ByteArray {
+  private fun pure(
+    type: MoveType,
+    value: Any?,
+    typeArguments: List<String> = emptyList(),
+  ): ByteArray {
     val builder = ProgrammableTransactionBuilder()
     buildMoveCall(
-      PtbDsl(builder), "0x2",
-      MoveFunctionDescriptor("example", "call", MoveVisibility.PUBLIC, true, typeArguments.indices.map { "T$it" },
-        listOf(MoveParameterDescriptor(null, type)), emptyList()),
+      PtbDsl(builder),
+      "0x2",
+      MoveFunctionDescriptor(
+        "example",
+        "call",
+        MoveVisibility.PUBLIC,
+        true,
+        typeArguments.indices.map { "T$it" },
+        listOf(MoveParameterDescriptor(null, type)),
+        emptyList(),
+      ),
       listOf(MoveInput.Value(value)),
       typeArguments,
     )

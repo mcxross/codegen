@@ -1,0 +1,380 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "spot_clearinghouse",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_engine"
+  ],
+  "exposed_functions": [
+    {
+      "name": "initialize",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ],
+      "return": []
+    },
+    {
+      "name": "escrow_store_address",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "bool"
+      ],
+      "return": [
+        "address"
+      ]
+    },
+    {
+      "name": "assert_full_escrow_balance",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x5::order_book_types::OrderId",
+        "bool",
+        "u64",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "compute_base_needed",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&vector<u64>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "compute_quote_needed",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "&vector<u64>",
+        "&vector<u64>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "deposit_for_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x5::order_book_types::OrderId",
+        "bool",
+        "u64",
+        "u64",
+        "0x1::fungible_asset::FungibleAsset"
+      ],
+      "return": []
+    },
+    {
+      "name": "deposit_partial_for_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x5::order_book_types::OrderId",
+        "bool",
+        "0x1::fungible_asset::FungibleAsset"
+      ],
+      "return": []
+    },
+    {
+      "name": "deposit_tracked_for_bulk",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x5::order_book_types::OrderId",
+        "0x1::fungible_asset::FungibleAsset",
+        "0x1::fungible_asset::FungibleAsset"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_max_proceeds_balance",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "bool",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ]
+    },
+    {
+      "name": "get_withholding_balance",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "bool",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ]
+    },
+    {
+      "name": "has_expected_escrow_balance",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x5::order_book_types::OrderId",
+        "bool",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "market_callbacks",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "|address,0x1::fungible_asset::FungibleAsset|",
+        "|address,0x1::object::Object<0x1::fungible_asset::Metadata>,u64|bool"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_engine_types::SpotOrderMetaData, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_engine_types::SpotMatchingResult>"
+      ]
+    },
+    {
+      "name": "refund_bulk_excess",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address",
+        "0x5::order_book_types::OrderId",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>",
+        "|address,0x1::fungible_asset::FungibleAsset|",
+        "|address,0x1::object::Object<0x1::fungible_asset::Metadata>,u64|bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "refund_excess_withholding",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address",
+        "0x5::order_book_types::OrderId",
+        "bool",
+        "u64",
+        "u64",
+        "|address,0x1::fungible_asset::FungibleAsset|",
+        "|address,0x1::object::Object<0x1::fungible_asset::Metadata>,u64|bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "refund_pending_order_if_any",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address",
+        "0x5::order_book_types::OrderId",
+        "bool",
+        "|address,0x1::fungible_asset::FungibleAsset|",
+        "|address,0x1::object::Object<0x1::fungible_asset::Metadata>,u64|bool"
+      ],
+      "return": [
+        "bool"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "GlobalState",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "extend_ref",
+              "type": "0x1::object::ExtendRef"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SpotOrderFundsBlockedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "market_addr",
+              "type": "address"
+            },
+            {
+              "name": "order_id",
+              "type": "u128"
+            },
+            {
+              "name": "metadata",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "amount",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SpotTradeEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "address"
+            },
+            {
+              "name": "taker",
+              "type": "address"
+            },
+            {
+              "name": "maker",
+              "type": "address"
+            },
+            {
+              "name": "taker_order_id",
+              "type": "u128"
+            },
+            {
+              "name": "maker_order_id",
+              "type": "u128"
+            },
+            {
+              "name": "is_taker_bid",
+              "type": "bool"
+            },
+            {
+              "name": "price",
+              "type": "u64"
+            },
+            {
+              "name": "size",
+              "type": "u64"
+            },
+            {
+              "name": "quote_amount",
+              "type": "u64"
+            },
+            {
+              "name": "base_fee",
+              "type": "u64"
+            },
+            {
+              "name": "quote_fee",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

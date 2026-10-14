@@ -1,0 +1,24 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { enums(first: 50, after: $after) { nodes { \\n        name typeParameters { isPhantom constraints }\\n        variants { name fields { name type { signature } } }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0x0000000000000000000000000000000000000000000000000000000000000002\",\"after\":null,\"module\":\"object\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                    "module": {
+                        "enums": {
+                            "nodes": [],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": null
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

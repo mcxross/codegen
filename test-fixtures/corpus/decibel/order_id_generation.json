@@ -1,0 +1,19 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "order_id_generation",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "next_order_id",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x5::order_book_types::OrderId"
+      ]
+    }
+  ],
+  "structs": []
+}

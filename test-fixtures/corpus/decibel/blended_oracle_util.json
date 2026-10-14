@@ -1,0 +1,24 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "blended_oracle_util",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle"
+  ],
+  "exposed_functions": [
+    {
+      "name": "calculate_weighted_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<u64>",
+        "vector<u64>"
+      ],
+      "return": [
+        "u64"
+      ]
+    }
+  ],
+  "structs": []
+}

@@ -1,0 +1,167 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "market_clearinghouse_order_info",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "get_order_id",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop"
+          ]
+        }
+      ],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_clearinghouse_order_info::MarketClearinghouseOrderInfo<T0>"
+      ],
+      "return": [
+        "0x5::order_book_types::OrderId"
+      ]
+    },
+    {
+      "name": "get_metadata",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop"
+          ]
+        }
+      ],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_clearinghouse_order_info::MarketClearinghouseOrderInfo<T0>"
+      ],
+      "return": [
+        "&T0"
+      ]
+    },
+    {
+      "name": "into_inner",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop"
+          ]
+        }
+      ],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_clearinghouse_order_info::MarketClearinghouseOrderInfo<T0>"
+      ],
+      "return": [
+        "address",
+        "0x5::order_book_types::OrderId",
+        "0x1::option::Option<0x1::string::String>",
+        "bool",
+        "u64",
+        "0x5::order_book_types::TimeInForce",
+        "0x5::order_book_types::OrderType",
+        "0x1::option::Option<0x5::order_book_types::TriggerCondition>",
+        "T0"
+      ]
+    },
+    {
+      "name": "new_clearinghouse_order_info",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop"
+          ]
+        }
+      ],
+      "params": [
+        "address",
+        "0x5::order_book_types::OrderId",
+        "0x1::option::Option<0x1::string::String>",
+        "bool",
+        "u64",
+        "0x5::order_book_types::TimeInForce",
+        "0x5::order_book_types::OrderType",
+        "0x1::option::Option<0x5::order_book_types::TriggerCondition>",
+        "T0"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_clearinghouse_order_info::MarketClearinghouseOrderInfo<T0>"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "MarketClearinghouseOrderInfo",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop"
+          ]
+        }
+      ],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "order_id",
+              "type": "0x5::order_book_types::OrderId"
+            },
+            {
+              "name": "client_order_id",
+              "type": "0x1::option::Option<0x1::string::String>"
+            },
+            {
+              "name": "is_bid",
+              "type": "bool"
+            },
+            {
+              "name": "limit_price",
+              "type": "u64"
+            },
+            {
+              "name": "time_in_force",
+              "type": "0x5::order_book_types::TimeInForce"
+            },
+            {
+              "name": "order_type",
+              "type": "0x5::order_book_types::OrderType"
+            },
+            {
+              "name": "trigger_condition",
+              "type": "0x1::option::Option<0x5::order_book_types::TriggerCondition>"
+            },
+            {
+              "name": "metadata",
+              "type": "T0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

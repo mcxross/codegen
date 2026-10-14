@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="GeneratedClientBehaviorTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-09-30T14:58:00.767Z" hostname="Mashates-MacBook-Pro.local" time="0.002">
+  <properties/>
+  <testcase name="entryArgumentsPreserveSignerAndContainerSemantics()[jvm]" classname="GeneratedClientBehaviorTest" time="0.001"/>
+  <testcase name="viewDecodesVectorAndReportsMalformedResults()[jvm]" classname="GeneratedClientBehaviorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

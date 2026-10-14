@@ -6,8 +6,8 @@ import xyz.mcxross.ksui.core.model.AccountAddress
 import xyz.mcxross.ksui.core.model.StructTag
 import xyz.mcxross.ksui.core.model.TypeTag
 import xyz.mcxross.ksui.core.ptb.Argument
-import xyz.mcxross.ksui.core.ptb.PtbDsl
 import xyz.mcxross.ksui.core.ptb.ProgrammableTransactionBuilder
+import xyz.mcxross.ksui.core.ptb.PtbDsl
 
 public sealed interface MoveInput<out T> {
   public data class Value<T>(public val value: T) : MoveInput<T>
@@ -129,7 +129,8 @@ public data class MoveFunctionDescriptor(
 )
 
 private const val MOVE_STDLIB = "0x0000000000000000000000000000000000000000000000000000000000000001"
-private const val SUI_FRAMEWORK = "0x0000000000000000000000000000000000000000000000000000000000000002"
+private const val SUI_FRAMEWORK =
+  "0x0000000000000000000000000000000000000000000000000000000000000002"
 private const val SUI_SYSTEM = "0x0000000000000000000000000000000000000000000000000000000000000003"
 
 public fun buildMoveCall(
@@ -143,11 +144,9 @@ public fun buildMoveCall(
     "Expected ${function.typeParameters.size} type arguments for ${function.name}, got ${typeArgumentStrings.size}"
   }
 
-  val resolvedTypeArguments =
-    typeArgumentStrings.map { parseMoveTypeTag(it) }.toList()
+  val resolvedTypeArguments = typeArgumentStrings.map { parseMoveTypeTag(it) }.toList()
   val resolvedMoveTypes = resolvedTypeArguments.map(MoveTypeResolver::resolve)
-  val namedTypeArguments =
-    function.typeParameters.zip(resolvedMoveTypes).toMap()
+  val namedTypeArguments = function.typeParameters.zip(resolvedMoveTypes).toMap()
 
   val arguments = ArrayList<Argument>(function.parameters.size)
   var inputIndex = 0
@@ -156,9 +155,9 @@ public fun buildMoveCall(
     when (parameter.source) {
       MoveParameterSource.USER -> {
         val input =
-          inputs.getOrNull(inputIndex)
-            ?: error("Missing input $inputIndex for ${function.name}")
-        arguments += encodeInput(dsl.builder, parameter.type, input, namedTypeArguments, resolvedMoveTypes)
+          inputs.getOrNull(inputIndex) ?: error("Missing input $inputIndex for ${function.name}")
+        arguments +=
+          encodeInput(dsl.builder, parameter.type, input, namedTypeArguments, resolvedMoveTypes)
         inputIndex += 1
       }
 
@@ -216,7 +215,12 @@ private fun encodeInput(
 ): Argument =
   when (input) {
     is MoveInput.Existing -> input.argument
-    is MoveInput.Value -> encodeValue(builder, resolveType(type, namedTypeArguments, indexedTypeArguments), input.value)
+    is MoveInput.Value ->
+      encodeValue(
+        builder,
+        resolveType(type, namedTypeArguments, indexedTypeArguments),
+        input.value,
+      )
   }
 
 private fun resolveType(
@@ -225,11 +229,18 @@ private fun resolveType(
   indexedTypeArguments: List<MoveType>,
 ): MoveType =
   when (type) {
-    is MoveType.NamedTypeParameter -> namedTypeArguments[type.name] ?: error("Unknown type parameter ${type.name}")
-    is MoveType.IndexedTypeParameter -> indexedTypeArguments.getOrNull(type.index)
-      ?: error("Unknown type parameter index ${type.index}")
-    is MoveType.Reference -> MoveType.Reference(type.mutable, resolveType(type.inner, namedTypeArguments, indexedTypeArguments))
-    is MoveType.Vector -> MoveType.Vector(resolveType(type.elementType, namedTypeArguments, indexedTypeArguments))
+    is MoveType.NamedTypeParameter ->
+      namedTypeArguments[type.name] ?: error("Unknown type parameter ${type.name}")
+    is MoveType.IndexedTypeParameter ->
+      indexedTypeArguments.getOrNull(type.index)
+        ?: error("Unknown type parameter index ${type.index}")
+    is MoveType.Reference ->
+      MoveType.Reference(
+        type.mutable,
+        resolveType(type.inner, namedTypeArguments, indexedTypeArguments),
+      )
+    is MoveType.Vector ->
+      MoveType.Vector(resolveType(type.elementType, namedTypeArguments, indexedTypeArguments))
     is MoveType.Datatype ->
       MoveType.Datatype(
         address = type.address,
@@ -237,14 +248,20 @@ private fun resolveType(
         name = type.name,
         typeArguments =
           type.typeArguments.map { argument ->
-            argument.copy(argument = resolveType(argument.argument, namedTypeArguments, indexedTypeArguments))
+            argument.copy(
+              argument = resolveType(argument.argument, namedTypeArguments, indexedTypeArguments)
+            )
           },
       )
 
     else -> type
   }
 
-private fun encodeValue(builder: ProgrammableTransactionBuilder, type: MoveType, value: Any?): Argument {
+private fun encodeValue(
+  builder: ProgrammableTransactionBuilder,
+  type: MoveType,
+  value: Any?,
+): Argument {
   if (isPure(type)) {
     return builder.pure(encodePure(type, value))
   }
@@ -297,7 +314,8 @@ private fun isPureDatatype(type: MoveType.Datatype): Boolean {
   val address = canonicalAddress(type.address)
   if (address == MOVE_STDLIB) {
     if ((type.module == "ascii" || type.module == "string") && type.name == "String") return true
-    if (isMoveOption(type)) return type.typeArguments.singleOrNull()?.argument?.let(::isPure) == true
+    if (isMoveOption(type))
+      return type.typeArguments.singleOrNull()?.argument?.let(::isPure) == true
   }
 
   if (address == SUI_FRAMEWORK && type.module == "object" && type.name == "ID") {
@@ -342,18 +360,33 @@ private fun encodePure(type: MoveType, value: Any?): ByteArray {
         address == MOVE_STDLIB &&
           (type.module == "ascii" || type.module == "string") &&
           type.name == "String" -> {
-            val text = value as String
-            require(type.module != "ascii" || text.all { it.code <= 0x7f }) { "ascii::String requires ASCII text" }
-            output.addAll(bcs.encodeToByteArray(text))
+          val text = value as String
+          require(type.module != "ascii" || text.all { it.code <= 0x7f }) {
+            "ascii::String requires ASCII text"
           }
+          output.addAll(bcs.encodeToByteArray(text))
+        }
 
         address == MOVE_STDLIB && type.module == "option" && type.name == "Option" -> {
-          val innerType = type.typeArguments.singleOrNull()?.argument ?: error("Option requires one type argument")
-          if (value == null) {
-            output.writeULEB128(0)
-          } else {
-            output.writeULEB128(1)
-            output.addAll(encodePure(innerType, value))
+          val innerType =
+            type.typeArguments.singleOrNull()?.argument
+              ?: error("Option requires one type argument")
+          when (value) {
+            MoveOption.None -> output.writeULEB128(0)
+            is MoveOption.Some<*> -> {
+              output.writeULEB128(1)
+              output.addAll(encodePure(innerType, value.value))
+            }
+            else -> {
+              require(!(innerType is MoveType.Datatype && isMoveOption(innerType))) {
+                "Nested options require explicit MoveOption values"
+              }
+              if (value == null) output.writeULEB128(0)
+              else {
+                output.writeULEB128(1)
+                output.addAll(encodePure(innerType, value))
+              }
+            }
           }
         }
 
@@ -435,7 +468,8 @@ private class TypeTagParser(private val source: String) {
                 }
                 break
               }
-            }.also { consume('>') }
+            }
+              .also { consume('>') }
           } else {
             emptyList()
           }
@@ -514,8 +548,8 @@ private fun toTypeTag(type: MoveType): TypeTag =
       )
 
     is MoveType.IndexedTypeParameter,
-    is MoveType.NamedTypeParameter -> error("Type parameters must be resolved before creating TypeTag")
+    is MoveType.NamedTypeParameter ->
+      error("Type parameters must be resolved before creating TypeTag")
   }
 
-private fun canonicalAddress(value: String): String =
-  AccountAddress.fromString(value).toString()
+private fun canonicalAddress(value: String): String = AccountAddress.fromString(value).toString()

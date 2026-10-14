@@ -1,0 +1,476 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "volume_tracker",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_fees_manager"
+  ],
+  "exposed_functions": [
+    {
+      "name": "initialize",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats"
+      ]
+    },
+    {
+      "name": "extract_and_remove_user",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats",
+        "address"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeHistorySnapshot>",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeHistorySnapshot>"
+      ]
+    },
+    {
+      "name": "extract_global_snapshot",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeHistorySnapshot"
+      ]
+    },
+    {
+      "name": "get_global_volume_history_view",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeHistoryView"
+      ]
+    },
+    {
+      "name": "get_global_volume_in_window",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats"
+      ],
+      "return": [
+        "u128"
+      ]
+    },
+    {
+      "name": "get_maker_volume_all_time",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats",
+        "address"
+      ],
+      "return": [
+        "u128"
+      ]
+    },
+    {
+      "name": "get_maker_volume_history_view",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats",
+        "address"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeHistoryView>"
+      ]
+    },
+    {
+      "name": "get_maker_volume_in_window",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats",
+        "address"
+      ],
+      "return": [
+        "u128"
+      ]
+    },
+    {
+      "name": "get_taker_volume_all_time",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats",
+        "address"
+      ],
+      "return": [
+        "u128"
+      ]
+    },
+    {
+      "name": "get_taker_volume_history_view",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats",
+        "address"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeHistoryView>"
+      ]
+    },
+    {
+      "name": "get_taker_volume_in_window",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats",
+        "address"
+      ],
+      "return": [
+        "u128"
+      ]
+    },
+    {
+      "name": "get_total_volume_in_window",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats",
+        "address"
+      ],
+      "return": [
+        "u128"
+      ]
+    },
+    {
+      "name": "has_user",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats",
+        "address"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "pack_day_volume",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64",
+        "u128"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::DayVolume"
+      ]
+    },
+    {
+      "name": "pack_volume_history_view",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64",
+        "u128",
+        "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::DayVolume>",
+        "u128",
+        "u128"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeHistoryView"
+      ]
+    },
+    {
+      "name": "track_maker_volume",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats",
+        "address",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "track_taker_volume",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats",
+        "address",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "track_volume",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeStats",
+        "address",
+        "address",
+        "u128"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "DayVolume",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "day_since_epoch",
+              "type": "u64"
+            },
+            {
+              "name": "volume",
+              "type": "u128"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VolumeHistory",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "latest_day_since_epoch",
+              "type": "u64"
+            },
+            {
+              "name": "latest_day_volume",
+              "type": "0x1::aggregator_v2::Aggregator<u128>"
+            },
+            {
+              "name": "history",
+              "type": "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::DayVolume>"
+            },
+            {
+              "name": "total_volume_in_window",
+              "type": "u128"
+            },
+            {
+              "name": "total_volume_all_time",
+              "type": "0x1::aggregator_v2::Aggregator<u128>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VolumeHistoryUpdateEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "volume_type",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeType"
+            },
+            {
+              "name": "latest_day_since_epoch",
+              "type": "u64"
+            },
+            {
+              "name": "latest_day_volume",
+              "type": "u128"
+            },
+            {
+              "name": "history",
+              "type": "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::DayVolume>"
+            },
+            {
+              "name": "total_volume_in_window",
+              "type": "u128"
+            },
+            {
+              "name": "total_volume_all_time",
+              "type": "u128"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VolumeHistoryView",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "latest_day_since_epoch",
+              "type": "u64"
+            },
+            {
+              "name": "latest_day_volume",
+              "type": "u128"
+            },
+            {
+              "name": "history",
+              "type": "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::DayVolume>"
+            },
+            {
+              "name": "total_volume_in_window",
+              "type": "u128"
+            },
+            {
+              "name": "total_volume_all_time",
+              "type": "u128"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VolumeType",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Global",
+          "fields": []
+        },
+        {
+          "name": "Maker",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "address"
+            }
+          ]
+        },
+        {
+          "name": "Taker",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "address"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VolumeStats",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "global_history",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeHistory"
+            },
+            {
+              "name": "user_taker_volume_history",
+              "type": "0x1::table::Table<address, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeHistory>"
+            },
+            {
+              "name": "user_maker_volume_history",
+              "type": "0x1::table::Table<address, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::volume_tracker::VolumeHistory>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

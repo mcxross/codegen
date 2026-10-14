@@ -1,0 +1,34 @@
+Reusing configuration cache.
+> Task :runtime-sui:kmpPartiallyResolvedDependenciesChecker
+> Task :runtime-sui:jvmProcessResources NO-SOURCE
+> Task :runtime-sui:jvmTestProcessResources NO-SOURCE
+> Task :runtime-sui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :runtime-sui:processJvmMainResources SKIPPED
+> Task :runtime-sui:processJvmTestResources SKIPPED
+> Task :runtime-sui:compileKotlinJvm UP-TO-DATE
+> Task :runtime-sui:compileJvmMainJava NO-SOURCE
+> Task :runtime-sui:jvmMainClasses UP-TO-DATE
+> Task :runtime-sui:jvmJar UP-TO-DATE
+> Task :runtime-sui:compileTestKotlinJvm UP-TO-DATE
+> Task :runtime-sui:compileJvmTestJava NO-SOURCE
+> Task :runtime-sui:jvmTestClasses UP-TO-DATE
+
+> Task :runtime-sui:jvmTest FAILED
+
+SuiConformanceEncodingTest[jvm] > explicitNestedOptionsHaveDistinctBytes()[jvm] FAILED
+    org.opentest4j.AssertionFailedError at SuiConformanceEncodingTest.kt:52
+
+10 tests completed, 1 failed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':runtime-sui:jvmTest'.
+> There were failing tests. See the report at: file:///Users/eieiron/dev/codegen/build/mutation-check/workspace/runtime-sui/build/reports/tests/jvmTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1s
+5 actionable tasks: 2 executed, 3 up-to-date
+Configuration cache entry reused.

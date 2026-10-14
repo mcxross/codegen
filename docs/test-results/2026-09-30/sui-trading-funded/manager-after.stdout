@@ -1,0 +1,24 @@
+{
+  "objectId": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+  "version": 1035796085,
+  "digest": "4wCU9uy2mmpFXoF4gtm6owRUystgtwENGTu7vYJKY4yv",
+  "objType": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982::balance_manager::BalanceManager",
+  "owner": {
+    "Shared": {
+      "initial_shared_version": 920577109
+    }
+  },
+  "prevTx": "Bmt9CnuJqJU7agHR4BTrRcjBLocjBVAPDuNRfsKGaiWL",
+  "storageRebate": 1968400,
+  "content": {
+    "allow_listed": {
+      "contents": []
+    },
+    "balances": {
+      "id": "0x2892bbb79ba1f2d88537cddd01e373ad07fb701d77addd3d24d896552db451bf",
+      "size": "0"
+    },
+    "id": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+    "owner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+  }
+}

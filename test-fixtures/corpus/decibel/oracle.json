@@ -1,0 +1,847 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "oracle",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market_config",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_management",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine"
+  ],
+  "exposed_functions": [
+    {
+      "name": "get_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleData"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "copy_price_fn",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource"
+      ],
+      "return": [
+        "0x1::option::Option<||u64>"
+      ]
+    },
+    {
+      "name": "change_to_invalid",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleData"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleData"
+      ]
+    },
+    {
+      "name": "create_new_internal_oracle_source",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+      ]
+    },
+    {
+      "name": "create_new_internal_oracle_source_scheduled",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+      ]
+    },
+    {
+      "name": "create_new_internal_oracle_source_with_closure",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64",
+        "u64",
+        "||u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+      ]
+    },
+    {
+      "name": "get_oracle_data",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::math::Precision"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleData"
+      ]
+    },
+    {
+      "name": "get_oracle_type",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource"
+      ],
+      "return": [
+        "u8"
+      ]
+    },
+    {
+      "name": "get_primary_oracle_price_unsafe",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::math::Precision"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_secondary_oracle_price_unsafe",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::math::Precision"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "is_composite",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_status_down",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleData"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_status_invalid",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleData"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_status_ok",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleData"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "new_chainlink_source",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<u8>",
+        "u64",
+        "i8"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+      ]
+    },
+    {
+      "name": "new_composite_blended_oracle",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource>>",
+        "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource>",
+        "vector<u64>",
+        "vector<0x1::string::String>",
+        "u64",
+        "u8"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource"
+      ]
+    },
+    {
+      "name": "new_composite_oracle",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource",
+        "u64",
+        "u8"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource"
+      ]
+    },
+    {
+      "name": "new_internal_source",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::internal_oracle_state::InternalSourceIdentifier",
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+      ]
+    },
+    {
+      "name": "new_pyth_source",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<u8>",
+        "u64",
+        "u64",
+        "i8"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+      ]
+    },
+    {
+      "name": "new_single_oracle",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource"
+      ]
+    },
+    {
+      "name": "remove_blended_component",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource",
+        "0x1::string::String"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_blended_chainlink_feed",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource",
+        "0x1::string::String",
+        "vector<u8>",
+        "u64",
+        "i8"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_blended_component_weights",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource",
+        "vector<0x1::string::String>",
+        "vector<u64>"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_blended_internal_oracle_prices",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource",
+        "vector<0x1::string::String>",
+        "vector<u64>",
+        "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus>"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_internal_oracle_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_oracle_status",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::math::Precision"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_single_or_composite_chainlink_feed",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource",
+        "vector<u8>",
+        "u64",
+        "i8"
+      ],
+      "return": []
+    },
+    {
+      "name": "valid_for_secs",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleData"
+      ],
+      "return": [
+        "u64"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "BlendedOraclePriceEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "components",
+              "type": "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleBlendedComponent>"
+            },
+            {
+              "name": "source_prices",
+              "type": "vector<u64>"
+            },
+            {
+              "name": "eff_weights",
+              "type": "vector<u64>"
+            },
+            {
+              "name": "blended_price",
+              "type": "u64"
+            },
+            {
+              "name": "any_open",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ChainlinkSource",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "feed_id",
+              "type": "vector<u8>"
+            },
+            {
+              "name": "max_staleness_secs",
+              "type": "u64"
+            },
+            {
+              "name": "rescale_decimals",
+              "type": "i8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CompositeData",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "primary",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+            },
+            {
+              "name": "secondary",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+            },
+            {
+              "name": "oracles_deviation_bps",
+              "type": "u64"
+            },
+            {
+              "name": "consecutive_deviation_count",
+              "type": "u8"
+            },
+            {
+              "name": "last_primary_price",
+              "type": "u64"
+            },
+            {
+              "name": "current_deviation_count",
+              "type": "u8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FeedOracleSource",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Single",
+          "fields": [
+            {
+              "name": "primary",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+            }
+          ]
+        },
+        {
+          "name": "Composite",
+          "fields": [
+            {
+              "name": "composite",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::CompositeData"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "InternalSource",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "source_id",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::internal_oracle_state::InternalSourceIdentifier"
+            },
+            {
+              "name": "max_staleness_secs",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OracleData",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "price",
+              "type": "u64"
+            },
+            {
+              "name": "status",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleStatus"
+            }
+          ]
+        },
+        {
+          "name": "V2",
+          "fields": [
+            {
+              "name": "price",
+              "type": "0x1::option::Option<u64>"
+            },
+            {
+              "name": "status",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleStatus"
+            },
+            {
+              "name": "oracle_market_status",
+              "type": "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus>"
+            }
+          ]
+        },
+        {
+          "name": "V3",
+          "fields": [
+            {
+              "name": "price",
+              "type": "0x1::option::Option<u64>"
+            },
+            {
+              "name": "status",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleStatus"
+            },
+            {
+              "name": "oracle_market_status",
+              "type": "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus>"
+            },
+            {
+              "name": "valid_for_secs",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OracleSource",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Single",
+          "fields": [
+            {
+              "name": "primary",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+            }
+          ]
+        },
+        {
+          "name": "Composite",
+          "fields": [
+            {
+              "name": "primary",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+            },
+            {
+              "name": "secondary",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleOracleSource"
+            },
+            {
+              "name": "oracles_deviation_bps",
+              "type": "u64"
+            },
+            {
+              "name": "consecutive_deviation_count",
+              "type": "u8"
+            },
+            {
+              "name": "last_primary_price",
+              "type": "u64"
+            },
+            {
+              "name": "current_deviation_count",
+              "type": "u8"
+            }
+          ]
+        },
+        {
+          "name": "Blended",
+          "fields": [
+            {
+              "name": "components",
+              "type": "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::SingleBlendedComponent>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OracleStatus",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Ok",
+          "fields": []
+        },
+        {
+          "name": "Invalid",
+          "fields": []
+        },
+        {
+          "name": "Down",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "PythSource",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "price_identifier",
+              "type": "0x7e783b349d3e89cf5931af376ebeadbfab855b3fa239b7ada8f5a92fbea6b387::price_identifier::PriceIdentifier"
+            },
+            {
+              "name": "max_staleness_secs",
+              "type": "u64"
+            },
+            {
+              "name": "confidence_interval_threshold",
+              "type": "u64"
+            },
+            {
+              "name": "rescale_decimals",
+              "type": "i8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SingleBlendedComponent",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "source_name",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "source",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::FeedOracleSource"
+            },
+            {
+              "name": "weight",
+              "type": "u64"
+            },
+            {
+              "name": "oracle_market_status",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus"
+            },
+            {
+              "name": "transition_started_at",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SingleOracleSource",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Internal",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::InternalSource"
+            }
+          ]
+        },
+        {
+          "name": "Pyth",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::PythSource"
+            }
+          ]
+        },
+        {
+          "name": "Chainlink",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::ChainlinkSource"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

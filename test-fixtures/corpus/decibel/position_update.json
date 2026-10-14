@@ -1,0 +1,532 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "position_update",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::accounts_collateral",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::clearinghouse_perp"
+  ],
+  "exposed_functions": [
+    {
+      "name": "track_volume",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "bool",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "commit_update",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "0x1::option::Option<0x5::order_book_types::OrderId>",
+        "0x1::option::Option<0x1::string::String>",
+        "u64",
+        "bool",
+        "u64",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult",
+        "address",
+        "address",
+        "u128",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::TradeTriggerSource"
+      ],
+      "return": [
+        "u64",
+        "bool",
+        "u8"
+      ]
+    },
+    {
+      "name": "extract_backstop_liquidator_covered_loss",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_reduce_only_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::ReduceOnlyValidationResult"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "is_reduce_only_violation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::ReduceOnlyValidationResult"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_settle_price_inside_guaranteed_range",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "u64",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation_config::LiquidationConfig",
+        "bool",
+        "u64",
+        "i64"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_update_successful",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "unwrap_failed_update_reason",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ],
+      "return": [
+        "0x1::string::String"
+      ]
+    },
+    {
+      "name": "unwrap_fee_distribution",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution"
+      ]
+    },
+    {
+      "name": "unwrap_is_closed_or_flipped",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "validate_backstop_liquidate_isolated_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "address",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::PerpPosition",
+        "u64",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "bool"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ]
+    },
+    {
+      "name": "validate_backstop_liquidation_or_adl_update",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "bool",
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ]
+    },
+    {
+      "name": "validate_decrease_crossed_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "address",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::PerpPosition",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "u64",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>",
+        "bool",
+        "bool"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ]
+    },
+    {
+      "name": "validate_decrease_isolated_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "address",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::PerpPosition",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>",
+        "bool"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ]
+    },
+    {
+      "name": "validate_flip_crossed_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "address",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::PerpPosition",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "u64",
+        "bool",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::PositionAndCollateralStatus>",
+        "bool"
+      ]
+    },
+    {
+      "name": "validate_flip_isolated_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "address",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::PerpPosition",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ]
+    },
+    {
+      "name": "validate_increase_crossed_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "address",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::PerpPosition",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "u64",
+        "bool",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::PositionAndCollateralStatus>",
+        "bool"
+      ]
+    },
+    {
+      "name": "validate_increase_isolated_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "address",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::PerpPosition",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "u64",
+        "i64",
+        "bool",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ]
+    },
+    {
+      "name": "validate_position_update_for_settlement",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation_config::LiquidationConfig",
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>",
+        "bool",
+        "bool"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ]
+    },
+    {
+      "name": "validate_reduce_only_update",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::ReduceOnlyValidationResult"
+      ]
+    },
+    {
+      "name": "verify_position_update_result_for_settlement",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation_config::LiquidationConfig",
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "u64",
+        "bool",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ]
+    },
+    {
+      "name": "verify_position_update_result_for_settlement_provided_status",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::PerpPosition",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::PositionAndCollateralStatus>",
+        "bool",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "u64",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation_config::LiquidationConfig",
+        "bool",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update::UpdatePositionResult"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "ReduceOnlyValidationResult",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "ReduceOnlyViolation",
+          "fields": []
+        },
+        {
+          "name": "Success",
+          "fields": [
+            {
+              "name": "size",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UpdatePositionResult",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Success",
+          "fields": [
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "is_isolated",
+              "type": "bool"
+            },
+            {
+              "name": "margin_delta",
+              "type": "0x1::option::Option<i64>"
+            },
+            {
+              "name": "backstop_liquidator_covered_loss",
+              "type": "u64"
+            },
+            {
+              "name": "fee_distribution",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution"
+            },
+            {
+              "name": "realized_pnl",
+              "type": "0x1::option::Option<i64>"
+            },
+            {
+              "name": "realized_funding_cost",
+              "type": "0x1::option::Option<i64>"
+            },
+            {
+              "name": "unrealized_funding_cost",
+              "type": "i64"
+            },
+            {
+              "name": "updated_funding_index",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_management::AccumulativeIndex"
+            },
+            {
+              "name": "volume_delta",
+              "type": "u128"
+            },
+            {
+              "name": "is_taker",
+              "type": "bool"
+            },
+            {
+              "name": "is_position_closed_or_flipped",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "name": "Liquidatable",
+          "fields": []
+        },
+        {
+          "name": "InsufficientMargin",
+          "fields": []
+        },
+        {
+          "name": "InvalidLeverage",
+          "fields": []
+        },
+        {
+          "name": "BecomesLiquidatable",
+          "fields": []
+        },
+        {
+          "name": "InsufficientMarginForFee",
+          "fields": []
+        }
+      ]
+    }
+  ]
+}

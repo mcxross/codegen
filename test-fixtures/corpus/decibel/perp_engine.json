@@ -1,0 +1,2511 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "perp_engine",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::account_management_apis",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::admin_apis",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_apis",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_api",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::public_apis",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::public_read_api"
+  ],
+  "exposed_functions": [
+    {
+      "name": "initialize",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "cancel_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "0x5::order_book_types::OrderId"
+      ],
+      "return": []
+    },
+    {
+      "name": "cancel_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "address"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::BulkOrderView"
+      ]
+    },
+    {
+      "name": "place_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "u64",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+      ],
+      "return": [
+        "0x1::option::Option<0x5::order_book_types::OrderId>"
+      ]
+    },
+    {
+      "name": "place_market_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "u64",
+        "bool",
+        "bool",
+        "0x1::option::Option<0x1::string::String>",
+        "0x1::option::Option<u64>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestTpSlArgs",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+      ],
+      "return": [
+        "0x5::order_book_types::OrderId"
+      ]
+    },
+    {
+      "name": "cancel_bulk_order_at_price_level",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "u64",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "place_bulk_order_with_repricing",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "u64",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>",
+        "0x1::option::Option<u64>"
+      ],
+      "return": [
+        "0x1::option::Option<0x5::order_book_types::OrderId>"
+      ]
+    },
+    {
+      "name": "cancel_client_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "0x1::string::String"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_oracle_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "update_blended_chainlink_feed",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::string::String",
+        "vector<u8>",
+        "u64",
+        "i8"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_single_or_composite_chainlink_feed",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<u8>",
+        "u64",
+        "i8"
+      ],
+      "return": []
+    },
+    {
+      "name": "adjust_max_price_within_notice_limits",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "delist_market",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_market_mode",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market_config::MarketMode"
+      ]
+    },
+    {
+      "name": "get_oracle_source",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource"
+      ]
+    },
+    {
+      "name": "add_secondary_asset_with_liquidation_burn",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64",
+        "u64",
+        "||u64",
+        "u64",
+        "|0x1::fungible_asset::FungibleAsset,address|",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_global_primary_store_balance",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_global_secondary_store_balance",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "primary_asset_metadata",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ]
+    },
+    {
+      "name": "get_mark_and_oracle_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64",
+        "u64"
+      ]
+    },
+    {
+      "name": "get_mark_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "remove_all_uncommitted_mark_prices",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "backstop_liquidator",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "address"
+      ]
+    },
+    {
+      "name": "get_adl_tracker_status",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::backstop_liquidator_profit_tracker::AdlTrackerStatus"
+      ]
+    },
+    {
+      "name": "market_max_leverage",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u8"
+      ]
+    },
+    {
+      "name": "configure_user_settings_for_market",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "cross_position_status",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::AccountStatusDetailed"
+      ]
+    },
+    {
+      "name": "get_account_net_asset_value",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "get_position_funding_index_at_last_update",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "i128"
+      ]
+    },
+    {
+      "name": "get_position_is_long",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "get_position_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_position_unrealized_funding_amount_before_last_update",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "get_position_unrealized_funding_cost",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "has_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "init_account_status_cache",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "init_user_if_new",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "is_position_isolated",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_position_liquidatable",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "list_positions",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_view_types::PositionViewInfo>"
+      ]
+    },
+    {
+      "name": "transfer_collateral_to_isolated_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "view_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_view_types::PositionViewInfo>"
+      ]
+    },
+    {
+      "name": "get_current_open_interest",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_max_notional_open_interest",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "deposit_to_cross",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::fungible_asset::FungibleAsset"
+      ],
+      "return": []
+    },
+    {
+      "name": "deposit_to_isolated_position_collateral",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::fungible_asset::FungibleAsset"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_cross_total_collateral_value",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "get_isolated_position_total_collateral_value",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "max_allowed_withdraw_from_cross",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "max_allowed_withdraw_from_cross_ignoring_reservation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "transfer_collateral",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "transfer_fee_to_treasury",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "close_delisted_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "backstop_liquidate_no_positions",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_rate_limit_status",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_withdraw_queue::RateLimitStatus"
+      ]
+    },
+    {
+      "name": "process_pending_withdrawals",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut u32"
+      ],
+      "return": []
+    },
+    {
+      "name": "request_withdrawal_from_cross",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64",
+        "address"
+      ],
+      "return": [
+        "0x1::option::Option<u128>"
+      ]
+    },
+    {
+      "name": "request_withdrawal_from_cross_with_callback",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64",
+        "address",
+        "|0x1::fungible_asset::FungibleAsset|",
+        "|bool|"
+      ],
+      "return": [
+        "0x1::option::Option<u128>"
+      ]
+    },
+    {
+      "name": "request_withdrawal_from_isolated",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64",
+        "address"
+      ],
+      "return": [
+        "0x1::option::Option<u128>"
+      ]
+    },
+    {
+      "name": "cancel_twap_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "0x5::order_book_types::OrderId"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_async_queue_length",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "place_twap_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "u64",
+        "bool",
+        "bool",
+        "0x1::option::Option<0x1::string::String>",
+        "u64",
+        "u64",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+      ],
+      "return": [
+        "0x5::order_book_types::OrderId"
+      ]
+    },
+    {
+      "name": "process_pending_requests",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": []
+    },
+    {
+      "name": "market_min_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "market_lot_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "account_has_any_assets_positions_or_orders",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "account_has_any_positions_or_orders",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "add_to_account_creation_allow_list",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<address>"
+      ],
+      "return": []
+    },
+    {
+      "name": "can_deposit_to_cross",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "cancel_orders",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "vector<0x5::order_book_types::OrderId>"
+      ],
+      "return": []
+    },
+    {
+      "name": "cancel_tp_sl_order_for_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "0x5::order_book_types::OrderId"
+      ],
+      "return": []
+    },
+    {
+      "name": "collateral_balance_decimals",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u8"
+      ]
+    },
+    {
+      "name": "decrease_market_lot_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "decrease_market_notional_open_interest",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "decrease_market_open_interest",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "delist_market_with_mark_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_blp_pnl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "get_fee_treasury_balance",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_max_open_interest_delta",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_oracle_internal_snapshot",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine::OracleInternalSnapshot"
+      ]
+    },
+    {
+      "name": "get_position_avg_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_position_entry_price_times_size_sum",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u128"
+      ]
+    },
+    {
+      "name": "get_remaining_size_for_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u128"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "increase_market_lot_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "increase_market_notional_open_interest",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "increase_market_open_interest",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "is_exchange_open",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_invite_only_account_creation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_market_open",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_supported_collateral",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "liquidate_positions",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<address>",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "list_markets",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "vector<address>"
+      ]
+    },
+    {
+      "name": "market_cooldown_period_micros",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "market_is_isolated_only",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "market_margin_call_backstop_pct",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "market_margin_call_fee_pct",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "market_max_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "market_min_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "market_name",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0x1::string::String"
+      ]
+    },
+    {
+      "name": "market_slippage_increment_pct",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "market_starting_slippage_pct",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "market_sz_decimals",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u8"
+      ]
+    },
+    {
+      "name": "market_ticker_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "place_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs",
+        "bool",
+        "0x1::option::Option<u64>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestTpSlArgs",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+      ],
+      "return": [
+        "0x5::order_book_types::OrderId"
+      ]
+    },
+    {
+      "name": "place_tp_sl_order_for_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&signer",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+      ],
+      "return": [
+        "0x1::option::Option<0x5::order_book_types::OrderId>",
+        "0x1::option::Option<0x5::order_book_types::OrderId>"
+      ]
+    },
+    {
+      "name": "refresh_liquidate_and_trigger",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_management::MarkPriceRefreshInput",
+        "vector<address>",
+        "vector<address>",
+        "bool",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_internal",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle::OracleSource"
+      ],
+      "return": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ]
+    },
+    {
+      "name": "register_market_with_composite_chainlink_blended",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "vector<0x1::string::String>",
+        "vector<0x1::option::Option<vector<u8>>>",
+        "vector<u64>",
+        "vector<u64>",
+        "u64",
+        "i8",
+        "u64",
+        "u8"
+      ],
+      "return": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ]
+    },
+    {
+      "name": "register_market_with_composite_oracle_primary_chainlink",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "vector<u8>",
+        "u64",
+        "i8",
+        "u64",
+        "u64",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_composite_oracle_primary_pyth",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "vector<u8>",
+        "u64",
+        "u64",
+        "i8",
+        "u64",
+        "u64",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_internal_oracle",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "u64",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market_with_pyth_oracle",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::string::String",
+        "u8",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "u8",
+        "u64",
+        "bool",
+        "bool",
+        "vector<u8>",
+        "u64",
+        "u64",
+        "i8"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_blended_oracle_component",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::string::String"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_backstop_liquidator_high_watermark",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "i64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_global_exchange_open",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_invite_only_account_creation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_allowlist_only",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<address>",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_cooldown_period_micros",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_halted",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_margin_call_backstop_pct",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_margin_call_fee_pct",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_max_leverage",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_max_leverage_with_fee_scaling",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_max_leverage_without_event",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_min_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_open",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_reduce_only",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<address>",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_slippage_increment_pct",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_starting_slippage_pct",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_to_continuous_funding_mode",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_unrealized_pnl_haircut",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_taker_delay_millis",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "trigger_position_based_tp_sl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_blended_chainlink_feeds_and_mark_and_liquidate_and_trigger",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<vector<u8>>",
+        "vector<0x1::string::String>",
+        "vector<u64>",
+        "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_management::MarkPriceRefreshInput",
+        "vector<address>",
+        "vector<address>",
+        "bool",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_blended_oracle_component_weights",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "vector<0x1::string::String>",
+        "vector<u64>"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_client_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "u64",
+        "bool",
+        "0x5::order_book_types::TimeInForce",
+        "bool",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestTpSlArgs",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_oracle_and_mark_price_and_liquidate_and_trigger",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<vector<u8>>",
+        "0x1::option::Option<vector<u8>>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_management::MarkPriceRefreshInput",
+        "vector<address>",
+        "vector<address>",
+        "bool",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x5::order_book_types::OrderId",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "u64",
+        "bool",
+        "0x5::order_book_types::TimeInForce",
+        "bool",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestTpSlArgs",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_secondary_asset_oracle",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<vector<u8>>",
+        "0x1::option::Option<vector<u8>>",
+        "vector<address>"
+      ],
+      "return": []
+    },
+    {
+      "name": "view_position_status",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions::AccountStatusDetailed"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "Global",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "extend_ref",
+              "type": "0x1::object::ExtendRef"
+            },
+            {
+              "name": "market_refs",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>, 0x1::object::ExtendRef>"
+            },
+            {
+              "name": "is_exchange_open",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "name": "V2",
+          "fields": [
+            {
+              "name": "extend_ref",
+              "type": "0x1::object::ExtendRef"
+            },
+            {
+              "name": "market_refs",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>, 0x1::object::ExtendRef>"
+            },
+            {
+              "name": "is_exchange_open",
+              "type": "bool"
+            },
+            {
+              "name": "perp_engine_config",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine::PerpEngineConfig"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AccountCreationRestrictions",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "invite_only_account_creation",
+              "type": "bool"
+            },
+            {
+              "name": "allow_list",
+              "type": "0x1::big_ordered_map::BigOrderedMap<address, bool>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DexRegistrationEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "dex",
+              "type": "0x1::object::Object<0x1::object::ObjectCore>"
+            },
+            {
+              "name": "collateral_asset",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "collateral_balance_decimals",
+              "type": "u8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GlobalExchangeOpenStatusChanged",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "caller",
+              "type": "address"
+            },
+            {
+              "name": "old_value",
+              "type": "bool"
+            },
+            {
+              "name": "new_value",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "InvalidLiquidationRequestsEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "invalidated",
+              "type": "vector<address>"
+            },
+            {
+              "name": "skipped",
+              "type": "vector<address>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "InviteOnlyAccountCreationChanged",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "caller",
+              "type": "address"
+            },
+            {
+              "name": "old_value",
+              "type": "bool"
+            },
+            {
+              "name": "new_value",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MarketRegistrationEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "name",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "sz_decimals",
+              "type": "u8"
+            },
+            {
+              "name": "max_leverage",
+              "type": "u8"
+            },
+            {
+              "name": "max_open_interest",
+              "type": "u64"
+            },
+            {
+              "name": "max_notional_open_interest",
+              "type": "u64"
+            },
+            {
+              "name": "min_size",
+              "type": "u64"
+            },
+            {
+              "name": "lot_size",
+              "type": "u64"
+            },
+            {
+              "name": "ticker_size",
+              "type": "u64"
+            },
+            {
+              "name": "unrealized_pnl_haircut_bps",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "name": "V2",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "name",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "sz_decimals",
+              "type": "u8"
+            },
+            {
+              "name": "max_leverage",
+              "type": "u8"
+            },
+            {
+              "name": "max_open_interest",
+              "type": "u64"
+            },
+            {
+              "name": "max_notional_open_interest",
+              "type": "u64"
+            },
+            {
+              "name": "min_size",
+              "type": "u64"
+            },
+            {
+              "name": "lot_size",
+              "type": "u64"
+            },
+            {
+              "name": "ticker_size",
+              "type": "u64"
+            },
+            {
+              "name": "unrealized_pnl_haircut_bps",
+              "type": "u64"
+            },
+            {
+              "name": "funding_rate_multiplier",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MarketUpdateEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "name",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "sz_decimals",
+              "type": "u8"
+            },
+            {
+              "name": "max_leverage",
+              "type": "u8"
+            },
+            {
+              "name": "max_open_interest",
+              "type": "u64"
+            },
+            {
+              "name": "max_notional_open_interest",
+              "type": "u64"
+            },
+            {
+              "name": "min_size",
+              "type": "u64"
+            },
+            {
+              "name": "lot_size",
+              "type": "u64"
+            },
+            {
+              "name": "ticker_size",
+              "type": "u64"
+            },
+            {
+              "name": "unrealized_pnl_haircut_bps",
+              "type": "u64"
+            },
+            {
+              "name": "margin_call_fee_pct",
+              "type": "u64"
+            },
+            {
+              "name": "margin_call_backstop_pct",
+              "type": "u64"
+            },
+            {
+              "name": "starting_slippage_pct",
+              "type": "u64"
+            },
+            {
+              "name": "slippage_increment_pct",
+              "type": "u64"
+            },
+            {
+              "name": "cooldown_period_micros",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "name": "V2",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "name",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "sz_decimals",
+              "type": "u8"
+            },
+            {
+              "name": "max_leverage",
+              "type": "u8"
+            },
+            {
+              "name": "max_open_interest",
+              "type": "u64"
+            },
+            {
+              "name": "max_notional_open_interest",
+              "type": "u64"
+            },
+            {
+              "name": "min_size",
+              "type": "u64"
+            },
+            {
+              "name": "lot_size",
+              "type": "u64"
+            },
+            {
+              "name": "ticker_size",
+              "type": "u64"
+            },
+            {
+              "name": "unrealized_pnl_haircut_bps",
+              "type": "u64"
+            },
+            {
+              "name": "margin_call_fee_pct",
+              "type": "u64"
+            },
+            {
+              "name": "margin_call_backstop_pct",
+              "type": "u64"
+            },
+            {
+              "name": "starting_slippage_pct",
+              "type": "u64"
+            },
+            {
+              "name": "slippage_increment_pct",
+              "type": "u64"
+            },
+            {
+              "name": "cooldown_period_micros",
+              "type": "u64"
+            },
+            {
+              "name": "min_price",
+              "type": "u64"
+            },
+            {
+              "name": "max_price",
+              "type": "u64"
+            },
+            {
+              "name": "is_isolated_only",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OracleInternalSnapshot",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "oracle_type",
+              "type": "u8"
+            },
+            {
+              "name": "primary_price",
+              "type": "u64"
+            },
+            {
+              "name": "secondary_price",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PerpEngineConfig",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "taker_delay_micros",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PerpOrderCancelationReason",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "MaxOpenInterestViolation",
+          "fields": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "moving_average",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_management"
+  ],
+  "exposed_functions": [
+    {
+      "name": "add_deviation_observation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::moving_average::DeviationMovingAverage",
+        "u64",
+        "u64",
+        "u64",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_moving_average_observation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::moving_average::MovingAverage",
+        "u64",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_moving_average_value",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::moving_average::MovingAverage"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_ratio_estimated_value",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::moving_average::DeviationMovingAverage",
+        "u64"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "new_ema",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::moving_average::MovingAverage"
+      ]
+    },
+    {
+      "name": "new_ratio_ema",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::moving_average::DeviationMovingAverage"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "DeviationMovingAverage",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Ratio",
+          "fields": [
+            {
+              "name": "ratio_moving_average",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::moving_average::MovingAverage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MovingAverage",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "EMA",
+          "fields": [
+            {
+              "name": "ema",
+              "type": "u64"
+            },
+            {
+              "name": "lookback_window_seconds",
+              "type": "u64"
+            },
+            {
+              "name": "last_observation_time_us",
+              "type": "u64"
+            },
+            {
+              "name": "observation_count",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

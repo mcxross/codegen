@@ -1,0 +1,267 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "liquidation",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine"
+  ],
+  "exposed_functions": [
+    {
+      "name": "default_margin_call_continuation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation::MarginCallContinuation"
+      ]
+    },
+    {
+      "name": "is_continuation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation::MarginCallResult"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_reprocess",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation::MarginCallResult"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_requires_backstop_liquidation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation::MarginCallResult"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "trigger_margin_call_internal",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "address",
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation::MarginCallContinuation",
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::work_unit_utils::WorkUnit"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation::MarginCallResult"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "AdlAttributionTotals",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "total_positive_blp_value",
+          "type": "u64"
+        },
+        {
+          "name": "total_negative_upnl",
+          "type": "u64"
+        },
+        {
+          "name": "total_margin",
+          "type": "u64"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "MarginCallContinuation",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "slippage_to_test",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MarginCallLog",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "mark_price",
+              "type": "u64"
+            },
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "account_equity",
+              "type": "i64"
+            },
+            {
+              "name": "maintenance_margin_required",
+              "type": "u64"
+            },
+            {
+              "name": "slippage_to_test",
+              "type": "u64"
+            },
+            {
+              "name": "effective_slippage",
+              "type": "u64"
+            },
+            {
+              "name": "liquidation_price",
+              "type": "u64"
+            },
+            {
+              "name": "units_to_liquidate",
+              "type": "u64"
+            },
+            {
+              "name": "is_long",
+              "type": "bool"
+            },
+            {
+              "name": "size",
+              "type": "u64"
+            },
+            {
+              "name": "units_liquidated",
+              "type": "u64"
+            },
+            {
+              "name": "result",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation::MarginCallResult"
+            },
+            {
+              "name": "margin_call_result_detail",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation::MarginCallResultDetail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MarginCallResult",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Solvent",
+          "fields": []
+        },
+        {
+          "name": "RequiresBackstopLiquidation",
+          "fields": []
+        },
+        {
+          "name": "Reprocess",
+          "fields": []
+        },
+        {
+          "name": "Continuation",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "MarginCallResultDetail",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "None",
+          "fields": []
+        },
+        {
+          "name": "PositionNotFound",
+          "fields": []
+        },
+        {
+          "name": "FeeExceedsHealthRatio",
+          "fields": []
+        },
+        {
+          "name": "LiquidationPriceZero",
+          "fields": []
+        },
+        {
+          "name": "EffectiveSlippageExceedsMMRRatio",
+          "fields": []
+        }
+      ]
+    }
+  ]
+}

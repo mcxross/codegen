@@ -1,0 +1,2260 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { functions(first: 50, after: $after) { nodes { \\n        name visibility isEntry typeParameters { constraints }\\n        parameters { signature } return { signature }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24\",\"after\":null,\"module\":\"big_vector\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+                    "module": {
+                        "functions": {
+                            "nodes": [
+                                {
+                                    "name": "alloc",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        },
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 1
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "borrow",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "borrow_mut",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "borrow_slice",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "borrow_slice_mut",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "branch",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            "u64"
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "depth",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "destroy_empty",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "drop_slice",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "DROP",
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "object",
+                                                        "type": "UID",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "empty",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "find_leaf",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "find_max_leaf",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "find_min_leaf",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "insert",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "is_empty",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "leaf_insert",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "leaf_remove",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "length",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_slice",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "min_slice",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "next_slice",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "node_insert",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "node_remove",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "prev_slice",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "remove",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "singleton",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_around",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_before",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_bisect_left",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_bisect_right",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_borrow",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_borrow_mut",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_following",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_insert",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_is_leaf",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_is_null",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_key",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_length",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_merge",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        },
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "slice_next",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_prev",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "Slice",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "SliceRef",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_redistribute",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        },
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "slice_remove",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "big_vector",
+                                                        "type": "BigVector",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "InNsaWNlX3JlbW92ZSI="
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

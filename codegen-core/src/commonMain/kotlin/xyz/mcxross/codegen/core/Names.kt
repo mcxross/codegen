@@ -81,22 +81,14 @@ private val kotlinKeywords =
 
 public fun sanitizePackageSegment(value: String): String {
   val cleaned =
-    value
-      .lowercase()
-      .replace(Regex("[^a-z0-9_]"), "_")
-      .trim('_')
-      .ifBlank { "generated" }
+    value.lowercase().replace(Regex("[^a-z0-9_]"), "_").trim('_').ifBlank { "generated" }
 
   val prefixed = if (cleaned.first().isDigit()) "pkg_$cleaned" else cleaned
   return if (prefixed in kotlinKeywords) "${prefixed}_pkg" else prefixed
 }
 
 public fun safeIdentifier(value: String): String {
-  val cleaned =
-    value
-      .replace(Regex("[^A-Za-z0-9_]"), "_")
-      .trim('_')
-      .ifBlank { "generated" }
+  val cleaned = value.replace(Regex("[^A-Za-z0-9_]"), "_").trim('_').ifBlank { "generated" }
 
   val prefixed = if (cleaned.first().isDigit()) "_$cleaned" else cleaned
   return if (prefixed in kotlinKeywords) "_$prefixed" else prefixed
@@ -125,7 +117,9 @@ public fun snakeToPascal(value: String): String =
   value
     .split(Regex("[^A-Za-z0-9]+"))
     .filter { it.isNotBlank() }
-    .joinToString(separator = "") { chunk -> chunk.lowercase().replaceFirstChar { it.uppercase() } }
+    .joinToString(separator = "") { chunk ->
+      chunk.lowercase().replaceFirstChar { it.uppercase() }
+    }
     .ifBlank { "Generated" }
 
 public fun moduleObjectName(moduleName: String): String = "${snakeToPascal(moduleName)}Module"

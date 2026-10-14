@@ -1,0 +1,54 @@
+{
+  "chain": "sui-testnet",
+  "sender": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+  "manager": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+  "status": "PASS",
+  "steps": {
+    "before": {
+      "balance": 0
+    },
+    "deposit": {
+      "submissionAttempted": true,
+      "digest": "Ex6pbst3CNsWrDo4qkftjRrDSnMdeo3giJU3cZu53fxn",
+      "status": "PASS",
+      "netGasMist": 4069964,
+      "checkpoint": "389412013"
+    },
+    "after-deposit": {
+      "balance": 1000000
+    },
+    "after-overdraw-simulation": {
+      "balance": 1000000
+    },
+    "mint-cap": {
+      "submissionAttempted": true,
+      "digest": "F2fBGMLeyvD6WbAwdHoRRPZJvpE2zqXZUxJa6w3QqjVo",
+      "status": "PASS",
+      "netGasMist": 3033964,
+      "checkpoint": "389412141"
+    },
+    "withdraw": {
+      "submissionAttempted": true,
+      "digest": "HchegUsFSMDEv8auw87Hdju1sUstbQ4W18VZY4cTYZXM",
+      "status": "PASS",
+      "netGasMist": -671600,
+      "checkpoint": "389412218"
+    },
+    "after-withdraw": {
+      "balance": 0
+    },
+    "revoke": {
+      "submissionAttempted": true,
+      "digest": "5pFnFnYYTwR9J4NcwTVcPFuJybFWU7n3iw4CAwAQXBWu",
+      "status": "PASS",
+      "netGasMist": -29324,
+      "checkpoint": "389412304"
+    }
+  },
+  "tradeCap": "0x7c59fcc672c1def048caef73ddd1bc482ac8cca0207a172a08a56141fd06d75d",
+  "revokedProofStatus": {
+    "status": "failure",
+    "error": "MoveAbort(MoveLocation { module: ModuleId { address: d874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24, name: Identifier(\"balance_manager\") }, function: 46, instruction: 8, function_name: Some(\"validate_trader\") }, 1) in command 0"
+  },
+  "verificationCorrection": "Expected abort is validate_trader code 1, called by generate_proof_as_trader. Verified saved receipts without resubmitting."
+}

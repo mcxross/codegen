@@ -1,0 +1,1012 @@
+{
+  "address": "0x1",
+  "name": "ordered_map",
+  "friends": [
+    "0x1::big_ordered_map"
+  ],
+  "exposed_functions": [
+    {
+      "name": "contains",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>",
+        "&T0"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "remove",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "drop"
+          ]
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "&T0"
+      ],
+      "return": [
+        "T1"
+      ]
+    },
+    {
+      "name": "new",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [],
+      "return": [
+        "0x1::ordered_map::OrderedMap<T0, T1>"
+      ]
+    },
+    {
+      "name": "append",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "drop"
+          ]
+        },
+        {
+          "constraints": [
+            "drop"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": []
+    },
+    {
+      "name": "borrow",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>",
+        "&T0"
+      ],
+      "return": [
+        "&T1"
+      ]
+    },
+    {
+      "name": "borrow_mut",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "&T0"
+      ],
+      "return": [
+        "&mut T1"
+      ]
+    },
+    {
+      "name": "destroy_empty",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": []
+    },
+    {
+      "name": "is_empty",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "length",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "pop_back",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "T0",
+        "T1"
+      ]
+    },
+    {
+      "name": "trim",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "u64"
+      ],
+      "return": [
+        "0x1::ordered_map::OrderedMap<T0, T1>"
+      ]
+    },
+    {
+      "name": "add",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "T0",
+        "T1"
+      ],
+      "return": []
+    },
+    {
+      "name": "upsert",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "drop"
+          ]
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "T0",
+        "T1"
+      ],
+      "return": [
+        "0x1::option::Option<T1>"
+      ]
+    },
+    {
+      "name": "get",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        },
+        {
+          "constraints": [
+            "copy",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>",
+        "&T0"
+      ],
+      "return": [
+        "0x1::option::Option<T1>"
+      ]
+    },
+    {
+      "name": "add_all",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "vector<T0>",
+        "vector<T1>"
+      ],
+      "return": []
+    },
+    {
+      "name": "keys",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy"
+          ]
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "vector<T0>"
+      ]
+    },
+    {
+      "name": "values",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": [
+            "copy"
+          ]
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "vector<T1>"
+      ]
+    },
+    {
+      "name": "append_disjoint",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": []
+    },
+    {
+      "name": "borrow_back",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "&T0",
+        "&T1"
+      ]
+    },
+    {
+      "name": "borrow_front",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "&T0",
+        "&T1"
+      ]
+    },
+    {
+      "name": "internal_find",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>",
+        "&T0"
+      ],
+      "return": [
+        "0x1::ordered_map::IteratorPtr"
+      ]
+    },
+    {
+      "name": "internal_lower_bound",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>",
+        "&T0"
+      ],
+      "return": [
+        "0x1::ordered_map::IteratorPtr"
+      ]
+    },
+    {
+      "name": "internal_new_begin_iter",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "0x1::ordered_map::IteratorPtr"
+      ]
+    },
+    {
+      "name": "internal_new_end_iter",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "0x1::ordered_map::IteratorPtr"
+      ]
+    },
+    {
+      "name": "iter_add",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "0x1::ordered_map::IteratorPtr",
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "T0",
+        "T1"
+      ],
+      "return": []
+    },
+    {
+      "name": "iter_borrow",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "0x1::ordered_map::IteratorPtr",
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "&T1"
+      ]
+    },
+    {
+      "name": "iter_borrow_key",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::IteratorPtr",
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "&T0"
+      ]
+    },
+    {
+      "name": "iter_borrow_mut",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "0x1::ordered_map::IteratorPtr",
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "&mut T1"
+      ]
+    },
+    {
+      "name": "iter_is_begin",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::IteratorPtr",
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "iter_is_begin_from_non_empty",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0x1::ordered_map::IteratorPtr"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "iter_is_end",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::IteratorPtr",
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "iter_next",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "0x1::ordered_map::IteratorPtr",
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "0x1::ordered_map::IteratorPtr"
+      ]
+    },
+    {
+      "name": "iter_prev",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "0x1::ordered_map::IteratorPtr",
+        "&0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "0x1::ordered_map::IteratorPtr"
+      ]
+    },
+    {
+      "name": "iter_remove",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "drop"
+          ]
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "0x1::ordered_map::IteratorPtr",
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "T1"
+      ]
+    },
+    {
+      "name": "iter_replace",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop"
+          ]
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "0x1::ordered_map::IteratorPtr",
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "T1"
+      ],
+      "return": [
+        "T1"
+      ]
+    },
+    {
+      "name": "new_from",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "vector<T0>",
+        "vector<T1>"
+      ],
+      "return": [
+        "0x1::ordered_map::OrderedMap<T0, T1>"
+      ]
+    },
+    {
+      "name": "next_key",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy"
+          ]
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>",
+        "&T0"
+      ],
+      "return": [
+        "0x1::option::Option<T0>"
+      ]
+    },
+    {
+      "name": "pop_front",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "T0",
+        "T1"
+      ]
+    },
+    {
+      "name": "prev_key",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy"
+          ]
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&0x1::ordered_map::OrderedMap<T0, T1>",
+        "&T0"
+      ],
+      "return": [
+        "0x1::option::Option<T0>"
+      ]
+    },
+    {
+      "name": "remove_or_none",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "drop"
+          ]
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "&T0"
+      ],
+      "return": [
+        "0x1::option::Option<T1>"
+      ]
+    },
+    {
+      "name": "replace_key_inplace",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "drop"
+          ]
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "&T0",
+        "T0"
+      ],
+      "return": []
+    },
+    {
+      "name": "to_vec_pair",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "0x1::ordered_map::OrderedMap<T0, T1>"
+      ],
+      "return": [
+        "vector<T0>",
+        "vector<T1>"
+      ]
+    },
+    {
+      "name": "upsert_all",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "drop"
+          ]
+        },
+        {
+          "constraints": [
+            "drop"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0x1::ordered_map::OrderedMap<T0, T1>",
+        "vector<T0>",
+        "vector<T1>"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "Entry",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "fields": [
+        {
+          "name": "key",
+          "type": "T0"
+        },
+        {
+          "name": "value",
+          "type": "T1"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "IteratorPtr",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "End",
+          "fields": []
+        },
+        {
+          "name": "Position",
+          "fields": [
+            {
+              "name": "index",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OrderedMap",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [
+        {
+          "constraints": []
+        },
+        {
+          "constraints": []
+        }
+      ],
+      "fields": [],
+      "variants": [
+        {
+          "name": "SortedVectorMap",
+          "fields": [
+            {
+              "name": "entries",
+              "type": "vector<0x1::ordered_map::Entry<T0, T1>>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

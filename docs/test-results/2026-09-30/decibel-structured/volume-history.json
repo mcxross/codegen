@@ -1,0 +1,161 @@
+[
+    {
+        "__variant__": "V1",
+        "history": [
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20702",
+                "volume": "38366019773270"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20703",
+                "volume": "46031145512890"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20704",
+                "volume": "19445239452250"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20705",
+                "volume": "30779944054330"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20706",
+                "volume": "42385600487320"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20708",
+                "volume": "3337272356630"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20709",
+                "volume": "3520278544200"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20710",
+                "volume": "5530555730740"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20711",
+                "volume": "19106665281750"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20712",
+                "volume": "36855396816850"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20713",
+                "volume": "16939918249350"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20714",
+                "volume": "17866950123690"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20715",
+                "volume": "20163779020100"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20716",
+                "volume": "24864142143500"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20717",
+                "volume": "14767436015230"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20718",
+                "volume": "4070096920240"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20719",
+                "volume": "2928285962070"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20720",
+                "volume": "5069022298560"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20721",
+                "volume": "6331370063990"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20722",
+                "volume": "4451928317380"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20723",
+                "volume": "7196495922200"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20724",
+                "volume": "7550199017500"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20725",
+                "volume": "20587585433440"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20696",
+                "volume": "84789793826060"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20697",
+                "volume": "14399017121460"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20698",
+                "volume": "6719374754910"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20699",
+                "volume": "43784982645650"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20700",
+                "volume": "31623496322680"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20701",
+                "volume": "28037011818620"
+            },
+            {
+                "__variant__": "V1",
+                "day_since_epoch": "20707",
+                "volume": "3571699736280"
+            }
+        ],
+        "latest_day_since_epoch": "20726",
+        "latest_day_volume": "21700954469980",
+        "total_volume_all_time": "76291335351903290",
+        "total_volume_in_window": "611070703723140"
+    }
+]

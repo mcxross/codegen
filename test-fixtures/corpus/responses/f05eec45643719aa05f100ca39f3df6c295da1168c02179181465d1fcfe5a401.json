@@ -1,0 +1,631 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { functions(first: 50, after: $after) { nodes { \\n        name visibility isEntry typeParameters { constraints }\\n        parameters { signature } return { signature }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24\",\"after\":null,\"module\":\"constants\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+                    "module": {
+                        "functions": {
+                            "nodes": [
+                                {
+                                    "name": "cancel_maker",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "cancel_taker",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "canceled",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "current_version",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "deep_unit",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "default_additional_taker_fee",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "default_ewma_alpha",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "default_stake_required",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "default_z_score_threshold",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "ewma_df_key",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "vector": "u8"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "expired",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "fee_is_deep",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "fee_penalty_multiplier",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "fill_or_kill",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "filled",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "float_scaling",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "float_scaling_u128",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "half",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "immediate_or_cancel",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "live",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_additional_taker_fee",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_balance_managers",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_ewma_alpha",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_fan_out",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_fills",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_open_orders",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_price",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_restriction",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_slice_size",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_stake_required",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_u128",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_u64",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "max_z_score_threshold",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "min_price",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "no_restriction",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "partially_filled",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "phase_out_epochs",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "pool_creation_fee",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "post_only",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "referral_df_key",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "vector": "u8"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "referral_max_multiplier",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "referral_multiplier",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "self_matching_allowed",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "InNlbGZfbWF0Y2hpbmdfYWxsb3dlZCI="
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

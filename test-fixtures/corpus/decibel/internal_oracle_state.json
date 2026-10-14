@@ -1,0 +1,213 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "internal_oracle_state",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle"
+  ],
+  "exposed_functions": [
+    {
+      "name": "copy_price_fn",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::internal_oracle_state::InternalSourceIdentifier"
+      ],
+      "return": [
+        "0x1::option::Option<||u64>"
+      ]
+    },
+    {
+      "name": "create_new_internal_source",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::internal_oracle_state::InternalSourceIdentifier"
+      ]
+    },
+    {
+      "name": "create_new_internal_source_scheduled",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::internal_oracle_state::InternalSourceIdentifier"
+      ]
+    },
+    {
+      "name": "create_new_internal_source_with_closure",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64",
+        "||u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::internal_oracle_state::InternalSourceIdentifier"
+      ]
+    },
+    {
+      "name": "get_internal_source_data",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::internal_oracle_state::InternalSourceIdentifier"
+      ],
+      "return": [
+        "u64",
+        "u64"
+      ]
+    },
+    {
+      "name": "get_oracle_market_status",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::internal_oracle_state::InternalSourceIdentifier"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus"
+      ]
+    },
+    {
+      "name": "update_internal_source_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::internal_oracle_state::InternalSourceIdentifier",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_internal_source_price_with_status",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::internal_oracle_state::InternalSourceIdentifier",
+        "u64",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "InternalSourceIdentifier",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "object_address",
+              "type": "address"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "InternalSourceState",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "spot_price",
+              "type": "u64"
+            },
+            {
+              "name": "update_time",
+              "type": "u64"
+            },
+            {
+              "name": "source_ref",
+              "type": "0x1::object::ExtendRef"
+            }
+          ]
+        },
+        {
+          "name": "V2",
+          "fields": [
+            {
+              "name": "spot_price",
+              "type": "u64"
+            },
+            {
+              "name": "update_time",
+              "type": "u64"
+            },
+            {
+              "name": "source_ref",
+              "type": "0x1::object::ExtendRef"
+            },
+            {
+              "name": "price_fn",
+              "type": "||u64"
+            }
+          ]
+        },
+        {
+          "name": "ScheduledV1",
+          "fields": [
+            {
+              "name": "spot_price",
+              "type": "u64"
+            },
+            {
+              "name": "update_time",
+              "type": "u64"
+            },
+            {
+              "name": "source_ref",
+              "type": "0x1::object::ExtendRef"
+            },
+            {
+              "name": "market_status",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

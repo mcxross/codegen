@@ -1,0 +1,2818 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { functions(first: 50, after: $after) { nodes { \\n        name visibility isEntry typeParameters { constraints }\\n        parameters { signature } return { signature }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0x0000000000000000000000000000000000000000000000000000000000000002\",\"after\":null,\"module\":\"coin\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                    "module": {
+                        "functions": {
+                            "nodes": [
+                                {
+                                    "name": "allow_global_pause",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "DenyCapV2",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "balance",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Balance",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "balance_mut",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Balance",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "burn",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": true,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "create_currency",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "DROP"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "vector": "u8"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "vector": "u8"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "vector": "u8"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "option",
+                                                        "type": "Option",
+                                                        "typeParameters": [
+                                                            {
+                                                                "datatype": {
+                                                                    "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                                    "module": "url",
+                                                                    "type": "Url",
+                                                                    "typeParameters": []
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "create_regulated_currency",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "DROP"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "vector": "u8"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "vector": "u8"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "vector": "u8"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "option",
+                                                        "type": "Option",
+                                                        "typeParameters": [
+                                                            {
+                                                                "datatype": {
+                                                                    "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                                    "module": "url",
+                                                                    "type": "Url",
+                                                                    "typeParameters": []
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "DenyCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "create_regulated_currency_v2",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "DROP"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "vector": "u8"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "vector": "u8"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "vector": "u8"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "option",
+                                                        "type": "Option",
+                                                        "typeParameters": [
+                                                            {
+                                                                "datatype": {
+                                                                    "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                                    "module": "url",
+                                                                    "type": "Url",
+                                                                    "typeParameters": []
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "DenyCapV2",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "deny_cap_id",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "RegulatedCoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "object",
+                                                        "type": "ID",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "deny_list_add",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "deny_list",
+                                                        "type": "DenyList",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "DenyCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "deny_list_contains",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "deny_list",
+                                                        "type": "DenyList",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "deny_list_remove",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "deny_list",
+                                                        "type": "DenyList",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "DenyCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "deny_list_v2_add",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "deny_list",
+                                                        "type": "DenyList",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "DenyCapV2",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "deny_list_v2_contains_current_epoch",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "deny_list",
+                                                        "type": "DenyList",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "deny_list_v2_contains_next_epoch",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "deny_list",
+                                                        "type": "DenyList",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "deny_list_v2_disable_global_pause",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "deny_list",
+                                                        "type": "DenyList",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "DenyCapV2",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "deny_list_v2_enable_global_pause",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "deny_list",
+                                                        "type": "DenyList",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "DenyCapV2",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "deny_list_v2_is_global_pause_enabled_current_epoch",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "deny_list",
+                                                        "type": "DenyList",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "deny_list_v2_is_global_pause_enabled_next_epoch",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "deny_list",
+                                                        "type": "DenyList",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "deny_list_v2_remove",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "deny_list",
+                                                        "type": "DenyList",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "DenyCapV2",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "destroy_metadata",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "destroy_zero",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "divide_into_n",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "vector": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "coin",
+                                                            "type": "Coin",
+                                                            "typeParameters": [
+                                                                {
+                                                                    "typeParameter": 0
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "from_balance",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Balance",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "get_decimals",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "get_description",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "string",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "get_icon_url",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "option",
+                                                        "type": "Option",
+                                                        "typeParameters": [
+                                                            {
+                                                                "datatype": {
+                                                                    "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                                    "module": "url",
+                                                                    "type": "Url",
+                                                                    "typeParameters": []
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "get_name",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "string",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "get_symbol",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "ascii",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "into_balance",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Balance",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "join",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": true,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "migrate_regulated_currency_to_v2",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "deny_list",
+                                                        "type": "DenyList",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "DenyCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "DenyCapV2",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "mint",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "mint_and_transfer",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": true,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "mint_balance",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Balance",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "new_coin_metadata",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": "u8"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "string",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "ascii",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "string",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "ascii",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "new_deny_cap_v2",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "DenyCapV2",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "new_treasury_cap",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "put",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Balance",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "redeem_funds",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "funds_accumulator",
+                                                        "type": "Withdrawal",
+                                                        "typeParameters": [
+                                                            {
+                                                                "datatype": {
+                                                                    "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                                    "module": "balance",
+                                                                    "type": "Balance",
+                                                                    "typeParameters": [
+                                                                        {
+                                                                            "typeParameter": 0
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "send_funds",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "split",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "supply",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Supply",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "supply_immut",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Supply",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "supply_mut",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Supply",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "take",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Balance",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "total_supply",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "treasury_into_supply",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Supply",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "update_coin_metadata",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "string",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "ascii",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "string",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "ascii",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "update_description",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": true,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "string",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "update_icon_url",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": true,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "TreasuryCap",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "CoinMetadata",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "ascii",
+                                                        "type": "String",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": true,
+                                "endCursor": "InVwZGF0ZV9pY29uX3VybCI="
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

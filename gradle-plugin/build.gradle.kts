@@ -6,7 +6,9 @@ plugins {
 }
 
 group = rootProject.group
+
 version = rootProject.version
+
 description = "Gradle plugin for generating Kotlin clients from Move contracts"
 
 base { archivesName.set("codegen-gradle-plugin") }

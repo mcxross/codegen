@@ -1,0 +1,187 @@
+{
+  "effects": {
+    "messageVersion": "v1",
+    "status": {
+      "status": "success"
+    },
+    "executedEpoch": "1238",
+    "gasUsed": {
+      "computationCost": "1150000",
+      "storageCost": "2956400",
+      "storageRebate": "2189484",
+      "nonRefundableStorageFee": "22116"
+    },
+    "modifiedAtVersions": [
+      {
+        "objectId": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+        "sequenceNumber": "920577114"
+      },
+      {
+        "objectId": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "sequenceNumber": "1"
+      }
+    ],
+    "sharedObjects": [
+      {
+        "objectId": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+        "version": 920577114,
+        "digest": "ARNDixMVBFUtRDGPztMg4Vpz3aAuSEiYQ2guk3ubEjT2"
+      }
+    ],
+    "transactionDigest": "4DxPim5w9GudWPh1MbeEW8LGAtJ3UfdwWg6J11LRKiqf",
+    "mutated": [
+      {
+        "owner": {
+          "Shared": {
+            "initial_shared_version": 920577109
+          }
+        },
+        "reference": {
+          "objectId": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+          "version": 920577115,
+          "digest": "HZbtHY5LKtUUPQRywLtkxbSDBG8wd6uxqHidNkCLiDCy"
+        }
+      },
+      {
+        "owner": {
+          "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+        },
+        "reference": {
+          "objectId": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "version": 920577115,
+          "digest": "Guexj2Qg8i1XXk8cLC4CczgmvWfnxDt3dcGwx6iUorBV"
+        }
+      }
+    ],
+    "gasObject": {
+      "owner": {
+        "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+      },
+      "reference": {
+        "objectId": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "version": 920577115,
+        "digest": "Guexj2Qg8i1XXk8cLC4CczgmvWfnxDt3dcGwx6iUorBV"
+      }
+    },
+    "dependencies": [
+      "CFJMK5WfXEjFhH8AssMXFpymGd6V8sVjjBgTEhwJNCHV",
+      "HchegUsFSMDEv8auw87Hdju1sUstbQ4W18VZY4cTYZXM"
+    ]
+  },
+  "events": [],
+  "objectChanges": [
+    {
+      "type": "mutated",
+      "sender": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+      "owner": {
+        "Shared": {
+          "initial_shared_version": 920577109
+        }
+      },
+      "objectType": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982::balance_manager::BalanceManager",
+      "objectId": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+      "version": "920577115",
+      "previousVersion": "920577114",
+      "digest": "HZbtHY5LKtUUPQRywLtkxbSDBG8wd6uxqHidNkCLiDCy"
+    },
+    {
+      "type": "mutated",
+      "sender": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+      "owner": {
+        "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+      },
+      "objectType": "0x2::coin::Coin<0x2::sui::SUI>",
+      "objectId": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "version": "920577115",
+      "previousVersion": "1",
+      "digest": "Guexj2Qg8i1XXk8cLC4CczgmvWfnxDt3dcGwx6iUorBV"
+    }
+  ],
+  "balanceChanges": [
+    {
+      "owner": {
+        "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+      },
+      "coinType": "0x2::sui::SUI",
+      "amount": "-1916916"
+    }
+  ],
+  "input": {
+    "messageVersion": "v1",
+    "transaction": {
+      "kind": "ProgrammableTransaction",
+      "inputs": [
+        {
+          "type": "object",
+          "objectType": "sharedObject",
+          "objectId": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+          "initialSharedVersion": "920577109",
+          "mutable": true
+        },
+        {
+          "type": "pure",
+          "valueType": null,
+          "value": [
+            124,
+            89,
+            252,
+            198,
+            114,
+            193,
+            222,
+            240,
+            72,
+            202,
+            239,
+            115,
+            221,
+            209,
+            188,
+            72,
+            42,
+            200,
+            204,
+            160,
+            32,
+            122,
+            23,
+            42,
+            8,
+            165,
+            97,
+            65,
+            253,
+            6,
+            215,
+            93
+          ]
+        }
+      ],
+      "transactions": [
+        {
+          "MoveCall": {
+            "package": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+            "module": "balance_manager",
+            "function": "revoke_trade_cap",
+            "arguments": [
+              {
+                "Input": 0
+              },
+              {
+                "Input": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "sender": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+    "gasData": {
+      "payment": [],
+      "owner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+      "price": "1000",
+      "budget": "20000000"
+    }
+  },
+  "executionErrorSource": null
+}

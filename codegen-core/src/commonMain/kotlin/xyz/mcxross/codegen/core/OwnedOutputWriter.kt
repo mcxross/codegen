@@ -7,8 +7,7 @@ import kotlinx.serialization.json.Json
 import okio.FileSystem
 import okio.Path
 
-@Serializable
-private data class Manifest(val files: List<String>)
+@Serializable private data class Manifest(val files: List<String>)
 
 internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
   private val json = Json
@@ -19,7 +18,9 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
     for (left in canonical.indices) for (right in left + 1 until canonical.size) {
       val a = canonical[left].toString().trimEnd('/') + "/"
       val b = canonical[right].toString().trimEnd('/') + "/"
-      require(a != b && !a.startsWith(b) && !b.startsWith(a)) { "Overlapping target output roots: ${roots[left]} and ${roots[right]}" }
+      require(a != b && !a.startsWith(b) && !b.startsWith(a)) {
+        "Overlapping target output roots: ${roots[left]} and ${roots[right]}"
+      }
     }
   }
 
@@ -27,7 +28,27 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
     validateRoots(outputRoot, plans)
     val roots = plans.map { outputRoot / backendSegment(it.backendId) / it.targetName.value }
     plans.zip(roots).forEach { (plan, root) -> checkTarget(root, plan) }
-    plans.zip(roots).forEach { (plan, root) -> writeTarget(root, plan) }
+    val staged = mutableListOf<StagedTarget>()
+    try {
+      plans.zip(roots).forEach { (plan, root) ->
+        val target = StagedTarget(root, plan)
+        staged += target
+        target.stage()
+      }
+      staged.forEach { it.commit() }
+    } catch (error: Throwable) {
+      // Keep backups if restoration itself fails; never discard the only surviving copy.
+      staged.asReversed().forEach { target ->
+        try {
+          target.rollback()
+        } catch (rollbackError: Throwable) {
+          error.addSuppressed(rollbackError)
+        }
+      }
+      throw error
+    } finally {
+      staged.forEach { it.cleanup() }
+    }
   }
 
   private fun canonicalPath(path: Path): Path {
@@ -44,14 +65,28 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
 
   private fun checkTarget(root: Path, plan: TargetPlan) {
     val manifestPath = root / ".codegen-manifest.json"
-    val oldFiles = if (fileSystem.exists(manifestPath)) {
-      json.decodeFromString<Manifest>(fileSystem.read(manifestPath) { readUtf8() }).files
-    } else emptyList()
-    require(oldFiles.distinct().size == oldFiles.size) { "Duplicate prior manifest paths: $manifestPath" }
-    oldFiles.forEach { require(isSafeRelativePath(it) && it.startsWith("kotlin/")) { "Invalid prior manifest path: $it" } }
+    checkNoSymlink(root, ".codegen-manifest.json")
+    val oldFiles =
+      if (fileSystem.exists(manifestPath)) {
+        json.decodeFromString<Manifest>(fileSystem.read(manifestPath) { readUtf8() }).files
+      } else emptyList()
+    require(oldFiles.distinct().size == oldFiles.size) {
+      "Duplicate prior manifest paths: $manifestPath"
+    }
+    oldFiles.forEach {
+      require(isSafeRelativePath(it) && it.startsWith("kotlin/")) {
+        "Invalid prior manifest path: $it"
+      }
+    }
+    oldFiles.forEach { checkNoSymlink(root, it) }
+    require(plan.files.map { it.relativePath }.distinct().size == plan.files.size) {
+      "Duplicate generated paths"
+    }
     for (path in plan.files.map { "kotlin/${it.relativePath}" }) {
       require(isSafeRelativePath(path)) { "Unsafe generated path: $path" }
-      require(path in oldFiles || !fileSystem.exists(root / path)) { "Unowned output file would be overwritten: ${root / path}" }
+      require(path in oldFiles || !fileSystem.exists(root / path)) {
+        "Unowned output file would be overwritten: ${root / path}"
+      }
       checkNoSymlink(root, path)
     }
   }
@@ -59,7 +94,9 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
   private fun checkNoSymlink(root: Path, relativePath: String) {
     var ancestor: Path? = root / relativePath
     while (ancestor != null && ancestor != root.parent) {
-      require(fileSystem.metadataOrNull(ancestor)?.symlinkTarget == null) { "Output path contains a symlink: $ancestor" }
+      require(fileSystem.metadataOrNull(ancestor)?.symlinkTarget == null) {
+        "Output path contains a symlink: $ancestor"
+      }
       ancestor = ancestor.parent
     }
   }
@@ -73,7 +110,9 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
     val paths = json.decodeFromString<Manifest>(fileSystem.read(manifestPath) { readUtf8() }).files
     require(paths.distinct().size == paths.size) { "Duplicate prior manifest paths: $manifestPath" }
     paths.forEach { path ->
-      require(isSafeRelativePath(path) && path.startsWith("kotlin/")) { "Invalid prior manifest path: $path" }
+      require(isSafeRelativePath(path) && path.startsWith("kotlin/")) {
+        "Invalid prior manifest path: $path"
+      }
       checkNoSymlink(root, path)
     }
     paths.forEach { path -> if (fileSystem.exists(root / path)) fileSystem.delete(root / path) }
@@ -81,30 +120,36 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
     return true
   }
 
-  private fun writeTarget(root: Path, plan: TargetPlan) {
-    val manifestPath = root / ".codegen-manifest.json"
-    val oldFiles = if (fileSystem.exists(manifestPath)) {
-      json.decodeFromString<Manifest>(fileSystem.read(manifestPath) { readUtf8() }).files
-    } else emptyList()
-    val newFiles = plan.files.map { "kotlin/${it.relativePath}" }
+  private inner class StagedTarget(val root: Path, val plan: TargetPlan) {
+    private val manifestPath = root / ".codegen-manifest.json"
+    private val oldFiles =
+      if (fileSystem.exists(manifestPath)) {
+        json.decodeFromString<Manifest>(fileSystem.read(manifestPath) { readUtf8() }).files
+      } else emptyList()
+    private val newFiles = plan.files.map { "kotlin/${it.relativePath}" }
+    private val nonce = Random.nextLong().toULong().toString(16)
+    private val stageRoot = root.parent!! / ".codegen-stage-$nonce"
+    private val backup = root.parent!! / ".codegen-backup-$nonce"
+    private val movedNew = mutableListOf<String>()
+    private val backedUp = mutableListOf<String>()
+    private var preserveBackup = false
 
-    val nonce = Random.nextLong().toULong().toString(16)
-    val stage = root.parent!! / ".codegen-stage-$nonce"
-    val backup = root.parent!! / ".codegen-backup-$nonce"
-    val movedNew = mutableListOf<String>()
-    val backedUp = mutableListOf<String>()
-    try {
-      fileSystem.createDirectories(stage)
+    fun stage() {
+      fileSystem.createDirectories(stageRoot)
       plan.files.forEach { file ->
-        val relative = "kotlin/${file.relativePath}"
-        val destination = stage / relative
+        val destination = stageRoot / "kotlin/${file.relativePath}"
         fileSystem.createDirectories(destination.parent!!)
         fileSystem.write(destination) { writeUtf8(file.content) }
       }
-      fileSystem.write(stage / ".codegen-manifest.json") {
+      fileSystem.write(stageRoot / ".codegen-manifest.json") {
         writeUtf8(json.encodeToString(Manifest(newFiles.sorted())))
       }
-      for (path in oldFiles + if (fileSystem.exists(manifestPath)) listOf(".codegen-manifest.json") else emptyList()) {
+    }
+
+    fun commit() {
+      for (path in
+        oldFiles +
+          if (fileSystem.exists(manifestPath)) listOf(".codegen-manifest.json") else emptyList()) {
         val source = root / path
         if (fileSystem.exists(source)) {
           val destination = backup / path
@@ -117,20 +162,27 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
       for (path in newFiles + ".codegen-manifest.json") {
         val destination = root / path
         fileSystem.createDirectories(destination.parent!!)
-        fileSystem.atomicMove(stage / path, destination)
+        fileSystem.atomicMove(stageRoot / path, destination)
         movedNew += path
       }
-    } catch (error: Throwable) {
-      movedNew.forEach { path -> if (fileSystem.exists(root / path)) fileSystem.delete(root / path) }
-      backedUp.forEach { path ->
+    }
+
+    fun rollback() {
+      preserveBackup = true
+      movedNew.asReversed().forEach { path ->
+        if (fileSystem.exists(root / path)) fileSystem.delete(root / path)
+      }
+      backedUp.asReversed().forEach { path ->
         val destination = root / path
         fileSystem.createDirectories(destination.parent!!)
         fileSystem.atomicMove(backup / path, destination)
       }
-      throw error
-    } finally {
-      if (fileSystem.exists(stage)) fileSystem.deleteRecursively(stage)
-      if (fileSystem.exists(backup)) fileSystem.deleteRecursively(backup)
+      preserveBackup = false
+    }
+
+    fun cleanup() {
+      if (fileSystem.exists(stageRoot)) fileSystem.deleteRecursively(stageRoot)
+      if (!preserveBackup && fileSystem.exists(backup)) fileSystem.deleteRecursively(backup)
     }
   }
 }

@@ -1,0 +1,353 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { structs(first: 50, after: $after) { nodes { \\n        name typeParameters { isPhantom constraints }\\n        fields { name type { signature } }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0x0000000000000000000000000000000000000000000000000000000000000002\",\"after\":null,\"module\":\"coin\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                    "module": {
+                        "structs": {
+                            "nodes": [
+                                {
+                                    "name": "Coin",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "UID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "balance",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "balance",
+                                                            "type": "Balance",
+                                                            "typeParameters": [
+                                                                {
+                                                                    "typeParameter": 0
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "CoinMetadata",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "UID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "decimals",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u8"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                            "module": "string",
+                                                            "type": "String",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "symbol",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                            "module": "ascii",
+                                                            "type": "String",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "description",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                            "module": "string",
+                                                            "type": "String",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "icon_url",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                            "module": "option",
+                                                            "type": "Option",
+                                                            "typeParameters": [
+                                                                {
+                                                                    "datatype": {
+                                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                                        "module": "url",
+                                                                        "type": "Url",
+                                                                        "typeParameters": []
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "CurrencyCreated",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "decimals",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u8"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "DenyCap",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "UID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "DenyCapV2",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "UID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "allow_global_pause",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "bool"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "RegulatedCoinMetadata",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "UID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "coin_metadata_object",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "deny_cap_object",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "TreasuryCap",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "UID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "total_supply",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "balance",
+                                                            "type": "Supply",
+                                                            "typeParameters": [
+                                                                {
+                                                                    "typeParameter": 0
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "IlRyZWFzdXJ5Q2FwIg=="
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

@@ -1,0 +1,90 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { structs(first: 50, after: $after) { nodes { \\n        name typeParameters { isPhantom constraints }\\n        fields { name type { signature } }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0x0b9027e4acbee600191d76daa80839e8aa14a77599b9b292ccd611b30364079f\",\"after\":null,\"module\":\"codegen_ptb\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0x0b9027e4acbee600191d76daa80839e8aa14a77599b9b292ccd611b30364079f",
+                    "module": {
+                        "structs": {
+                            "nodes": [
+                                {
+                                    "name": "Box",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "UID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "value",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Ticket",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "value",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Verified",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "nonce",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "value",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "IlZlcmlmaWVkIg=="
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

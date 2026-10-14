@@ -1,0 +1,15 @@
+{
+  "objectId": "0x7f9e6921c0b99f86392f39df0ecd6faa57f23d140795eb14ab4d629da43b847d",
+  "version": 1035796085,
+  "digest": "2dFKiMRuGFamDGoQEAVDWJ2nESQi8D7CJ3Kh9HsKXCyx",
+  "objType": "0x0000000000000000000000000000000000000000000000000000000000000002::coin::Coin<0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI>",
+  "owner": {
+    "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+  },
+  "prevTx": "Bmt9CnuJqJU7agHR4BTrRcjBLocjBVAPDuNRfsKGaiWL",
+  "storageRebate": 988000,
+  "content": {
+    "balance": "1100000000",
+    "id": "0x7f9e6921c0b99f86392f39df0ecd6faa57f23d140795eb14ab4d629da43b847d"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "global_liquidation_state",
+  "friends": [],
+  "exposed_functions": [],
+  "structs": [
+    {
+      "name": "BackstopLiquidationContinuation",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "continuation_in_progress",
+              "type": "bool"
+            },
+            {
+              "name": "accumulated_negative_attribution",
+              "type": "i64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GlobalLiquidationState",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "pending_continuations",
+              "type": "0x1::big_ordered_map::BigOrderedMap<address, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::global_liquidation_state::BackstopLiquidationContinuation>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

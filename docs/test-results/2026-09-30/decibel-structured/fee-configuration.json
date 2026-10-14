@@ -1,0 +1,44 @@
+[
+    {
+        "__variant__": "V1",
+        "backstop_vault_fee_pct": "0",
+        "builder_max_fee": "1000",
+        "market_maker_absolute_threshold": "0",
+        "market_maker_tier_fee_rebates": [],
+        "market_maker_tier_pct_thresholds": [],
+        "referral_fee_config": {
+            "__variant__": "V1",
+            "discount_eligibility_volume_threshold": "100000000000000",
+            "referral_fee_enabled": false,
+            "referral_fee_pct": "0",
+            "referred_fee_discount_pct": "0",
+            "referrer_eligibility_volume_threshold": "10000000000"
+        },
+        "tier_maker_fees": [
+            "110",
+            "90",
+            "60",
+            "30",
+            "0",
+            "0",
+            "0"
+        ],
+        "tier_taker_fees": [
+            "340",
+            "300",
+            "250",
+            "220",
+            "210",
+            "190",
+            "180"
+        ],
+        "tier_thresholds": [
+            "10000000000000",
+            "50000000000000",
+            "200000000000000",
+            "1000000000000000",
+            "4000000000000000",
+            "15000000000000000"
+        ]
+    }
+]

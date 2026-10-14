@@ -1,0 +1,546 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "order_book",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_bulk_order",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_placement",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_operations"
+  ],
+  "exposed_functions": [
+    {
+      "name": "best_ask_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>"
+      ],
+      "return": [
+        "0x1::option::Option<u64>"
+      ]
+    },
+    {
+      "name": "best_bid_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>"
+      ],
+      "return": [
+        "0x1::option::Option<u64>"
+      ]
+    },
+    {
+      "name": "get_slippage_price",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "bool",
+        "u64"
+      ],
+      "return": [
+        "0x1::option::Option<u64>"
+      ]
+    },
+    {
+      "name": "is_taker_order",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "u64",
+        "bool",
+        "0x1::option::Option<0x5::order_book_types::TriggerCondition>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "place_maker_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "0x5::single_order_types::SingleOrderRequest<T0>"
+      ],
+      "return": []
+    },
+    {
+      "name": "cancel_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "address"
+      ],
+      "return": [
+        "0x5::bulk_order_types::BulkOrder<T0>"
+      ]
+    },
+    {
+      "name": "cancel_bulk_order_at_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "address",
+        "u64",
+        "bool"
+      ],
+      "return": [
+        "u64",
+        "0x5::bulk_order_types::BulkOrder<T0>"
+      ]
+    },
+    {
+      "name": "get_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "address"
+      ],
+      "return": [
+        "0x5::bulk_order_types::BulkOrder<T0>"
+      ]
+    },
+    {
+      "name": "get_bulk_order_if_exists",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "address"
+      ],
+      "return": [
+        "0x1::option::Option<0x5::bulk_order_types::BulkOrder<T0>>"
+      ]
+    },
+    {
+      "name": "get_single_match_for_taker",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "u64",
+        "u64",
+        "bool"
+      ],
+      "return": [
+        "0x5::order_match_types::OrderMatch<T0>"
+      ]
+    },
+    {
+      "name": "place_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "0x5::bulk_order_types::BulkOrderRequest<T0>",
+        "bool",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>"
+      ],
+      "return": [
+        "0x5::bulk_order_types::BulkOrderPlaceResponse<T0>"
+      ]
+    },
+    {
+      "name": "reinsert_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "0x5::order_match_types::OrderMatchDetails<T0>",
+        "&0x5::order_match_types::OrderMatchDetails<T0>"
+      ],
+      "return": []
+    },
+    {
+      "name": "take_ready_price_based_orders",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "vector<0x5::single_order_types::SingleOrder<T0>>"
+      ]
+    },
+    {
+      "name": "take_ready_time_based_orders",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "u64"
+      ],
+      "return": [
+        "vector<0x5::single_order_types::SingleOrder<T0>>"
+      ]
+    },
+    {
+      "name": "client_order_id_exists",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "address",
+        "0x1::string::String"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "cancel_single_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "address",
+        "0x5::order_book_types::OrderId"
+      ],
+      "return": [
+        "0x5::single_order_types::SingleOrder<T0>"
+      ]
+    },
+    {
+      "name": "decrease_single_order_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "address",
+        "0x5::order_book_types::OrderId",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_single_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "0x5::order_book_types::OrderId"
+      ],
+      "return": [
+        "0x1::option::Option<0x5::single_order_types::OrderWithState<T0>>"
+      ]
+    },
+    {
+      "name": "get_single_remaining_size",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "0x5::order_book_types::OrderId"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "new_order_book",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>"
+      ]
+    },
+    {
+      "name": "try_cancel_single_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "address",
+        "0x5::order_book_types::OrderId"
+      ],
+      "return": [
+        "0x1::option::Option<0x5::single_order_types::SingleOrder<T0>>"
+      ]
+    },
+    {
+      "name": "try_cancel_single_order_with_client_order_id",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book::OrderBook<T0>",
+        "address",
+        "0x1::string::String"
+      ],
+      "return": [
+        "0x1::option::Option<0x5::single_order_types::SingleOrder<T0>>"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "OrderBook",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "fields": [],
+      "variants": [
+        {
+          "name": "UnifiedV1",
+          "fields": [
+            {
+              "name": "single_order_book",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::single_order_book::SingleOrderBook<T0>"
+            },
+            {
+              "name": "bulk_order_book",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::bulk_order_book::BulkOrderBook<T0>"
+            },
+            {
+              "name": "price_time_idx",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceTimeIndex"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

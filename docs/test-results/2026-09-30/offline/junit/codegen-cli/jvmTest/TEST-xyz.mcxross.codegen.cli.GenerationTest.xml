@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="xyz.mcxross.codegen.cli.GenerationTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-09-30T14:47:15.117Z" hostname="Mashates-MacBook-Pro.local" time="0.807">
+  <properties/>
+  <testcase name="networkPackageInputsFetchBothChainsWithoutLocalAbiFiles()[jvm]" classname="xyz.mcxross.codegen.cli.GenerationTest" time="0.556"/>
+  <testcase name="onlyInitialSchemaVersionIsAccepted()[jvm]" classname="xyz.mcxross.codegen.cli.GenerationTest" time="0.003"/>
+  <testcase name="outputConflictPreflightPreservesEarlierTarget()[jvm]" classname="xyz.mcxross.codegen.cli.GenerationTest" time="0.078"/>
+  <testcase name="selectedTargetGeneratesOnlyItsOwnedDirectory()[jvm]" classname="xyz.mcxross.codegen.cli.GenerationTest" time="0.032"/>
+  <testcase name="cleanRemovedTargetKeepsUnrelatedFiles()[jvm]" classname="xyz.mcxross.codegen.cli.GenerationTest" time="0.014"/>
+  <testcase name="realAptosObjectArgumentGeneratesATypeCheckedReference()[jvm]" classname="xyz.mcxross.codegen.cli.GenerationTest" time="0.021"/>
+  <testcase name="onChainSuiInputRejectsAResolvedPackageWithADifferentId()[jvm]" classname="xyz.mcxross.codegen.cli.GenerationTest" time="0.003"/>
+  <testcase name="aptosModuleOverrideUsesQualifiedIdentityAndRejectsKeywords()[jvm]" classname="xyz.mcxross.codegen.cli.GenerationTest" time="0.017"/>
+  <testcase name="failedPlanPreservesExistingOutputAndRejectsDuplicateKeys()[jvm]" classname="xyz.mcxross.codegen.cli.GenerationTest" time="0.044"/>
+  <testcase name="sameNamedSuiAndAptosTargetsCoexist()[jvm]" classname="xyz.mcxross.codegen.cli.GenerationTest" time="0.013"/>
+  <testcase name="unsupportedAptosSignatureFailsBeforeWriting()[jvm]" classname="xyz.mcxross.codegen.cli.GenerationTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

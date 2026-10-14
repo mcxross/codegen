@@ -1,0 +1,64 @@
+Calculating task graph as no cached configuration is available for tasks: :runtime-sui:jvmTest
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+
+> Configure project :codegen-aptos
+w: ⚠️ Deprecated Gradle Version
+The used Gradle version (Gradle 8.13) is deprecated and will not be supported in future Kotlin Gradle Plugin releases.
+The minimum supported Gradle version will become Gradle 8.14.4 in Kotlin 2.5.0.
+
+This warning can be suppressed in 'gradle.properties':
+    kotlin.suppressGradlePluginWarnings=DeprecatedGradleVersionWarning
+Solution: Please update the Gradle version to at least Gradle 8.14.4.
+
+w: ⚠️ Native task 'macosX64Test' is disabled
+Task 'macosX64Test' for target 'macos_x64' cannot run on the current host (macos_arm64).
+Reason: tests can only run on macos_x64
+Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
+
+
+> Task :runtime-sui:jvmTestProcessResources NO-SOURCE
+> Task :runtime-sui:jvmProcessResources NO-SOURCE
+> Task :runtime-sui:processJvmMainResources SKIPPED
+> Task :runtime-sui:processJvmTestResources SKIPPED
+> Task :runtime-sui:kmpPartiallyResolvedDependenciesChecker
+> Task :runtime-sui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :runtime-sui:compileKotlinJvm UP-TO-DATE
+> Task :runtime-sui:compileJvmMainJava NO-SOURCE
+> Task :runtime-sui:jvmMainClasses UP-TO-DATE
+> Task :runtime-sui:jvmJar UP-TO-DATE
+> Task :runtime-sui:compileTestKotlinJvm UP-TO-DATE
+> Task :runtime-sui:compileJvmTestJava NO-SOURCE
+> Task :runtime-sui:jvmTestClasses UP-TO-DATE
+
+> Task :runtime-sui:jvmTest FAILED
+
+SuiConformanceEncodingTest[jvm] > unsignedBoundariesHaveExactWidthsAndLittleEndianOrder()[jvm] FAILED
+    org.opentest4j.AssertionFailedError at SuiConformanceEncodingTest.kt:26
+
+10 tests completed, 1 failed
+
+[Incubating] Problems report is available at: file:///Users/eieiron/dev/codegen/build/mutation-check/workspace/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':runtime-sui:jvmTest'.
+> There were failing tests. See the report at: file:///Users/eieiron/dev/codegen/build/mutation-check/workspace/runtime-sui/build/reports/tests/jvmTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 907ms
+14 actionable tasks: 2 executed, 12 up-to-date
+Configuration cache entry stored.

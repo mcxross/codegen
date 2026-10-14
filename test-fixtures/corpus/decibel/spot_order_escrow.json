@@ -1,0 +1,143 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "spot_order_escrow",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market_escrow"
+  ],
+  "exposed_functions": [
+    {
+      "name": "initialize",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "0x1::option::Option<vector<u8>>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_order_escrow::OrderEscrow"
+      ]
+    },
+    {
+      "name": "asset_metadata",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_order_escrow::OrderEscrow"
+      ],
+      "return": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ]
+    },
+    {
+      "name": "deposit",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_order_escrow::OrderEscrow",
+        "u128",
+        "0x1::fungible_asset::FungibleAsset"
+      ],
+      "return": []
+    },
+    {
+      "name": "cleanup_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_order_escrow::OrderEscrow",
+        "u128"
+      ],
+      "return": [
+        "0x1::option::Option<0x1::fungible_asset::FungibleAsset>"
+      ]
+    },
+    {
+      "name": "escrow_address",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_order_escrow::OrderEscrow"
+      ],
+      "return": [
+        "address"
+      ]
+    },
+    {
+      "name": "get_balance",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_order_escrow::OrderEscrow",
+        "u128"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "withdraw_unchecked",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_order_escrow::OrderEscrow",
+        "u128",
+        "u64"
+      ],
+      "return": [
+        "0x1::fungible_asset::FungibleAsset"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "OrderEscrow",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store",
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "asset_type",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "store",
+              "type": "0x1::object::Object<0x1::fungible_asset::FungibleStore>"
+            },
+            {
+              "name": "store_extend_ref",
+              "type": "0x1::object::ExtendRef"
+            },
+            {
+              "name": "balance_table",
+              "type": "0x1::big_ordered_map::BigOrderedMap<u128, u64>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

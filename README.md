@@ -26,7 +26,29 @@ An additional backend implements `ChainBackend<C>` with a typed serializer and r
 ./gradlew :codegen-cli:linkDebugExecutableMacosArm64
 ```
 
-`codegen-cli/build/bin/macosArm64/debugExecutable/codegen.kexe` is the Apple Silicon executable. The library modules also declare JVM, macOS x64, iOS arm64, and iOS simulator arm64 variants. Native executables are linked for the build host.
+`codegen-cli/build/bin/macosArm64/debugExecutable/codegen.kexe` is the Apple Silicon executable. The library modules declare JVM, Apple Silicon macOS, iOS arm64, and iOS simulator arm64 variants. Modules other than `runtime-sui` also retain Intel macOS; the combined consumer fixture excludes Intel macOS because published Ksui 3.0.0 has no matching artifact. Native executables are linked for the build host.
+
+[The artifact test plan](docs/artifact-test-plan.md) defines release gates, the hardening matrix, and testnet scenarios. The consumer fixture also compiles a recorded testnet corpus containing all modules in a pinned DeepBook V3 package, selected Sui framework modules, supported Aptos framework modules, a Sui PTB oracle, and Decibel. All 119 Decibel module ABIs are assessed; 118 modules compile as consumers, covering 451 entry/view functions. `check` replays these inputs offline and runs generated-client and encoding tests; it never submits transactions.
+
+```bash
+# The Python commands require the maintainer's local, ignored scripts/ directory.
+# Simulate generated DeepBook payloads on Sui testnet.
+python3 scripts/sui-testnet-smoke.py
+# Explicitly submit one lifecycle, then verify the receipt and state.
+python3 scripts/sui-testnet-smoke.py --submit
+# Simulate PTB chaining and eight negative cases; add --submit for one positive transaction.
+python3 scripts/sui-ptb-conformance.py --output build/testnet/ptb-run
+# Decibel: generated payloads, node simulations, views, and optional bounded mint.
+python3 scripts/aptos-decibel-conformance.py --profile <testnet-profile> \
+  --profile-directory <directory-containing-.aptos> --sender <address> \
+  --public-key <ed25519-public-key-hex> --output build/testnet/decibel-run
+# Execute a generated Aptos view on testnet without signing.
+./gradlew :consumer-fixture:aptosTestnetView
+```
+
+The Sui harness uses the existing CLI `testnet` environment and signer, verifies the testnet chain ID, caps gas at 0.02 SUI, and returns its temporary 0.001 SUI deposit to the sender. It preserves receipts and assertions under `build/testnet/<run>/`. After a committed transaction whose readback was interrupted, use `--verify-existing --output <run-directory>` to verify the saved digest without resubmitting. The Decibel runner supports `--submit` and read-only `--verify-existing`; its 0.02 APT gas cap applies to the single positive mint. The public mint starts a cooldown, so immediate fresh runs may fail the eligibility precondition. See the [corpus guide](test-fixtures/corpus/README.md) for fixture refresh and the [latest execution report](docs/test-results/2026-09-30.md) for measured coverage and remaining boundaries.
+
+[The hardening migration guide](docs/hardening-migration.md) describes explicit options, typed Aptos objects, structured views, SDK targets, and the additional test commands. Live runners use Testnet only and refuse an existing evidence directory to prevent an accidental repeat submission. Inspect saved transaction hashes before restarting an interrupted run.
 
 ## Configuration and CLI
 
@@ -110,10 +132,6 @@ dependencyResolutionManagement {
   repositories {
     mavenLocal()
     mavenCentral()
-    maven("https://central.sonatype.com/repository/maven-snapshots/") {
-      content { includeGroup("xyz.mcxross.ksui") }
-      mavenContent { snapshotsOnly() }
-    }
   }
 }
 ```
@@ -152,7 +170,7 @@ The plugin exposes only the `codegen` extension. The new CLI accepts only the ve
 
 Entry functions produce a typed `EntryCall` with a Kaptos payload builder; the caller handles signers, gas, signing, and submission. View functions produce a typed `ViewRequest` executed through a caller-supplied Kaptos `ViewService`.
 
-Inputs support `bool`, `u8`, `u16`, `u32`, `u64`, `u128`, `u256`, `address`, vectors, `0x1::string::String`, and `0x1::option::Option<T>` where `T` is supported. A leading `&signer` or `signer` becomes a required signer count, not a payload argument. Views support zero or one return value; their return types support the scalar types above and vectors. Multiple view returns and arbitrary struct encoding or decoding fail with a diagnostic. Struct field descriptors preserve ABI order.
+Inputs support `bool`, unsigned and signed integers from 8 to 256 bits, `address`, vectors, strings, explicit `MoveOption<T>`, typed `Object<T>` references, and supported concrete struct/enum values. Leading signer parameters become a required signer count, not payload arguments. Views support multiple returns and generated struct/enum models, with exact return counts and checked decoding. Struct fields preserve ABI order. Function values and unresolved generic value layouts fail with a diagnostic; a rejected module is not partially generated. See [the migration guide](docs/hardening-migration.md) for type mappings, dependency resolution, and the ABI visibility limitation for struct arguments.
 
 ## Release updates
 
@@ -160,4 +178,4 @@ Update `gradle/libs.versions.toml` to change the codegen, Kotlin, SDK, serializa
 
 Published modules keep JVM and Klib ABI reference dumps under their `api/` directories. The root `check` task compares them with the current sources. Run `./gradlew updateKotlinAbi` when an intentional API change is ready for review, then inspect the dump diff and rerun `check`. These dumps make upgrades explicit; they do not require retaining old interfaces in this initial hard build.
 
-The pinned Ksui core dependency is currently a snapshot. The build limits [Sonatype's snapshot repository](https://central.sonatype.org/publish/publish-portal-snapshots/) to the Ksui group; consuming projects also need that repository until a compatible release is available. Snapshot contents can change under the same version, so a release should move to an immutable SDK version when one provides the required APIs.
+Ksui is pinned to published `3.0.0` and Kaptos to `1.0.0`; neither requires a snapshot repository. The Sui runtime and combined consumer support JVM, Apple Silicon macOS, and iOS, with Intel macOS removed because Ksui 3.0.0 does not publish that target. Release verification also consumes the published plugin and runtimes from an isolated Maven repository with a fresh Gradle user home; see [the execution report](docs/test-results/2026-09-30.md).

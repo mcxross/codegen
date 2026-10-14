@@ -1,3 +1,20 @@
+public final class xyz/mcxross/codegen/runtime/aptos/AptosEnumDescriptor {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lxyz/mcxross/codegen/runtime/aptos/AptosEnumDescriptor;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/aptos/AptosEnumDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/aptos/AptosEnumDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddress ()Ljava/lang/String;
+	public final fun getModule ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getVariants ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class xyz/mcxross/codegen/runtime/aptos/AptosFieldDescriptor {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
@@ -9,6 +26,25 @@ public final class xyz/mcxross/codegen/runtime/aptos/AptosFieldDescriptor {
 	public final fun getType ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/aptos/AptosObject {
+	public static final field Companion Lxyz/mcxross/codegen/runtime/aptos/AptosObject$Companion;
+	public fun <init> (Lxyz/mcxross/kaptos/model/AccountAddress;Lxyz/mcxross/kaptos/model/TypeTag;)V
+	public final fun argument (Lxyz/mcxross/kaptos/model/TypeTag;)Lxyz/mcxross/kaptos/move/MoveArgument;
+	public final fun component1 ()Lxyz/mcxross/kaptos/model/AccountAddress;
+	public final fun component2 ()Lxyz/mcxross/kaptos/model/TypeTag;
+	public final fun copy (Lxyz/mcxross/kaptos/model/AccountAddress;Lxyz/mcxross/kaptos/model/TypeTag;)Lxyz/mcxross/codegen/runtime/aptos/AptosObject;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/aptos/AptosObject;Lxyz/mcxross/kaptos/model/AccountAddress;Lxyz/mcxross/kaptos/model/TypeTag;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/aptos/AptosObject;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddress ()Lxyz/mcxross/kaptos/model/AccountAddress;
+	public final fun getResourceType ()Lxyz/mcxross/kaptos/model/TypeTag;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/aptos/AptosObject$Companion {
+	public final fun decode (Lkotlinx/serialization/json/JsonElement;Lxyz/mcxross/kaptos/model/TypeTag;)Lxyz/mcxross/codegen/runtime/aptos/AptosObject;
 }
 
 public final class xyz/mcxross/codegen/runtime/aptos/AptosStructDescriptor {
@@ -28,6 +64,19 @@ public final class xyz/mcxross/codegen/runtime/aptos/AptosStructDescriptor {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class xyz/mcxross/codegen/runtime/aptos/AptosVariantDescriptor {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lxyz/mcxross/codegen/runtime/aptos/AptosVariantDescriptor;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/aptos/AptosVariantDescriptor;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/aptos/AptosVariantDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFields ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class xyz/mcxross/codegen/runtime/aptos/EntryCall {
 	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;I)V
 	public final fun getArguments ()Ljava/util/List;
@@ -35,6 +84,39 @@ public final class xyz/mcxross/codegen/runtime/aptos/EntryCall {
 	public final fun getRequiredSigners ()I
 	public final fun getTypeArguments ()Ljava/util/List;
 	public final fun payload ()Lxyz/mcxross/kaptos/model/TransactionPayload$EntryFunction;
+}
+
+public abstract interface class xyz/mcxross/codegen/runtime/aptos/MoveOption {
+	public static final field Companion Lxyz/mcxross/codegen/runtime/aptos/MoveOption$Companion;
+}
+
+public final class xyz/mcxross/codegen/runtime/aptos/MoveOption$Companion {
+	public final fun fromNullable (Ljava/lang/Object;)Lxyz/mcxross/codegen/runtime/aptos/MoveOption;
+}
+
+public final class xyz/mcxross/codegen/runtime/aptos/MoveOption$None : xyz/mcxross/codegen/runtime/aptos/MoveOption {
+	public static final field INSTANCE Lxyz/mcxross/codegen/runtime/aptos/MoveOption$None;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/aptos/MoveOption$Some : xyz/mcxross/codegen/runtime/aptos/MoveOption {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Lxyz/mcxross/codegen/runtime/aptos/MoveOption$Some;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/runtime/aptos/MoveOption$Some;Ljava/lang/Object;ILjava/lang/Object;)Lxyz/mcxross/codegen/runtime/aptos/MoveOption$Some;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/runtime/aptos/MoveValuesKt {
+	public static final fun argument (Lxyz/mcxross/codegen/runtime/aptos/MoveOption;Lkotlin/jvm/functions/Function1;)Lxyz/mcxross/kaptos/move/MoveArgument;
+	public static final fun decodeMoveOption (Lkotlinx/serialization/json/JsonElement;Lkotlin/jvm/functions/Function1;)Lxyz/mcxross/codegen/runtime/aptos/MoveOption;
+	public static final fun enumArgument (ILjava/util/List;)Lxyz/mcxross/kaptos/move/MoveArgument;
+	public static final fun structArgument (Ljava/util/List;)Lxyz/mcxross/kaptos/move/MoveArgument;
 }
 
 public final class xyz/mcxross/codegen/runtime/aptos/ViewRequest {

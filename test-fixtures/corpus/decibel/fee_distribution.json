@@ -1,0 +1,230 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "fee_distribution",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_fees_manager",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update"
+  ],
+  "exposed_functions": [
+    {
+      "name": "add",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution"
+      ]
+    },
+    {
+      "name": "distribute_fees",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution",
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "address",
+        "u64",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "distribute_fees_for_margin_call",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution",
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet",
+        "address",
+        "u64",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "distribute_fees_for_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution",
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceSheet"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_balance_type",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceType"
+      ]
+    },
+    {
+      "name": "get_position_fee_delta",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "new_fee_distribution",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceType",
+        "i64",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeWithDestination>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution"
+      ]
+    },
+    {
+      "name": "new_fee_with_destination",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeWithDestination"
+      ]
+    },
+    {
+      "name": "new_margin_call_fee_distribution",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceType",
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution"
+      ]
+    },
+    {
+      "name": "zero_fees",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceType"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeDistribution"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "FeeDistribution",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "RegularTrade_V1",
+          "fields": [
+            {
+              "name": "balance_type",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceType"
+            },
+            {
+              "name": "position_fee_delta",
+              "type": "i64"
+            },
+            {
+              "name": "treasury_fee_delta",
+              "type": "i64"
+            },
+            {
+              "name": "builder_or_referrer_fees",
+              "type": "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution::FeeWithDestination>"
+            }
+          ]
+        },
+        {
+          "name": "MarginCall_V1",
+          "fields": [
+            {
+              "name": "balance_type",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::collateral_balance_sheet::CollateralBalanceType"
+            },
+            {
+              "name": "position_fee_delta",
+              "type": "i64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FeeWithDestination",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "address",
+              "type": "address"
+            },
+            {
+              "name": "fees",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "pre_cancellation_tracker",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types"
+  ],
+  "exposed_functions": [
+    {
+      "name": "is_pre_cancelled",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pre_cancellation_tracker::PreCancellationTracker",
+        "address",
+        "0x1::string::String"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "new_pre_cancellation_tracker",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pre_cancellation_tracker::PreCancellationTracker"
+      ]
+    },
+    {
+      "name": "pre_cancel_order_for_tracker",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pre_cancellation_tracker::PreCancellationTracker",
+        "address",
+        "0x1::string::String"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "ExpirationAndOrderId",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "expiration_time",
+          "type": "u64"
+        },
+        {
+          "name": "account_order_id",
+          "type": "0x5::order_book_types::AccountClientOrderId"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "PreCancellationTracker",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "pre_cancellation_window_secs",
+              "type": "u64"
+            },
+            {
+              "name": "expiration_with_order_ids",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pre_cancellation_tracker::ExpirationAndOrderId, bool>"
+            },
+            {
+              "name": "account_order_ids",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0x5::order_book_types::AccountClientOrderId, u64>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

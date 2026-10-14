@@ -1,0 +1,7 @@
+{
+  "chain": "sui-testnet",
+  "status": "FAIL",
+  "submissionAttempted": false,
+  "sender": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+  "error": "(8, '0x0000000000000000000000000000000000000000000000000000000000000001::string::String')"
+}

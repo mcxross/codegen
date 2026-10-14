@@ -1,0 +1,8 @@
+INCLUDING DEPENDENCY MoveStdlib
+INCLUDING DEPENDENCY Sui
+BUILDING codegen_ptb
+Running Move unit tests
+[ PASS    ] codegen_ptb::codegen_ptb_tests::assertion_fails
+[ PASS    ] codegen_ptb::codegen_ptb_tests::mutable_borrow_then_move
+[ PASS    ] codegen_ptb::codegen_ptb_tests::values_and_hot_potato
+Test result: OK. Total tests: 3; passed: 3; failed: 0

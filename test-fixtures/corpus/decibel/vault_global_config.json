@@ -1,0 +1,709 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "vault_global_config",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_vault_work",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_vault_engine"
+  ],
+  "exposed_functions": [
+    {
+      "name": "initialize",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultFeeConfig",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultRequirements",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultShareConfig",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::RedemptionSlippageAdjustment"
+      ],
+      "return": []
+    },
+    {
+      "name": "is_open",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "adjust_redemption_amount_and_get_adjustment_bps",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "bool",
+        "u64",
+        "u64",
+        "u64",
+        "bool"
+      ],
+      "return": [
+        "u64",
+        "u64"
+      ]
+    },
+    {
+      "name": "assert_is_open",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": []
+    },
+    {
+      "name": "authorized_set_reserved_collateral",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::dex_accounts::Subaccount>",
+        "u64"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "create_new_vault_object_and_subaccount",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0x1::string::String"
+      ],
+      "return": [
+        "0x1::object::ConstructorRef",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::dex_accounts::Subaccount>"
+      ]
+    },
+    {
+      "name": "create_redemption_slippage_adjustment_struct",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64",
+        "0x1::ordered_map::OrderedMap<i64, u64>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::RedemptionSlippageAdjustment"
+      ]
+    },
+    {
+      "name": "enable_order_id_tracking_for_vault_subaccount",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_closing_max_slippage_bps",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultRequirements"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_closing_size_bps",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultRequirements"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_creation_fee",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultFeeConfig"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_global_fee_config",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultFeeConfig"
+      ]
+    },
+    {
+      "name": "get_global_requirements_config",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultRequirements"
+      ]
+    },
+    {
+      "name": "get_global_share_config",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultShareConfig"
+      ]
+    },
+    {
+      "name": "get_max_contribution_lockup_seconds",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultShareConfig"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_max_fee_bps",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultFeeConfig"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_max_fee_interval",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultFeeConfig"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_min_contribution_amount",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultRequirements"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_min_fee_interval",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultFeeConfig"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_min_funds_for_activation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultRequirements"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_min_manager_funds_amount",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultRequirements"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_min_manager_funds_fraction_bps",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultRequirements"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_min_redemption_amount",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultRequirements"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "halt_vault_module",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "open_vault_module",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_global_creation_fee",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_global_fee_config",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64",
+        "u64",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_global_redemption_slippage_adjustment",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64",
+        "vector<i64>",
+        "vector<u64>"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_minimum_contribution_amount",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_minimum_manager_funds",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_minimum_redemption_amount",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "validate_contribution_lockup_duration",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "GlobalVaultConfig",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "extend_ref",
+              "type": "0x1::object::ExtendRef"
+            },
+            {
+              "name": "state",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultState"
+            },
+            {
+              "name": "fee_config",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultFeeConfig"
+            },
+            {
+              "name": "requirements",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultRequirements"
+            },
+            {
+              "name": "share_config",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultShareConfig"
+            },
+            {
+              "name": "redemption_slippage_adjustment",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::RedemptionSlippageAdjustment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GlobalVaultConfigUpdatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "max_fee_bps",
+              "type": "u64"
+            },
+            {
+              "name": "min_fee_interval",
+              "type": "u64"
+            },
+            {
+              "name": "max_fee_interval",
+              "type": "u64"
+            },
+            {
+              "name": "creation_fee",
+              "type": "u64"
+            },
+            {
+              "name": "creation_fee_recipient",
+              "type": "address"
+            },
+            {
+              "name": "min_funds_for_activation",
+              "type": "u64"
+            },
+            {
+              "name": "min_contribution_amount",
+              "type": "u64"
+            },
+            {
+              "name": "min_redemption_amount",
+              "type": "u64"
+            },
+            {
+              "name": "min_manager_funds_fraction_bps",
+              "type": "u64"
+            },
+            {
+              "name": "min_manager_funds_amount",
+              "type": "u64"
+            },
+            {
+              "name": "max_contribution_lockup_seconds",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GlobalVaultFeeConfig",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "max_fee_bps",
+              "type": "u64"
+            },
+            {
+              "name": "min_fee_interval",
+              "type": "u64"
+            },
+            {
+              "name": "max_fee_interval",
+              "type": "u64"
+            },
+            {
+              "name": "creation_fee",
+              "type": "u64"
+            },
+            {
+              "name": "creation_fee_recipient",
+              "type": "address"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GlobalVaultMode",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Open",
+          "fields": []
+        },
+        {
+          "name": "Halted",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "GlobalVaultRequirements",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "min_funds_for_activation",
+              "type": "u64"
+            },
+            {
+              "name": "min_manager_funds_fraction_bps",
+              "type": "u64"
+            },
+            {
+              "name": "min_manager_funds_amount",
+              "type": "u64"
+            },
+            {
+              "name": "min_contribution_amount",
+              "type": "u64"
+            },
+            {
+              "name": "min_redemption_amount",
+              "type": "u64"
+            },
+            {
+              "name": "closing_size_bps",
+              "type": "u64"
+            },
+            {
+              "name": "closing_max_slippage_bps",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GlobalVaultShareConfig",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "max_contribution_lockup_seconds",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GlobalVaultState",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "mode",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_global_config::GlobalVaultMode"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RedemptionSlippageAdjustment",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "async_adjustment_bps",
+              "type": "u64"
+            },
+            {
+              "name": "free_collateral_factor_bps_to_adjustment_bps",
+              "type": "0x1::ordered_map::OrderedMap<i64, u64>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

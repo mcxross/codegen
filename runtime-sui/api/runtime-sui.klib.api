@@ -1,5 +1,5 @@
 // Klib ABI Dump
-// Targets: [iosArm64, iosSimulatorArm64, macosArm64, macosX64]
+// Targets: [iosArm64, iosSimulatorArm64, macosArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -59,6 +59,31 @@ sealed interface <#A: out kotlin/Any?> xyz.mcxross.codegen.runtime.sui/MoveInput
         final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.runtime.sui/MoveInput.Existing.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.runtime.sui/MoveInput.Existing.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // xyz.mcxross.codegen.runtime.sui/MoveInput.Existing.toString|toString(){}[0]
+    }
+}
+
+sealed interface <#A: out kotlin/Any?> xyz.mcxross.codegen.runtime.sui/MoveOption { // xyz.mcxross.codegen.runtime.sui/MoveOption|null[0]
+    final class <#A1: kotlin/Any> Some : xyz.mcxross.codegen.runtime.sui/MoveOption<#A1> { // xyz.mcxross.codegen.runtime.sui/MoveOption.Some|null[0]
+        constructor <init>(#A1) // xyz.mcxross.codegen.runtime.sui/MoveOption.Some.<init>|<init>(1:0){}[0]
+
+        final val value // xyz.mcxross.codegen.runtime.sui/MoveOption.Some.value|{}value[0]
+            final fun <get-value>(): #A1 // xyz.mcxross.codegen.runtime.sui/MoveOption.Some.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // xyz.mcxross.codegen.runtime.sui/MoveOption.Some.component1|component1(){}[0]
+        final fun copy(#A1 = ...): xyz.mcxross.codegen.runtime.sui/MoveOption.Some<#A1> // xyz.mcxross.codegen.runtime.sui/MoveOption.Some.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.runtime.sui/MoveOption.Some.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.runtime.sui/MoveOption.Some.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.runtime.sui/MoveOption.Some.toString|toString(){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.runtime.sui/MoveOption.Companion|null[0]
+        final fun <#A2: kotlin/Any> fromNullable(#A2?): xyz.mcxross.codegen.runtime.sui/MoveOption<#A2> // xyz.mcxross.codegen.runtime.sui/MoveOption.Companion.fromNullable|fromNullable(0:0?){0§<kotlin.Any>}[0]
+    }
+
+    final object None : xyz.mcxross.codegen.runtime.sui/MoveOption<kotlin/Nothing> { // xyz.mcxross.codegen.runtime.sui/MoveOption.None|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.runtime.sui/MoveOption.None.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.runtime.sui/MoveOption.None.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.runtime.sui/MoveOption.None.toString|toString(){}[0]
     }
 }
 

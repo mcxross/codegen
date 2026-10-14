@@ -1,0 +1,13 @@
+{
+    "chainId": 2,
+    "sender": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+    "available": "1000000000",
+    "canMint": true,
+    "canRestrictedMint": true,
+    "publicMinting": true,
+    "isAdmin": false,
+    "adminCount": "1",
+    "mintsRemaining": "99997",
+    "reset": "1790654786",
+    "senderReset": "1790461276"
+}

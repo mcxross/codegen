@@ -1,0 +1,246 @@
+{
+  "effects": {
+    "messageVersion": "v1",
+    "status": {
+      "status": "failure",
+      "error": "MoveAbort(MoveLocation { module: ModuleId { address: d874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24, name: Identifier(\"balance_manager\") }, function: 38, instruction: 45, function_name: Some(\"withdraw_with_proof\") }, 3) in command 3"
+    },
+    "executedEpoch": "1236",
+    "gasUsed": {
+      "computationCost": "2000000",
+      "storageCost": "988000",
+      "storageRebate": "0",
+      "nonRefundableStorageFee": "0"
+    },
+    "modifiedAtVersions": [
+      {
+        "objectId": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "sequenceNumber": "1"
+      }
+    ],
+    "transactionDigest": "Atw81FXPcRZtr4pKKB3az8jxPxR3r7wauavsohJWoP2c",
+    "mutated": [
+      {
+        "owner": {
+          "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+        },
+        "reference": {
+          "objectId": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "version": 2,
+          "digest": "EwyARvehhfzT2wWev9HgoMt3oyFvepdkpB7G6tFcZ76r"
+        }
+      }
+    ],
+    "gasObject": {
+      "owner": {
+        "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+      },
+      "reference": {
+        "objectId": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "version": 2,
+        "digest": "EwyARvehhfzT2wWev9HgoMt3oyFvepdkpB7G6tFcZ76r"
+      }
+    },
+    "dependencies": [
+      "2d8dvNpiZapPasrs8z3wupgdFwou3RJxsBNRxcPCUAFz",
+      "CFJMK5WfXEjFhH8AssMXFpymGd6V8sVjjBgTEhwJNCHV",
+      "J6Z2oAhar7BZRhuneqoEXi8KDcXfcFGfvC16JnSQzYTD"
+    ],
+    "abortError": {
+      "module_id": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24::balance_manager",
+      "function": "withdraw_with_proof",
+      "error_code": 3
+    }
+  },
+  "events": [],
+  "objectChanges": [
+    {
+      "type": "mutated",
+      "sender": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+      "owner": {
+        "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+      },
+      "objectType": "0x2::coin::Coin<0x2::sui::SUI>",
+      "objectId": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "version": "2",
+      "previousVersion": "1",
+      "digest": "EwyARvehhfzT2wWev9HgoMt3oyFvepdkpB7G6tFcZ76r"
+    }
+  ],
+  "balanceChanges": [
+    {
+      "owner": {
+        "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+      },
+      "coinType": "0x2::sui::SUI",
+      "amount": "-2988000"
+    }
+  ],
+  "input": {
+    "messageVersion": "v1",
+    "transaction": {
+      "kind": "ProgrammableTransaction",
+      "inputs": [
+        {
+          "type": "pure",
+          "valueType": null,
+          "value": [
+            64,
+            66,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "pure",
+          "valueType": null,
+          "value": [
+            65,
+            66,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "pure",
+          "valueType": null,
+          "value": [
+            72,
+            183,
+            125,
+            178,
+            186,
+            111,
+            177,
+            250,
+            231,
+            232,
+            124,
+            99,
+            173,
+            165,
+            86,
+            96,
+            111,
+            221,
+            146,
+            233,
+            163,
+            207,
+            120,
+            124,
+            1,
+            171,
+            118,
+            123,
+            138,
+            129,
+            206,
+            253
+          ]
+        }
+      ],
+      "transactions": [
+        {
+          "MoveCall": {
+            "package": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+            "module": "balance_manager",
+            "function": "new"
+          }
+        },
+        {
+          "SplitCoins": [
+            "GasCoin",
+            [
+              {
+                "Input": 0
+              }
+            ]
+          ]
+        },
+        {
+          "MoveCall": {
+            "package": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+            "module": "balance_manager",
+            "function": "deposit",
+            "type_arguments": [
+              "0x2::sui::SUI"
+            ],
+            "arguments": [
+              {
+                "Result": 0
+              },
+              {
+                "NestedResult": [
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "MoveCall": {
+            "package": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+            "module": "balance_manager",
+            "function": "withdraw",
+            "type_arguments": [
+              "0x2::sui::SUI"
+            ],
+            "arguments": [
+              {
+                "Result": 0
+              },
+              {
+                "Input": 1
+              }
+            ]
+          }
+        },
+        {
+          "TransferObjects": [
+            [
+              {
+                "Result": 3
+              }
+            ],
+            {
+              "Input": 2
+            }
+          ]
+        },
+        {
+          "MoveCall": {
+            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+            "module": "transfer",
+            "function": "public_share_object",
+            "type_arguments": [
+              "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982::balance_manager::BalanceManager"
+            ],
+            "arguments": [
+              {
+                "Result": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "sender": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+    "gasData": {
+      "payment": [],
+      "owner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+      "price": "1000",
+      "budget": "20000000"
+    }
+  },
+  "executionErrorSource": "MoveAbort(MoveLocation { module: ModuleId { address: d874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24, name: Identifier(\"balance_manager\") }, function: 38, instruction: 45, function_name: Some(\"withdraw_with_proof\") }, 3)"
+}

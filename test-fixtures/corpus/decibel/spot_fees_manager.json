@@ -1,0 +1,179 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "spot_fees_manager",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_clearinghouse",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_activation"
+  ],
+  "exposed_functions": [
+    {
+      "name": "deduct_and_collect",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address",
+        "bool",
+        "0x1::fungible_asset::FungibleAsset",
+        "0x1::fungible_asset::FungibleAsset",
+        "bool",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_builder_code_registry::BuilderCode>",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_builder_code_registry::BuilderCode>",
+        "|address,0x1::fungible_asset::FungibleAsset|",
+        "|address,0x1::object::Object<0x1::fungible_asset::Metadata>,u64|bool"
+      ],
+      "return": [
+        "0x1::fungible_asset::FungibleAsset",
+        "0x1::fungible_asset::FungibleAsset"
+      ]
+    },
+    {
+      "name": "get_weighted_total_volume_in_window",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "u128"
+      ]
+    },
+    {
+      "name": "install_spot_writer_cap",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeWriterCap"
+      ],
+      "return": []
+    },
+    {
+      "name": "is_unified_volume_active",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "bool"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "SpotBuilderFeeDroppedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "trader",
+              "type": "address"
+            },
+            {
+              "name": "builder",
+              "type": "address"
+            },
+            {
+              "name": "asset",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "would_have_paid",
+              "type": "u64"
+            },
+            {
+              "name": "rate",
+              "type": "u64"
+            },
+            {
+              "name": "is_taker",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SpotBuilderFeePaidEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "trader",
+              "type": "address"
+            },
+            {
+              "name": "builder",
+              "type": "address"
+            },
+            {
+              "name": "asset",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "amount",
+              "type": "u64"
+            },
+            {
+              "name": "rate",
+              "type": "u64"
+            },
+            {
+              "name": "is_taker",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SpotVolumeWriterCapStore",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "cap",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeWriterCap"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

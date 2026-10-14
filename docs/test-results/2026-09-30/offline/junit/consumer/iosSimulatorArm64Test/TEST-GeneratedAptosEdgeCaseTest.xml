@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="GeneratedAptosEdgeCaseTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-09-30T14:47:31.430Z" hostname="Mashates-MacBook-Pro.local" time="0.001">
+  <properties/>
+  <testcase name="everySupportedArgumentHasIndependentBcsBytes[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="vectorLengthPrefixesAndOptionEmptyVersusNoneAreDistinct[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="signerCountsAndGenericArityArePreserved[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="wideInputsRejectNegativeMalformedAndOverflowValues[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="viewsDecodeBoundaryValuesAndNestedContainers[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="malformedAndOutOfRangeViewNumbersFailInsteadOfCoercing[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="viewReturnCardinalityAndJsonNullAreValidated[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="viewServiceFailuresAndCancellationRemainDistinctFromDecodeFailures[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="signedIntegersUseTwosComplementAndRejectOverflow[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="signedMaximaZeroAndEveryWidthOverflowAreChecked[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="typedObjectsPreserveTypeIdentityWithoutEncodingTheResource[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="nestedOptionsPreserveEveryStateAndRejectMalformedVectors[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="structuredAndMultipleResultsValidateNestedFieldsAndCardinality[iosSimulatorArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

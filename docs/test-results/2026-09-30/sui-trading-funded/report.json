@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "chain": "sui-testnet",
+  "pool": "0x1c19362ca52b8ffd7a33cee805a67d40f31e6ba303753fd3a4cfdfacea7163a5",
+  "manager": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+  "inputMist": 1100000000,
+  "submissionAttempted": true,
+  "gasCoin": "0x0aa9e83cb64f520d5afbdf6c2b696a00df07d46a118c8bb649c5a7e641c11b84",
+  "bookParameters": {
+    "tickSize": 10,
+    "lotSize": 100000000,
+    "minSize": 1000000000
+  },
+  "swapQuote": [
+    1100000000,
+    0,
+    0
+  ],
+  "invalid-tick": {
+    "status": "failure",
+    "error": "MoveAbort(MoveLocation { module: ModuleId { address: d874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24, name: Identifier(\"order_info\") }, function: 31, instruction: 103, function_name: Some(\"validate_inputs\") }, 0) in command 3"
+  },
+  "invalid-lot": {
+    "status": "failure",
+    "error": "MoveAbort(MoveLocation { module: ModuleId { address: d874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24, name: Identifier(\"order_info\") }, function: 31, instruction: 23, function_name: Some(\"validate_inputs\") }, 2) in command 3"
+  },
+  "invalid-cancel": {
+    "status": "failure",
+    "error": "MoveAbort(MoveLocation { module: ModuleId { address: d874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24, name: Identifier(\"big_vector\") }, function: 8, instruction: 9, function_name: Some(\"remove\") }, 5) in command 5"
+  },
+  "digest": "Bmt9CnuJqJU7agHR4BTrRcjBLocjBVAPDuNRfsKGaiWL",
+  "orderId": "170141201907213305441238919715884627862",
+  "netGasMist": 8374896,
+  "checkpoint": "389489914"
+}

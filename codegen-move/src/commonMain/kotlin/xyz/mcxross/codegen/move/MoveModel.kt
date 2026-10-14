@@ -6,8 +6,7 @@ public enum class MoveVisibility {
   PUBLIC,
   FRIEND,
   PACKAGE,
-  PRIVATE,
-  ;
+  PRIVATE;
 
   public companion object {
     public fun fromRaw(value: String): MoveVisibility =
@@ -20,6 +19,7 @@ public enum class MoveVisibility {
       }
   }
 }
+
 public data class DatatypeParameter(
   val phantom: Boolean,
   val name: String?,
@@ -44,6 +44,18 @@ public sealed interface MoveType {
   public data object U128 : MoveType
 
   public data object U256 : MoveType
+
+  public data object I8 : MoveType
+
+  public data object I16 : MoveType
+
+  public data object I32 : MoveType
+
+  public data object I64 : MoveType
+
+  public data object I128 : MoveType
+
+  public data object I256 : MoveType
 
   public data object Address : MoveType
 

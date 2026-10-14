@@ -1,0 +1,847 @@
+{
+  "version": "11500574961",
+  "hash": "0xc16d60b4211a20ab3a18d54a08ed32dc44a52f4e46a1c1f8a998c07f81e3c90e",
+  "state_change_hash": "0xfb50dc894897598351d51d5a0582248843c341e6ebef722ef09c94b0eafcccbb",
+  "event_root_hash": "0xabcf9d1c19970c294f9075cdf6d45f84fcd9eb69624c3e7ddfc4fc40702a51b8",
+  "state_checkpoint_hash": null,
+  "gas_used": "43381",
+  "success": true,
+  "vm_status": "Executed successfully",
+  "accumulator_root_hash": "0xc102b9ed0dafcdb2c145210adebf94e99e9895274e29e67e46811a21964ad4d6",
+  "changes": [
+    {
+      "address": "0xa",
+      "state_key_hash": "0x1db5441d8fa4229c5844f73fd66da4ad8176cb8793d8b3a7f6ca858722030043",
+      "data": {
+        "type": "0x1::coin::PairedCoinType",
+        "data": {
+          "type": {
+            "account_address": "0x1",
+            "module_name": "0x6170746f735f636f696e",
+            "struct_name": "0x4170746f73436f696e"
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xa",
+      "state_key_hash": "0x1db5441d8fa4229c5844f73fd66da4ad8176cb8793d8b3a7f6ca858722030043",
+      "data": {
+        "type": "0x1::coin::PairedFungibleAssetRefs",
+        "data": {
+          "burn_ref_opt": {
+            "vec": [
+              {
+                "metadata": {
+                  "inner": "0xa"
+                }
+              }
+            ]
+          },
+          "mint_ref_opt": {
+            "vec": [
+              {
+                "metadata": {
+                  "inner": "0xa"
+                }
+              }
+            ]
+          },
+          "transfer_ref_opt": {
+            "vec": [
+              {
+                "metadata": {
+                  "inner": "0xa"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xa",
+      "state_key_hash": "0x1db5441d8fa4229c5844f73fd66da4ad8176cb8793d8b3a7f6ca858722030043",
+      "data": {
+        "type": "0x1::fungible_asset::ConcurrentSupply",
+        "data": {
+          "current": {
+            "max_value": "340282366920938463463374607431768211455",
+            "value": "5834703567406740350910"
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xa",
+      "state_key_hash": "0x1db5441d8fa4229c5844f73fd66da4ad8176cb8793d8b3a7f6ca858722030043",
+      "data": {
+        "type": "0x1::fungible_asset::Metadata",
+        "data": {
+          "decimals": 8,
+          "icon_uri": "",
+          "name": "Aptos Coin",
+          "project_uri": "",
+          "symbol": "APT"
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xa",
+      "state_key_hash": "0x1db5441d8fa4229c5844f73fd66da4ad8176cb8793d8b3a7f6ca858722030043",
+      "data": {
+        "type": "0x1::object::ObjectCore",
+        "data": {
+          "allow_ungated_transfer": true,
+          "guid_creation_num": "1125899906842625",
+          "owner": "0x1",
+          "transfer_events": {
+            "counter": "0",
+            "guid": {
+              "id": {
+                "addr": "0xa",
+                "creation_num": "1125899906842624"
+              }
+            }
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xa",
+      "state_key_hash": "0x1db5441d8fa4229c5844f73fd66da4ad8176cb8793d8b3a7f6ca858722030043",
+      "data": {
+        "type": "0x1::primary_fungible_store::DeriveRefPod",
+        "data": {
+          "metadata_derive_ref": {
+            "self": "0xa"
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0x30a85bb803c0918f743464bad3e70dce0c37432f44e8fca93bfb679c9cf68461",
+      "state_key_hash": "0xad97acabf69bf1d5b711ddef597ed0f95918b5ffb65a383685471c94fa562bae",
+      "data": {
+        "type": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Thing",
+        "data": {
+          "value": "7"
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0x30a85bb803c0918f743464bad3e70dce0c37432f44e8fca93bfb679c9cf68461",
+      "state_key_hash": "0xe8eff7924c8ae62e4f1f37d7a0d0e675b8b4e1c5bb975e4d0eb9aeeabae67d05",
+      "data": {
+        "type": "0x1::object::ObjectCore",
+        "data": {
+          "allow_ungated_transfer": true,
+          "guid_creation_num": "1125899906842625",
+          "owner": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+          "transfer_events": {
+            "counter": "0",
+            "guid": {
+              "id": {
+                "addr": "0x30a85bb803c0918f743464bad3e70dce0c37432f44e8fca93bfb679c9cf68461",
+                "creation_num": "1125899906842624"
+              }
+            }
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0x95840ad0aaf396ca0255cda81e9d48cbf6e9ad85e37a169409d7d9b27d6b0be0",
+      "state_key_hash": "0x94542e6391420fe84482a02c94a6def096925ebc617440f4b18b0321e4ef8f17",
+      "data": {
+        "type": "0x1::fungible_asset::FungibleStore",
+        "data": {
+          "balance": "7433473200",
+          "frozen": false,
+          "metadata": {
+            "inner": "0xa"
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0x95840ad0aaf396ca0255cda81e9d48cbf6e9ad85e37a169409d7d9b27d6b0be0",
+      "state_key_hash": "0x94542e6391420fe84482a02c94a6def096925ebc617440f4b18b0321e4ef8f17",
+      "data": {
+        "type": "0x1::object::ObjectCore",
+        "data": {
+          "allow_ungated_transfer": false,
+          "guid_creation_num": "1125899906842625",
+          "owner": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+          "transfer_events": {
+            "counter": "0",
+            "guid": {
+              "id": {
+                "addr": "0x95840ad0aaf396ca0255cda81e9d48cbf6e9ad85e37a169409d7d9b27d6b0be0",
+                "creation_num": "1125899906842624"
+              }
+            }
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+      "state_key_hash": "0x6597f5dae62bf482146843e8d08b191bd0a8a80d4634753007fcfbd4143bb462",
+      "data": {
+        "bytecode": "0xa11ceb0b0a00000a0e01000c020c280334df020493031605a903f001079905d10508ea0a4006aa0b75109f0c670a860d330cb90dbe090df7160e118517041389170400000107011801280138013a00010800010607010001000808000009070000140700021707010000001f06000123020003270700000c0001000101070000000d0001000101070100000e0302000101040000000f0402000101040100001002030001010600000011020400010106010000120005000101080000001306070001010900000019090800010103001a080900010105001b0a0b000101080000001c0a0c000101080100001d0d0e000101090000001e0d0f0001010901000020101100010101002113030001000122141500010101012416170001010101251619010801010100261b030001010103291c1d00010101002a020300010101002b1f0300010101012c201001080101010005101f00010101002d210300010101022e23010100010101022f230101000101010230232401000101010031080300010101003203080001010102330328010001010102342928010001010100352a030001010100362c0300010101001603020001010100372d03000101010439131000010101053b29030106010101003c300300010101121817181a221b221c221a251b251c251f252022262e0106080301010108030001140106140107080301071401080402030b05010b0501030106080401060301060b05010b0501030107080401070301070b05010b0501030105030303050106080001060c02060c0a0201080701060807010c010802010b010109000208070c040108080a0a0205010a020108080102010b0101080201060b01010900030b05010b0501030b05010b0501030b05010b050103010b05010301060b0501090001060900010303010101020101010b050109000109000611121314151605010101010106020d0e03040f04060c060c0503010806030708000703070503060c03030207080007031a636f646567656e5f68617264656e696e675f3230323630393330055374617465056e6f6e63650576616c75650470656572057468696e67064f626a656374066f626a656374055468696e670643686f69636505456d707479064e756d62657219746573745f76617269616e742443686f69636524456d7074791a746573745f76617269616e742443686f696365244e756d626572117061636b2443686f69636524456d707479127061636b2443686f696365244e756d62657213756e7061636b2443686f69636524456d70747914756e7061636b2443686f696365244e756d62657211626f72726f772443686f6963652430243015626f72726f775f6d75742443686f69636524302430065265636f726405636f756e740663686f696365064f7074696f6e066f7074696f6e0b7061636b245265636f72640d756e7061636b245265636f72640f626f72726f77245265636f726424300f626f72726f77245265636f7264243113626f72726f775f6d7574245265636f7264243013626f72726f775f6d7574245265636f7264243107557064617465640573746174650b696e69745f6d6f64756c65136372656174655f6e616d65645f6f626a6563740e436f6e7374727563746f725265660f67656e65726174655f7369676e65721b6f626a6563745f66726f6d5f636f6e7374727563746f725f72656610636865636b5f636f6e7461696e65727306537472696e6706737472696e6704757466380a636865636b5f656e756d0c636865636b5f6f626a6563740e6f626a6563745f616464726573730d636865636b5f6f7074696f6e730769735f6e6f6e650769735f736f6d6506626f72726f770c636865636b5f7265636f7264067265636f7264046e6f6e6504736f6d650c636865636b5f7369676e65640e636865636b5f756e7369676e65640b74776f5f7369676e657273067369676e65720a616464726573735f6f66056576656e7404656d6974057772697465e05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b00000000000000000000000000000000000000000000000000000000000000010a021b1a636f646567656e5f68617264656e696e675f3230323630393330052000000000000000000000000000000000000000000000000000000000000000000a020807cea9f09f9982000a020504007f80ff0520e05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b14636f6d70696c6174696f6e5f6d65746164617461090003322e3003322e34126170746f733a3a6d657461646174615f7631340001075570646174656401040004057374617465010100057468696e670101000663686f696365010100067265636f7264010100000204020303030405050b010108020303020a000b0103140402021503160b05010b05010302020103030602030203030304050001000000030b005600020101000000030b005601020201000003025200020301000004030b005201020401000002030b005400020501000002030b005401020601000000030b004e00020701000006030b004f00020801000009040b000b011202020901000008030b001302020a0100000a030b001000020b0100000a030b001001020c0100000d030b000f00020d0100000d030b000f01020e01000100120d0b002b000c010a011002140a011003140b01100414020f0000001a140a00070011100c010e0111110c020e0206070000000000000012032d030b0006000000000000000006000000000000000007010e01380012002d00021301040001200b00041d0b0107021114210c000b00041a0b02401e00000000000000000703401c0200000000000000210c040b0404180b03070421041602064f0000000000000027064f0000000000000027090c04050f090c0005071501040000180e000c010a015601040f0b01010b0054015effffffffffffffff21040d02065100000000000000270b01560004160b005400065100000000000000270601000bbed9cb26ca271601040103030b0e0038012b0310051406070000000000000021040902064e0000000000000027180100010003050b002b001006140219010400262e0e003802042c0e01380304290e01380438050c030b0304270e02380304240e02380438060c040b0404210e023804380714060700000000000000210c050b05041f02064d0000000000000027090c05051c090c040513064c0000000000000027090c03050a064b00000000000000271d010400271c0e001000140607000000000000002104190e00100138030c010b0104160e001001380438050c020b0204140206500000000000000027090c020511090c01050a1e010000030506070000000000000038083809120202210104002b340b005bff2104310b015cffff210c060b06042e0b025dffffffff210c070b07042b0b035effffffffffffffff210c080b0804280b045fffffffffffffffffffffffffffffffff210c090b0904250b0560ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff210c0a0b0a04230206490000000000000027090c0a0520090c09051a090c080514090c07050e090c06050822010400262e0b0031ff21042b0b0148ffff210c060b0604280b0249ffffffff210c070b0704250b0306ffffffffffffffff210c080b0804230b0432ffffffffffffffffffffffffffffffff2104210b054affffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff21041f02064a0000000000000027064a0000000000000027064a0000000000000027090c080514090c07050e090c0605082301000003035effffffffffffffff52010224010401002f340b0111250a022104300a0011250a0222042c0b0011252a000c040a030a041002142404280a040f020c050a030b05150a040f040c060a020b06150b030b041003140b021204380a020b0401064600000000000000270b0001064800000000000000270b000106470000000000000027270104010031220b0011252a000c030a010a0310021424041e0a030f020c040a010b04150a030f030c040a020b04150b010b020b031004141204380a020b0301064600000000000000270200020100000001000203000003010001010100010100",
+        "abi": {
+          "address": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+          "name": "codegen_hardening_20260930",
+          "friends": [],
+          "exposed_functions": [
+            {
+              "name": "test_variant$Choice$Empty",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "&0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Choice"
+              ],
+              "return": [
+                "bool"
+              ]
+            },
+            {
+              "name": "test_variant$Choice$Number",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "&0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Choice"
+              ],
+              "return": [
+                "bool"
+              ]
+            },
+            {
+              "name": "pack$Choice$Empty",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [],
+              "return": [
+                "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Choice"
+              ]
+            },
+            {
+              "name": "pack$Choice$Number",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "i64"
+              ],
+              "return": [
+                "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Choice"
+              ]
+            },
+            {
+              "name": "unpack$Choice$Empty",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Choice"
+              ],
+              "return": []
+            },
+            {
+              "name": "unpack$Choice$Number",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Choice"
+              ],
+              "return": [
+                "i64"
+              ]
+            },
+            {
+              "name": "borrow$Choice$0$0",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "&0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Choice"
+              ],
+              "return": [
+                "&i64"
+              ]
+            },
+            {
+              "name": "borrow_mut$Choice$0$0",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "&mut 0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Choice"
+              ],
+              "return": [
+                "&mut i64"
+              ]
+            },
+            {
+              "name": "pack$Record",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "u64",
+                "0x1::option::Option<0x1::option::Option<u64>>"
+              ],
+              "return": [
+                "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Record"
+              ]
+            },
+            {
+              "name": "unpack$Record",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Record"
+              ],
+              "return": [
+                "u64",
+                "0x1::option::Option<0x1::option::Option<u64>>"
+              ]
+            },
+            {
+              "name": "borrow$Record$0",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "&0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Record"
+              ],
+              "return": [
+                "&u64"
+              ]
+            },
+            {
+              "name": "borrow$Record$1",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "&0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Record"
+              ],
+              "return": [
+                "&0x1::option::Option<0x1::option::Option<u64>>"
+              ]
+            },
+            {
+              "name": "borrow_mut$Record$0",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "&mut 0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Record"
+              ],
+              "return": [
+                "&mut u64"
+              ]
+            },
+            {
+              "name": "borrow_mut$Record$1",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "&mut 0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Record"
+              ],
+              "return": [
+                "&mut 0x1::option::Option<0x1::option::Option<u64>>"
+              ]
+            },
+            {
+              "name": "state",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": true,
+              "generic_type_params": [],
+              "params": [
+                "address"
+              ],
+              "return": [
+                "u64",
+                "u64",
+                "address"
+              ]
+            },
+            {
+              "name": "check_containers",
+              "visibility": "public",
+              "is_entry": true,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "bool",
+                "0x1::string::String",
+                "vector<vector<u8>>",
+                "address"
+              ],
+              "return": []
+            },
+            {
+              "name": "check_enum",
+              "visibility": "public",
+              "is_entry": true,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Choice"
+              ],
+              "return": []
+            },
+            {
+              "name": "check_object",
+              "visibility": "public",
+              "is_entry": true,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "0x1::object::Object<0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Thing>"
+              ],
+              "return": []
+            },
+            {
+              "name": "thing",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": true,
+              "generic_type_params": [],
+              "params": [
+                "address"
+              ],
+              "return": [
+                "0x1::object::Object<0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Thing>"
+              ]
+            },
+            {
+              "name": "check_options",
+              "visibility": "public",
+              "is_entry": true,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "0x1::option::Option<0x1::option::Option<u64>>",
+                "0x1::option::Option<0x1::option::Option<u64>>",
+                "0x1::option::Option<0x1::option::Option<u64>>"
+              ],
+              "return": []
+            },
+            {
+              "name": "check_record",
+              "visibility": "public",
+              "is_entry": true,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Record"
+              ],
+              "return": []
+            },
+            {
+              "name": "record",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": true,
+              "generic_type_params": [],
+              "params": [],
+              "return": [
+                "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Record"
+              ]
+            },
+            {
+              "name": "check_signed",
+              "visibility": "public",
+              "is_entry": true,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "i8",
+                "i16",
+                "i32",
+                "i64",
+                "i128",
+                "i256"
+              ],
+              "return": []
+            },
+            {
+              "name": "check_unsigned",
+              "visibility": "public",
+              "is_entry": true,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "u8",
+                "u16",
+                "u32",
+                "u64",
+                "u128",
+                "u256"
+              ],
+              "return": []
+            },
+            {
+              "name": "choice",
+              "visibility": "public",
+              "is_entry": false,
+              "is_view": true,
+              "generic_type_params": [],
+              "params": [],
+              "return": [
+                "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Choice"
+              ]
+            },
+            {
+              "name": "two_signers",
+              "visibility": "public",
+              "is_entry": true,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "&signer",
+                "&signer",
+                "address",
+                "u64"
+              ],
+              "return": []
+            },
+            {
+              "name": "write",
+              "visibility": "public",
+              "is_entry": true,
+              "is_view": false,
+              "generic_type_params": [],
+              "params": [
+                "&signer",
+                "u64",
+                "u64"
+              ],
+              "return": []
+            }
+          ],
+          "structs": [
+            {
+              "name": "State",
+              "is_native": false,
+              "is_event": false,
+              "is_enum": false,
+              "abilities": [
+                "key"
+              ],
+              "generic_type_params": [],
+              "fields": [
+                {
+                  "name": "nonce",
+                  "type": "u64"
+                },
+                {
+                  "name": "value",
+                  "type": "u64"
+                },
+                {
+                  "name": "peer",
+                  "type": "address"
+                },
+                {
+                  "name": "thing",
+                  "type": "0x1::object::Object<0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Thing>"
+                }
+              ],
+              "variants": []
+            },
+            {
+              "name": "Choice",
+              "is_native": false,
+              "is_event": false,
+              "is_enum": true,
+              "abilities": [
+                "copy",
+                "drop",
+                "store"
+              ],
+              "generic_type_params": [],
+              "fields": [],
+              "variants": [
+                {
+                  "name": "Empty",
+                  "fields": []
+                },
+                {
+                  "name": "Number",
+                  "fields": [
+                    {
+                      "name": "value",
+                      "type": "i64"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Record",
+              "is_native": false,
+              "is_event": false,
+              "is_enum": false,
+              "abilities": [
+                "copy",
+                "drop",
+                "store"
+              ],
+              "generic_type_params": [],
+              "fields": [
+                {
+                  "name": "count",
+                  "type": "u64"
+                },
+                {
+                  "name": "choice",
+                  "type": "0x1::option::Option<0x1::option::Option<u64>>"
+                }
+              ],
+              "variants": []
+            },
+            {
+              "name": "Thing",
+              "is_native": false,
+              "is_event": false,
+              "is_enum": false,
+              "abilities": [
+                "key"
+              ],
+              "generic_type_params": [],
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "u64"
+                }
+              ],
+              "variants": []
+            },
+            {
+              "name": "Updated",
+              "is_native": false,
+              "is_event": true,
+              "is_enum": false,
+              "abilities": [
+                "drop",
+                "store"
+              ],
+              "generic_type_params": [],
+              "fields": [
+                {
+                  "name": "nonce",
+                  "type": "u64"
+                },
+                {
+                  "name": "value",
+                  "type": "u64"
+                },
+                {
+                  "name": "peer",
+                  "type": "address"
+                }
+              ],
+              "variants": []
+            }
+          ]
+        }
+      },
+      "type": "write_module"
+    },
+    {
+      "address": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+      "state_key_hash": "0x542e7ad057a3aaf6dcdd1e3d4cf58cee6eacde06cff0b19b4c00a43e3656530c",
+      "data": {
+        "type": "0x1::code::PackageRegistry",
+        "data": {
+          "packages": [
+            {
+              "deps": [
+                {
+                  "account": "0x1",
+                  "package_name": "AptosFramework"
+                },
+                {
+                  "account": "0x1",
+                  "package_name": "AptosStdlib"
+                },
+                {
+                  "account": "0x1",
+                  "package_name": "MoveStdlib"
+                }
+              ],
+              "extension": {
+                "vec": []
+              },
+              "manifest": "0x1f8b08000000000002ff3d4fcd6e83300cbee7292aee831048029376d8652f51a1c9711c402d094a28dbe32f746d6ffeecefcfe715f002230dccc342a78f5381c1d248fe7b8268c9cf7e2cd84e31cdc11fd7bae4252f183b83b59152a234b0a72244c0ebdd83ff1297a425f44e482364eb101bd95a09aab3dad6d269d36b404524552f84036cb046a139ef2dc7ac39222cade473079c29959feb16d257cc257f42bc0c6c9cb72369dab635bd575586d3cd9418960a0ee6db154c7a8c1822959950b048fbfdc5aed539ce09250de8da69858deeb4954269e27923b9953540c1d2cdd8391e9a7fab25ec54b9678b87ff0b17ec0f548ad50e4f010000",
+              "modules": [
+                {
+                  "extension": {
+                    "vec": []
+                  },
+                  "name": "codegen_hardening_20260930",
+                  "source": "0x1f8b08000000000002ffcd57596fa446107ef7afe875a41144c4e2be7c68a528af8914274f2b0b31d07888077ad2341e5bd6fcf7adbe18c0ccd8fbb6231be8eeeaafbe3ae82a1a52f65b8c0a52e247dc6684e6c516a7a91e6f725ae2b66e1f33d776433bf16cf47681e0d7771875ac4cd3ae7e6c31bd9e4d320a7bd2f4ed1e6f2b0bdd8be161264476ac26ed20f497188e84f21d235d56d1bcc17b429f60c3fa3f5cb0e306313cb7013fe3965d5f0801a0d4170cfdb30126689377e809bfa237f49c6f7b9ca23ef4d1612c77cf728647722d690b29678df6586887314d515e9614779d8518874f15b51ba1ec4e01effaf5b62e34fedfb820b4140a0ab27bb55049c9ce82554231a82b48df32a5a2d8909aeb960eba513758ba9b41e3b66fd0ef42fa24f01fcd8ec1e49f7db3c6f4687fcded5768bf7c137e7b18bbe3df5d09fe907ca7809f720c200bb4aa6f51ddd62c6b44da1964df72a9954c2253e516ff6d3103fead544f28ba453afa05c540256b21ca652627258e85d697a7f3f6d2bc9e80cb9d99d43c8287dd98720572c5588d588c201af28c33468cd504c752f935f8354287854d8aaeccb1c185f6e0405bbbefabfd620f49a5192a8d15254d362297515ca98c9b921e28a8200cd9c2e8ab88c89ed66c1e0beb44604d9417fff7350455d39f78b51373b7684d2825fbec714bd6f9366b7a7623a4ef0c899ea62a31325249c5e6c84d79d761cabe188201ba93a0576264a1c81e498e5640a9b8cf1705755814f7e3a2487138219a9a193ab9552494b93a0612863f7fe848b6272a11ba77ee9460c310bfec208890c1b303e4e8f5339ed60e5a70268733d1eded5401b8cd5970f0c960a02fef01dcd90bf4f3855ac46846fc47229e8e5346476c82f66106141b5c3cc91c288d1cced5184e25b839219ce370f75c3890c5710b29c0e75d10a8e0c10d427321c2390fe56f4e1da3d50aadd5c009f9a85023cfe5a3528de01c8711d692aed858a9212801af7a9fb2a16f8f56f4d28a5e59d12b2b7a6545afade8cf59e106c1604418045e3018e1bb899f84919b0483254eecfb61e4fb76e4457612044ee80440dd5f481d61abe7db6eec7a6198b870d8c77ee8c19f17f9a11df99e1385b1eb387e700a42f8c771820876c789eb451ee84b02dff502d01e07b61d877194d8511c786e9824801f06a16ff37f2ff18328887ddb8e12c773dc24f492c41b6b3aef67d90575fc0d58aef1506a4903f5ee83757e595c5f0a0807bbaa3b016a98c035583a1db45a2ec90786c9e3739c966fbe614e90c25348fcb28024a6c748c7f55f1704f4038f5804eaa2cf3959b6094bddd9e89855b5fb1dfdc909a74becac1aab43ce58091da6a9eb8e64197f8a25146d96d7a27a54db1c88ae09d942f9c72fd00aca1e1adec35786bb143d635edb6fd4ad8f791eec3764a8244b51e7a0dcaf1c9033d35d7acfaad878b92c709e547652417ebb36f44be26de5dab8ac54f44ddd1e2c3d01ed89e346fc024700bce20fb014250b3900e438ced7e997c648f870ce3554b4cb86bca5aa7b5eb2514a5c89fe59789f5ba127456b3ccdb1e9d25246c7f6a782c79b6f439511d9838fe935392b3648aec3bc9248d3691f0e2df8eddd60ca9041e25807220eb0d11b451f2fa481338335e53fddc23fd778ff30e62b99f2cd86a9199e2492aa5272d0469f0014f552b73a3af3526488ca202e433a9e6f1be77d84ee2164c370cc26a3d3cd41a7cb7427eabef9b1f5e2cd7c4f76faad36a7798ed695403caf5425aea97316108707f591171d3ff1f427b1c84f3d9089688a601c2ebe03012dc5cfb10f0000",
+                  "source_map": "0x"
+                }
+              ],
+              "name": "codegen_hardening",
+              "source_digest": "F8BCAE6F4B7020EEDF03894D9E8A45344CD73EACF5B42C9F3D593078D6201440",
+              "upgrade_number": "0",
+              "upgrade_policy": {
+                "policy": 1
+              }
+            }
+          ]
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+      "state_key_hash": "0x5921b3b54f1c3c8b2b1ad9c28d2f7c0f646ad2f624586a3c650186b82f9e6be9",
+      "data": {
+        "type": "0x1::account::Account",
+        "data": {
+          "authentication_key": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+          "coin_register_events": {
+            "counter": "0",
+            "guid": {
+              "id": {
+                "addr": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+                "creation_num": "0"
+              }
+            }
+          },
+          "guid_creation_num": "2",
+          "key_rotation_events": {
+            "counter": "0",
+            "guid": {
+              "id": {
+                "addr": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+                "creation_num": "1"
+              }
+            }
+          },
+          "rotation_capability_offer": {
+            "for": {
+              "vec": []
+            }
+          },
+          "sequence_number": "82",
+          "signer_capability_offer": {
+            "for": {
+              "vec": []
+            }
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+      "state_key_hash": "0xae5f82195244d3f8c60094aadab2d687cc5704d7ef66ce134dee3f7c3eac24ea",
+      "data": {
+        "type": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::State",
+        "data": {
+          "nonce": "0",
+          "peer": "0x0",
+          "thing": {
+            "inner": "0x30a85bb803c0918f743464bad3e70dce0c37432f44e8fca93bfb679c9cf68461"
+          },
+          "value": "0"
+        }
+      },
+      "type": "write_resource"
+    }
+  ],
+  "sender": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+  "sequence_number": "81",
+  "max_gas_amount": "100000",
+  "gas_unit_price": "100",
+  "expiration_timestamp_secs": "1790761173",
+  "payload": {
+    "function": "0x1::code::publish_package_txn",
+    "type_arguments": [],
+    "arguments": [
+      "0x11636f646567656e5f68617264656e696e670100000000000000004046384243414536463442373032304545444630333839344439453841343533343443443733454143463542343243394633443539333037384436323031343430fb011f8b08000000000002ff3d4fcd6e83300cbee7292aee831048029376d8652f51a1c9711c402d094a28dbe32f746d6ffeecefcfe715f002230dccc342a78f5381c1d248fe7b8268c9cf7e2cd84e31cdc11fd7bae4252f183b83b59152a234b0a72244c0ebdd83ff1297a425f44e482364eb101bd95a09aab3dad6d269d36b404524552f84036cb046a139ef2dc7ac39222cade473079c29959feb16d257cc257f42bc0c6c9cb72369dab635bd575586d3cd9418960a0ee6db154c7a8c1822959950b048fbfdc5aed539ce09250de8da69858deeb4954269e27923b9953540c1d2cdd8391e9a7fab25ec54b9678b87ff0b17ec0f548ad50e4f010000011a636f646567656e5f68617264656e696e675f3230323630393330940a1f8b08000000000002ffcd57596fa446107ef7afe875a41144c4e2be7c68a528af8914274f2b0b31d07888077ad2341e5bd6fcf7adbe18c0ccd8fbb6231be8eeeaafbe3ae82a1a52f65b8c0a52e247dc6684e6c516a7a91e6f725ae2b66e1f33d776433bf16cf47681e0d7771875ac4cd3ae7e6c31bd9e4d320a7bd2f4ed1e6f2b0bdd8be161264476ac26ed20f497188e84f21d235d56d1bcc17b429f60c3fa3f5cb0e306313cb7013fe3965d5f0801a0d4170cfdb30126689377e809bfa237f49c6f7b9ca23ef4d1612c77cf728647722d690b29678df6586887314d515e9614779d8518874f15b51ba1ec4e01effaf5b62e34fedfb820b4140a0ab27bb55049c9ce82554231a82b48df32a5a2d8909aeb960eba513758ba9b41e3b66fd0ef42fa24f01fcd8ec1e49f7db3c6f4687fcded5768bf7c137e7b18bbe3df5d09fe907ca7809f720c200bb4aa6f51ddd62c6b44da1964df72a9954c2253e516ff6d3103fead544f28ba453afa05c540256b21ca652627258e85d697a7f3f6d2bc9e80cb9d99d43c8287dd98720572c5588d588c201af28c33468cd504c752f935f8354287854d8aaeccb1c185f6e0405bbbefabfd620f49a5192a8d15254d362297515ca98c9b921e28a8200cd9c2e8ab88c89ed66c1e0beb44604d9417fff7350455d39f78b51373b7684d2825fbec714bd6f9366b7a7623a4ef0c899ea62a31325249c5e6c84d79d761cabe188201ba93a0576264a1c81e498e5640a9b8cf1705755814f7e3a2487138219a9a193ab9552494b93a0612863f7fe848b6272a11ba77ee9460c310bfec208890c1b303e4e8f5339ed60e5a70268733d1eded5401b8cd5970f0c960a02fef01dcd90bf4f3855ac46846fc47229e8e5346476c82f66106141b5c3cc91c288d1cced5184e25b839219ce370f75c3890c5710b29c0e75d10a8e0c10d427321c2390fe56f4e1da3d50aadd5c009f9a85023cfe5a3528de01c8711d692aed858a9212801af7a9fb2a16f8f56f4d28a5e59d12b2b7a6545afade8cf59e106c1604418045e3018e1bb899f84919b0483254eecfb61e4fb76e4457612044ee80440dd5f481d61abe7db6eec7a6198b870d8c77ee8c19f17f9a11df99e1385b1eb387e700a42f8c771820876c789eb451ee84b02dff502d01e07b61d877194d8511c786e9824801f06a16ff37f2ff18328887ddb8e12c773dc24f492c41b6b3aef67d90575fc0d58aef1506a4903f5ee83757e595c5f0a0807bbaa3b016a98c035583a1db45a2ec90786c9e3739c966fbe614e90c25348fcb28024a6c748c7f55f1704f4038f5804eaa2cf3959b6094bddd9e89855b5fb1dfdc909a74becac1aab43ce58091da6a9eb8e64197f8a25146d96d7a27a54db1c88ae09d942f9c72fd00aca1e1adec35786bb143d635edb6fd4ad8f791eec3764a8244b51e7a0dcaf1c9033d35d7acfaad878b92c709e547652417ebb36f44be26de5dab8ac54f44ddd1e2c3d01ed89e346fc024700bce20fb014250b3900e438ced7e997c648f870ce3554b4cb86bca5aa7b5eb2514a5c89fe59789f5ba127456b3ccdb1e9d25246c7f6a782c79b6f439511d9838fe935392b3648aec3bc9248d3691f0e2df8eddd60ca9041e25807220eb0d11b451f2fa481338335e53fddc23fd778ff30e62b99f2cd86a9199e2492aa5272d0469f0014f552b73a3af3526488ca202e433a9e6f1be77d84ee2164c370cc26a3d3cd41a7cb7427eabef9b1f5e2cd7c4f76faad36a7798ed695403caf5425aea97316108707f591171d3ff1f427b1c84f3d9089688a601c2ebe03012dc5cfb10f000000000300000000000000000000000000000000000000000000000000000000000000010e4170746f734672616d65776f726b00000000000000000000000000000000000000000000000000000000000000010b4170746f735374646c696200000000000000000000000000000000000000000000000000000000000000010a4d6f76655374646c696200",
+      [
+        "0xa11ceb0b0a00000a0e01000c020c280334df020493031605a903f001079905d10508ea0a4006aa0b75109f0c670a860d330cb90dbe090df7160e118517041389170400000107011801280138013a00010800010607010001000808000009070000140700021707010000001f06000123020003270700000c0001000101070000000d0001000101070100000e0302000101040000000f0402000101040100001002030001010600000011020400010106010000120005000101080000001306070001010900000019090800010103001a080900010105001b0a0b000101080000001c0a0c000101080100001d0d0e000101090000001e0d0f0001010901000020101100010101002113030001000122141500010101012416170001010101251619010801010100261b030001010103291c1d00010101002a020300010101002b1f0300010101012c201001080101010005101f00010101002d210300010101022e23010100010101022f230101000101010230232401000101010031080300010101003203080001010102330328010001010102342928010001010100352a030001010100362c0300010101001603020001010100372d03000101010439131000010101053b29030106010101003c300300010101121817181a221b221c221a251b251c251f252022262e0106080301010108030001140106140107080301071401080402030b05010b0501030106080401060301060b05010b0501030107080401070301070b05010b0501030105030303050106080001060c02060c0a0201080701060807010c010802010b010109000208070c040108080a0a0205010a020108080102010b0101080201060b01010900030b05010b0501030b05010b0501030b05010b050103010b05010301060b0501090001060900010303010101020101010b050109000109000611121314151605010101010106020d0e03040f04060c060c0503010806030708000703070503060c03030207080007031a636f646567656e5f68617264656e696e675f3230323630393330055374617465056e6f6e63650576616c75650470656572057468696e67064f626a656374066f626a656374055468696e670643686f69636505456d707479064e756d62657219746573745f76617269616e742443686f69636524456d7074791a746573745f76617269616e742443686f696365244e756d626572117061636b2443686f69636524456d707479127061636b2443686f696365244e756d62657213756e7061636b2443686f69636524456d70747914756e7061636b2443686f696365244e756d62657211626f72726f772443686f6963652430243015626f72726f775f6d75742443686f69636524302430065265636f726405636f756e740663686f696365064f7074696f6e066f7074696f6e0b7061636b245265636f72640d756e7061636b245265636f72640f626f72726f77245265636f726424300f626f72726f77245265636f7264243113626f72726f775f6d7574245265636f7264243013626f72726f775f6d7574245265636f7264243107557064617465640573746174650b696e69745f6d6f64756c65136372656174655f6e616d65645f6f626a6563740e436f6e7374727563746f725265660f67656e65726174655f7369676e65721b6f626a6563745f66726f6d5f636f6e7374727563746f725f72656610636865636b5f636f6e7461696e65727306537472696e6706737472696e6704757466380a636865636b5f656e756d0c636865636b5f6f626a6563740e6f626a6563745f616464726573730d636865636b5f6f7074696f6e730769735f6e6f6e650769735f736f6d6506626f72726f770c636865636b5f7265636f7264067265636f7264046e6f6e6504736f6d650c636865636b5f7369676e65640e636865636b5f756e7369676e65640b74776f5f7369676e657273067369676e65720a616464726573735f6f66056576656e7404656d6974057772697465e05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b00000000000000000000000000000000000000000000000000000000000000010a021b1a636f646567656e5f68617264656e696e675f3230323630393330052000000000000000000000000000000000000000000000000000000000000000000a020807cea9f09f9982000a020504007f80ff0520e05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b14636f6d70696c6174696f6e5f6d65746164617461090003322e3003322e34126170746f733a3a6d657461646174615f7631340001075570646174656401040004057374617465010100057468696e670101000663686f696365010100067265636f7264010100000204020303030405050b010108020303020a000b0103140402021503160b05010b05010302020103030602030203030304050001000000030b005600020101000000030b005601020201000003025200020301000004030b005201020401000002030b005400020501000002030b005401020601000000030b004e00020701000006030b004f00020801000009040b000b011202020901000008030b001302020a0100000a030b001000020b0100000a030b001001020c0100000d030b000f00020d0100000d030b000f01020e01000100120d0b002b000c010a011002140a011003140b01100414020f0000001a140a00070011100c010e0111110c020e0206070000000000000012032d030b0006000000000000000006000000000000000007010e01380012002d00021301040001200b00041d0b0107021114210c000b00041a0b02401e00000000000000000703401c0200000000000000210c040b0404180b03070421041602064f0000000000000027064f0000000000000027090c04050f090c0005071501040000180e000c010a015601040f0b01010b0054015effffffffffffffff21040d02065100000000000000270b01560004160b005400065100000000000000270601000bbed9cb26ca271601040103030b0e0038012b0310051406070000000000000021040902064e0000000000000027180100010003050b002b001006140219010400262e0e003802042c0e01380304290e01380438050c030b0304270e02380304240e02380438060c040b0404210e023804380714060700000000000000210c050b05041f02064d0000000000000027090c05051c090c040513064c0000000000000027090c03050a064b00000000000000271d010400271c0e001000140607000000000000002104190e00100138030c010b0104160e001001380438050c020b0204140206500000000000000027090c020511090c01050a1e010000030506070000000000000038083809120202210104002b340b005bff2104310b015cffff210c060b06042e0b025dffffffff210c070b07042b0b035effffffffffffffff210c080b0804280b045fffffffffffffffffffffffffffffffff210c090b0904250b0560ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff210c0a0b0a04230206490000000000000027090c0a0520090c09051a090c080514090c07050e090c06050822010400262e0b0031ff21042b0b0148ffff210c060b0604280b0249ffffffff210c070b0704250b0306ffffffffffffffff210c080b0804230b0432ffffffffffffffffffffffffffffffff2104210b054affffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff21041f02064a0000000000000027064a0000000000000027064a0000000000000027090c080514090c07050e090c0605082301000003035effffffffffffffff52010224010401002f340b0111250a022104300a0011250a0222042c0b0011252a000c040a030a041002142404280a040f020c050a030b05150a040f040c060a020b06150b030b041003140b021204380a020b0401064600000000000000270b0001064800000000000000270b000106470000000000000027270104010031220b0011252a000c030a010a0310021424041e0a030f020c040a010b04150a030f030c040a020b04150b010b020b031004141204380a020b0301064600000000000000270200020100000001000203000003010001010100010100"
+      ]
+    ],
+    "type": "entry_function_payload"
+  },
+  "signature": {
+    "public_key": "0x2110858c17438e9f1d0ef6db48482746d9306a345fc192f4e01868d0b7dfaa2b",
+    "signature": "0x26328ea35b642593dac464d77781805af16294cf289a41eca167547c1f78bbd5557a53380561569e0c14a520f8165534dde1d8940314be2a0148d9b5bbef8308",
+    "type": "ed25519_signature"
+  },
+  "replay_protection_nonce": null,
+  "txn_limits_request": null,
+  "events": [
+    {
+      "guid": {
+        "creation_number": "0",
+        "account_address": "0x0"
+      },
+      "sequence_number": "0",
+      "type": "0x1::code::PublishPackage",
+      "data": {
+        "code_address": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+        "is_upgrade": false
+      }
+    },
+    {
+      "guid": {
+        "creation_number": "0",
+        "account_address": "0x0"
+      },
+      "sequence_number": "0",
+      "type": "0x1::transaction_fee::FeeStatement",
+      "data": {
+        "execution_gas_units": "351",
+        "io_gas_units": "911",
+        "storage_fee_octas": "4212000",
+        "storage_fee_refund_octas": "0",
+        "total_charge_gas_units": "43381"
+      }
+    }
+  ],
+  "timestamp": "1790761144017118",
+  "type": "user_transaction"
+}

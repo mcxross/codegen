@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="xyz.mcxross.codegen.aptos.AptosEdgePlanningTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-09-30T14:47:16.272Z" hostname="Mashates-MacBook-Pro.local" time="0.163">
+  <properties/>
+  <testcase name="enumVariantsMustBePresentUniqueAndSeparateFromStructFields()[jvm]" classname="xyz.mcxross.codegen.aptos.AptosEdgePlanningTest" time="0.097"/>
+  <testcase name="duplicateModulesAndRepeatedCursorsFailWithoutOutput()[jvm]" classname="xyz.mcxross.codegen.aptos.AptosEdgePlanningTest" time="0.019"/>
+  <testcase name="malformedAndExcessivelyNestedTypesAreRejectedBeforeDependencyReads()[jvm]" classname="xyz.mcxross.codegen.aptos.AptosEdgePlanningTest" time="0.003"/>
+  <testcase name="invalidSignerPlacementAndUnsupportedShapesProduceDiagnostics()[jvm]" classname="xyz.mcxross.codegen.aptos.AptosEdgePlanningTest" time="0.04"/>
+  <testcase name="networkModuleIdentityMustMatchEvenAtTheCorrectAddress()[jvm]" classname="xyz.mcxross.codegen.aptos.AptosEdgePlanningTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

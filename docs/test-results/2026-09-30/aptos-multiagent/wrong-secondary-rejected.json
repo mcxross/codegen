@@ -1,0 +1,4 @@
+{
+    "hash": "0xdafcdfe6f77bd8166b214358bac37dd32c3158b248a064e49cc139863c5d217c",
+    "error": "Failure(error=Api(message=Invalid transaction: Type: Validation Code: INVALID_AUTH_KEY, errorCode=vm_error, vmErrorCode=2, cause=ApiError(apiError=AptosApiError(message=Invalid transaction: Type: Validation Code: INVALID_AUTH_KEY, errorCode=vm_error, vmErrorCode=2))))"
+}

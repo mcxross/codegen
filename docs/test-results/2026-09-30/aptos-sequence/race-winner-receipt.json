@@ -1,0 +1,47 @@
+{
+    "version": "11500681888",
+    "hash": "0xe1eaa53955da5c209ee3cc08070306f8b6bf8d907011cd19251c5c151d8ad5a6",
+    "state_change_hash": "0x6d2055f8aec3d829795f185fd6eeb40de1c4963b035019aebb36e40602d53e0c",
+    "event_root_hash": "0x5e4f2faa982d5797df49a9997e434c41fcf0674a9bdcc3f2729dc196979bfe41",
+    "state_checkpoint_hash": null,
+    "gas_used": "42",
+    "success": true,
+    "vm_status": "Executed successfully",
+    "accumulator_root_hash": "0x9db7bcd4898cc16b76820fe49562313700d7fa5f414c18573578987ff7dee01a",
+    "sender": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+    "sequence_number": "91",
+    "max_gas_amount": "20000",
+    "gas_unit_price": "100",
+    "expiration_timestamp_secs": "1790761730",
+    "events": [
+        {
+            "guid": {
+                "creation_number": "0",
+                "account_address": "0x0"
+            },
+            "sequence_number": "0",
+            "type": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::Updated",
+            "data": {
+                "nonce": "2",
+                "peer": "0x8426eb82ff1abfe69bdc7b9e97caf32049459ac4940c35ca273c5b2450a5e149",
+                "value": "222"
+            }
+        },
+        {
+            "guid": {
+                "creation_number": "0",
+                "account_address": "0x0"
+            },
+            "sequence_number": "0",
+            "type": "0x1::transaction_fee::FeeStatement",
+            "data": {
+                "execution_gas_units": "31",
+                "io_gas_units": "11",
+                "storage_fee_octas": "0",
+                "storage_fee_refund_octas": "0",
+                "total_charge_gas_units": "42"
+            }
+        }
+    ],
+    "timestamp": "1790761611913696"
+}

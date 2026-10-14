@@ -1,0 +1,915 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "spot_engine",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_admin_apis",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_order_public_api",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_order_read_apis",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_order_restricted_api",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_withdrawal_callback"
+  ],
+  "exposed_functions": [
+    {
+      "name": "next_order_id",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>"
+      ],
+      "return": [
+        "0x5::order_book_types::OrderId"
+      ]
+    },
+    {
+      "name": "cancel_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "place_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "address",
+        "u64",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>",
+        "0x1::fungible_asset::FungibleAsset",
+        "0x1::fungible_asset::FungibleAsset",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_builder_code_registry::BuilderCode>"
+      ],
+      "return": []
+    },
+    {
+      "name": "cancel_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "&signer",
+        "0x5::order_book_types::OrderId"
+      ],
+      "return": []
+    },
+    {
+      "name": "cancel_bulk_order_at_price_level",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "&signer",
+        "u64",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_market",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::string::String",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64",
+        "u64",
+        "u64",
+        "bool",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>"
+      ]
+    },
+    {
+      "name": "escrow_store_address",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "bool"
+      ],
+      "return": [
+        "address"
+      ]
+    },
+    {
+      "name": "can_place_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "address",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_async_matching_enabled",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "deposit_for_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "0x5::order_book_types::OrderId",
+        "bool",
+        "u64",
+        "u64",
+        "0x1::fungible_asset::FungibleAsset"
+      ],
+      "return": []
+    },
+    {
+      "name": "deposit_partial_for_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "0x5::order_book_types::OrderId",
+        "bool",
+        "0x1::fungible_asset::FungibleAsset"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_max_proceeds_balance",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "bool",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ]
+    },
+    {
+      "name": "get_withholding_balance",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "bool",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ]
+    },
+    {
+      "name": "add_pending_cbs_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u128",
+        "u128",
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "u64",
+        "u64",
+        "bool",
+        "0x5::order_book_types::TimeInForce",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64",
+        "u64",
+        "u64",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_builder_code_registry::BuilderCode>"
+      ],
+      "return": []
+    },
+    {
+      "name": "can_make_spot_deposit",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "cancel_pending_cbs_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "complete_pending_cbs_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "decrease_market_lot_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "deposit_to_cbs_escrow",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "bool",
+        "u128",
+        "0x1::fungible_asset::FungibleAsset"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_bulk_withholding_balances",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "&vector<u64>",
+        "&vector<u64>",
+        "&vector<u64>"
+      ],
+      "return": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ]
+    },
+    {
+      "name": "get_existing_bulk_escrow",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "address"
+      ],
+      "return": [
+        "u64",
+        "u64"
+      ]
+    },
+    {
+      "name": "get_remaining_size_internal",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "u128",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "list_markets",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "vector<address>"
+      ]
+    },
+    {
+      "name": "migrate_market_to_v2",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "place_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "address",
+        "u64",
+        "u64",
+        "bool",
+        "0x5::order_book_types::TimeInForce",
+        "0x5::order_book_types::OrderId",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_builder_code_registry::BuilderCode>"
+      ],
+      "return": []
+    },
+    {
+      "name": "process_pending_requests",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_work_unit_utils::WorkUnit"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_allowlist_only",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>",
+        "vector<address>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_halted",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_market_open",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "store_can_make_spot_deposit_fn",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "|address,0x1::object::Object<0x1::fungible_asset::Metadata>,u64|bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "store_deposit_fn",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "|address,0x1::fungible_asset::FungibleAsset|"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "CanMakeSpotDepositFnStore",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "f",
+              "type": "|address,0x1::object::Object<0x1::fungible_asset::Metadata>,u64|bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ContinuedPendingOrder",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "name": "price",
+          "type": "u64"
+        },
+        {
+          "name": "orig_size",
+          "type": "u64"
+        },
+        {
+          "name": "is_bid",
+          "type": "bool"
+        },
+        {
+          "name": "time_in_force",
+          "type": "0x5::order_book_types::TimeInForce"
+        },
+        {
+          "name": "order_id",
+          "type": "0x5::order_book_types::OrderId"
+        },
+        {
+          "name": "remaining_size",
+          "type": "u64"
+        },
+        {
+          "name": "builder_code",
+          "type": "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_builder_code_registry::BuilderCode>"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "ContinuedPendingSpotOrder",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "price",
+              "type": "u64"
+            },
+            {
+              "name": "orig_size",
+              "type": "u64"
+            },
+            {
+              "name": "is_bid",
+              "type": "bool"
+            },
+            {
+              "name": "time_in_force",
+              "type": "0x5::order_book_types::TimeInForce"
+            },
+            {
+              "name": "order_id",
+              "type": "0x5::order_book_types::OrderId"
+            },
+            {
+              "name": "remaining_size",
+              "type": "u64"
+            },
+            {
+              "name": "builder_code",
+              "type": "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_builder_code_registry::BuilderCode>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DepositFnStore",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "f",
+              "type": "|address,0x1::fungible_asset::FungibleAsset|"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingOrder",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "name": "price",
+          "type": "u64"
+        },
+        {
+          "name": "orig_size",
+          "type": "u64"
+        },
+        {
+          "name": "is_bid",
+          "type": "bool"
+        },
+        {
+          "name": "time_in_force",
+          "type": "0x5::order_book_types::TimeInForce"
+        },
+        {
+          "name": "order_id",
+          "type": "0x1::option::Option<0x5::order_book_types::OrderId>"
+        },
+        {
+          "name": "builder_code",
+          "type": "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_builder_code_registry::BuilderCode>"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "PendingRequest",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Order",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_engine::PendingOrder"
+            }
+          ]
+        },
+        {
+          "name": "ContinuedOrder",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_engine::ContinuedPendingOrder"
+            }
+          ]
+        },
+        {
+          "name": "SpotOrder",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_engine::PendingSpotOrder"
+            }
+          ]
+        },
+        {
+          "name": "ContinuedSpotOrder",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_engine::ContinuedPendingSpotOrder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingRequestKey",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "time",
+          "type": "u64"
+        },
+        {
+          "name": "tie_breaker",
+          "type": "u128"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "PendingSpotOrder",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "price",
+              "type": "u64"
+            },
+            {
+              "name": "orig_size",
+              "type": "u64"
+            },
+            {
+              "name": "is_bid",
+              "type": "bool"
+            },
+            {
+              "name": "time_in_force",
+              "type": "0x5::order_book_types::TimeInForce"
+            },
+            {
+              "name": "order_id",
+              "type": "0x1::option::Option<0x5::order_book_types::OrderId>"
+            },
+            {
+              "name": "builder_code",
+              "type": "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_builder_code_registry::BuilderCode>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingSpotRequestKey",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "time",
+              "type": "u64"
+            },
+            {
+              "name": "tie_breaker",
+              "type": "u128"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SpotGlobalState",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "extend_ref",
+              "type": "0x1::object::ExtendRef"
+            },
+            {
+              "name": "market_refs",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>, 0x1::object::ExtendRef>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SpotMarketEngine",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "pending_requests",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_engine::PendingRequestKey, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_engine::PendingRequest>"
+            }
+          ]
+        },
+        {
+          "name": "V2",
+          "fields": [
+            {
+              "name": "pending_queue",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_engine::PendingSpotRequestKey, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_engine::PendingRequest>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SpotMarketRegistrationEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_market::SpotMarket>"
+            },
+            {
+              "name": "name",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "base_asset",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "quote_asset",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "base_decimals",
+              "type": "u8"
+            },
+            {
+              "name": "quote_decimals",
+              "type": "u8"
+            },
+            {
+              "name": "tick_size",
+              "type": "u64"
+            },
+            {
+              "name": "lot_size",
+              "type": "u64"
+            },
+            {
+              "name": "min_size",
+              "type": "u64"
+            },
+            {
+              "name": "min_price",
+              "type": "u64"
+            },
+            {
+              "name": "max_price",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

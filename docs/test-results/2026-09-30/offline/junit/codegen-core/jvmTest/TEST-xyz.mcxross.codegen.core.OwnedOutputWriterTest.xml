@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="xyz.mcxross.codegen.core.OwnedOutputWriterTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-09-30T09:51:48.728Z" hostname="Mashates-MacBook-Pro.local" time="0.041">
+  <properties/>
+  <testcase name="staleSymlinksAndManifestTraversalCannotModifyOutsideFiles()[jvm]" classname="xyz.mcxross.codegen.core.OwnedOutputWriterTest" time="0.02"/>
+  <testcase name="failureDuringLaterTargetRestoresEveryEarlierTarget()[jvm]" classname="xyz.mcxross.codegen.core.OwnedOutputWriterTest" time="0.011"/>
+  <testcase name="removesOnlyPreviouslyOwnedStaleFiles()[jvm]" classname="xyz.mcxross.codegen.core.OwnedOutputWriterTest" time="0.006"/>
+  <testcase name="laterConflictIsDetectedBeforeAnyTargetChanges()[jvm]" classname="xyz.mcxross.codegen.core.OwnedOutputWriterTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

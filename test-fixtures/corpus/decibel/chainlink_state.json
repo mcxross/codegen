@@ -1,0 +1,334 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "chainlink_state",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine"
+  ],
+  "exposed_functions": [
+    {
+      "name": "get_oracle_market_status",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<u8>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus"
+      ]
+    },
+    {
+      "name": "assert_initialized",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": []
+    },
+    {
+      "name": "convert_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<u8>",
+        "u8",
+        "i8",
+        "u8"
+      ],
+      "return": [
+        "u64",
+        "u32"
+      ]
+    },
+    {
+      "name": "feed_id_exists",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&vector<u8>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "get_converted_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<u8>",
+        "i8",
+        "u8"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_latest_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<u8>"
+      ],
+      "return": [
+        "u256",
+        "u32"
+      ]
+    },
+    {
+      "name": "is_scheduled_extended_feed_id",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&vector<u8>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_scheduled_feed_id",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&vector<u8>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_scheduled_or_extended_scheduled_feed_id",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&vector<u8>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "store_price_data",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<u8>"
+      ],
+      "return": []
+    },
+    {
+      "name": "store_price_data_v11",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<u8>"
+      ],
+      "return": []
+    },
+    {
+      "name": "store_price_data_v3",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<u8>"
+      ],
+      "return": []
+    },
+    {
+      "name": "store_price_data_v8",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<u8>"
+      ],
+      "return": []
+    },
+    {
+      "name": "verify_and_store_multiple_prices",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "vector<vector<u8>>"
+      ],
+      "return": []
+    },
+    {
+      "name": "verify_and_store_multiple_prices_helper",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "vector<vector<u8>>"
+      ],
+      "return": []
+    },
+    {
+      "name": "verify_and_store_single_price",
+      "visibility": "friend",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "vector<u8>"
+      ],
+      "return": []
+    },
+    {
+      "name": "verify_report",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "vector<u8>"
+      ],
+      "return": [
+        "vector<u8>"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "PriceData",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "price",
+              "type": "u256"
+            },
+            {
+              "name": "timestamp",
+              "type": "u32"
+            }
+          ]
+        },
+        {
+          "name": "ScheduledV1",
+          "fields": [
+            {
+              "name": "price",
+              "type": "u256"
+            },
+            {
+              "name": "timestamp",
+              "type": "u32"
+            },
+            {
+              "name": "market_status",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus"
+            }
+          ]
+        },
+        {
+          "name": "ScheduledExtendedV1",
+          "fields": [
+            {
+              "name": "price",
+              "type": "u256"
+            },
+            {
+              "name": "timestamp",
+              "type": "u32"
+            },
+            {
+              "name": "market_status",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus"
+            },
+            {
+              "name": "last_seen_timestamp_ns",
+              "type": "u64"
+            },
+            {
+              "name": "bid",
+              "type": "u256"
+            },
+            {
+              "name": "bid_volume",
+              "type": "u256"
+            },
+            {
+              "name": "ask",
+              "type": "u256"
+            },
+            {
+              "name": "ask_volume",
+              "type": "u256"
+            },
+            {
+              "name": "last_traded_price",
+              "type": "u256"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PriceStore",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "feeds",
+              "type": "0x1::table::Table<vector<u8>, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::chainlink_state::PriceData>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

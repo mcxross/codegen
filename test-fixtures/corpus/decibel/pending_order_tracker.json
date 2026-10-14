@@ -1,0 +1,1172 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "pending_order_tracker",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_tp_sl",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_margin",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::accounts_collateral",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::clearinghouse_perp",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::admin_apis",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::public_read_api"
+  ],
+  "exposed_functions": [
+    {
+      "name": "initialize",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "validate_bulk_order_placement",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&vector<u64>",
+        "&vector<u64>",
+        "&vector<u64>",
+        "&vector<u64>",
+        "u64",
+        "bool",
+        "u8",
+        "u64"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "add_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "&vector<u64>",
+        "&vector<u64>",
+        "&vector<u64>",
+        "&vector<u64>",
+        "u64",
+        "bool",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_non_reduce_only_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x5::order_book_types::OrderId",
+        "u64",
+        "u64",
+        "bool",
+        "u64",
+        "bool",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_order_based_tp_sl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "add_reduce_only_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x5::order_book_types::OrderId",
+        "u64",
+        "bool",
+        "u64",
+        "bool"
+      ],
+      "return": [
+        "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine_types::SingleOrderAction>"
+      ]
+    },
+    {
+      "name": "add_tp_sl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x5::order_book_types::OrderId",
+        "u64",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "bool",
+        "u64",
+        "bool",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "bulk_order_using_margin",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "cancel_all_tp_sl_for_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "address",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "cancel_tp_sl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x5::order_book_types::OrderId",
+        "bool"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSlKey>"
+      ]
+    },
+    {
+      "name": "decrease_reduce_only_order_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x5::order_book_types::OrderId",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "enable_order_id_tracking",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_all_tp_sls_for_event",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::FullSizedTpSlForEvent>",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::FullSizedTpSlForEvent>",
+        "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::FixedSizedTpSlForEvent>",
+        "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::FixedSizedTpSlForEvent>"
+      ]
+    },
+    {
+      "name": "get_bulk_order_pending_sizes",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64",
+        "u64"
+      ]
+    },
+    {
+      "name": "get_fixed_sized_tp_sl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "u64",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>",
+        "bool"
+      ],
+      "return": [
+        "0x1::option::Option<0x5::order_book_types::OrderId>"
+      ]
+    },
+    {
+      "name": "get_fixed_sized_tp_sl_for_key",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "u64",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>",
+        "bool"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSlInfo>"
+      ]
+    },
+    {
+      "name": "get_fixed_sized_tp_sl_for_order_id",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "0x5::order_book_types::OrderId",
+        "bool"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSlInfo>"
+      ]
+    },
+    {
+      "name": "get_fixed_sized_tp_sl_orders",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "bool"
+      ],
+      "return": [
+        "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSlInfo>"
+      ]
+    },
+    {
+      "name": "get_full_sized_tp_sl_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "bool"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSlInfo>"
+      ]
+    },
+    {
+      "name": "get_next_tracked_order_using_margin",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::TrackedOrderInfo>"
+      ]
+    },
+    {
+      "name": "get_pending_order_margin",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_pending_order_margin_for_market",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_reduce_only_orders",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "vector<0x5::order_book_types::OrderId>"
+      ]
+    },
+    {
+      "name": "get_tracked_order_ids_with_sizes",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "vector<0x5::order_book_types::OrderId>",
+        "vector<u64>"
+      ]
+    },
+    {
+      "name": "get_tracked_order_info_market",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::TrackedOrderInfo"
+      ],
+      "return": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ]
+    },
+    {
+      "name": "get_tracked_order_info_order_id",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::TrackedOrderInfo"
+      ],
+      "return": [
+        "0x5::order_book_types::OrderId"
+      ]
+    },
+    {
+      "name": "get_tracked_order_info_size",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::TrackedOrderInfo"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "has_any_pending_orders",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "increase_tp_sl_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::builder_code_registry::BuilderCode>",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "initialize_account_summary",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "is_bulk_order",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::TrackedOrderInfo"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_order_id_tracking_enabled",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "remove_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "u64",
+        "bool",
+        "u64",
+        "bool",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_fixed_sized_tp_sl_for_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x5::order_book_types::OrderId",
+        "bool"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSlKey>"
+      ]
+    },
+    {
+      "name": "remove_full_sized_tp_sl_for_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x5::order_book_types::OrderId",
+        "bool"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSlKey>"
+      ]
+    },
+    {
+      "name": "remove_order_based_tp_sl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "remove_pending_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x5::order_book_types::OrderId",
+        "u64",
+        "u64",
+        "bool",
+        "bool",
+        "u64",
+        "bool",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_position",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "bool",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "validate_non_reduce_only_order_placement",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "u64",
+        "bool",
+        "u64",
+        "bool",
+        "u8",
+        "u64"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "validate_order_based_tp_sl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "bool"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "validate_reduce_only_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "u64",
+        "bool"
+      ],
+      "return": [
+        "0x1::option::Option<0x1::string::String>"
+      ]
+    },
+    {
+      "name": "validate_tp_sl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "bool",
+        "u64",
+        "bool"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "view_account_summary",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::AccountSummaryView"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "AccountSummary",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "markets",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingMarketState>"
+            },
+            {
+              "name": "is_order_id_tracking_enabled",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AccountSummaryView",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "markets",
+              "type": "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingMarketStateView>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FixedSizedTpSlForEvent",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "order_id",
+              "type": "u128"
+            },
+            {
+              "name": "trigger_price",
+              "type": "u64"
+            },
+            {
+              "name": "limit_price",
+              "type": "0x1::option::Option<u64>"
+            },
+            {
+              "name": "size",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FullSizedTpSlForEvent",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "order_id",
+              "type": "u128"
+            },
+            {
+              "name": "trigger_price",
+              "type": "u64"
+            },
+            {
+              "name": "limit_price",
+              "type": "0x1::option::Option<u64>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GlobalSummary",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "summary",
+              "type": "0x1::table::Table<address, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::AccountSummary>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingMarketState",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "pending_margin",
+              "type": "u64"
+            },
+            {
+              "name": "pending_single_longs",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingOrderSummary"
+            },
+            {
+              "name": "pending_single_shorts",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingOrderSummary"
+            },
+            {
+              "name": "pending_bulk_longs",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingOrderSummary"
+            },
+            {
+              "name": "pending_bulk_shorts",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingOrderSummary"
+            },
+            {
+              "name": "reduce_only_orders",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::ReduceOnlyOrders"
+            },
+            {
+              "name": "tp_reqs",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSLs"
+            },
+            {
+              "name": "sl_reqs",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSLs"
+            },
+            {
+              "name": "pending_order_ids",
+              "type": "0x1::option::Option<0x1::big_ordered_map::BigOrderedMap<0x5::order_book_types::OrderId, u64>>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingMarketStateView",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "name",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "pending_margin",
+              "type": "u64"
+            },
+            {
+              "name": "pending_single_longs",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingOrderSummary"
+            },
+            {
+              "name": "pending_single_shorts",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingOrderSummary"
+            },
+            {
+              "name": "pending_bulk_longs",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingOrderSummary"
+            },
+            {
+              "name": "pending_bulk_shorts",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingOrderSummary"
+            },
+            {
+              "name": "reduce_only_orders",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::ReduceOnlyOrders"
+            },
+            {
+              "name": "tp_reqs",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSLs"
+            },
+            {
+              "name": "sl_reqs",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSLs"
+            },
+            {
+              "name": "order_id_tracking_enabled",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingOrderSummary",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "price_size_sum",
+              "type": "u128"
+            },
+            {
+              "name": "size_sum",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingTpSLs",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "full_sized",
+              "type": "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSlKey>"
+            },
+            {
+              "name": "fixed_sized",
+              "type": "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::PendingTpSlKey>"
+            },
+            {
+              "name": "pending_order_based_tp_sl_count",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingTpSlInfo",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "order_id",
+              "type": "0x5::order_book_types::OrderId"
+            },
+            {
+              "name": "trigger_price",
+              "type": "u64"
+            },
+            {
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "name": "limit_price",
+              "type": "0x1::option::Option<u64>"
+            },
+            {
+              "name": "size",
+              "type": "0x1::option::Option<u64>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingTpSlKey",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "price_index",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_tp_sl_tracker::PriceIndexKey"
+            },
+            {
+              "name": "order_id",
+              "type": "0x5::order_book_types::OrderId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ReduceOnlyOrderInfo",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "order_id",
+              "type": "0x5::order_book_types::OrderId"
+            },
+            {
+              "name": "size",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ReduceOnlyOrders",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "total_size",
+              "type": "u64"
+            },
+            {
+              "name": "orders",
+              "type": "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_tracker::ReduceOnlyOrderInfo>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TrackedOrderInfo",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "order_id",
+              "type": "0x5::order_book_types::OrderId"
+            },
+            {
+              "name": "size",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "name": "BulkV1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

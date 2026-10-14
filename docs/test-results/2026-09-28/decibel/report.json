@@ -1,0 +1,29 @@
+{
+  "chain": "aptos-testnet",
+  "package": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "sender": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+  "status": "PASS",
+  "submissionAttempted": true,
+  "cliVersion": "aptos 9.6.0",
+  "metadata": "0x5428acf5c112826d0c74ae1cd2de9030f53d1d01235e6c2621d967bf914ee1c8",
+  "balanceBefore": 21000000,
+  "payloadSha256": "3dc792706b3ea9258a0981b06b4b26298e70c27b7f7a11b8a1441dc2f848005b",
+  "scenarios": {
+    "positive": "PASS",
+    "zero": "PASS",
+    "excess": "PASS",
+    "missing": "PASS",
+    "truncated": "PASS",
+    "trailing": "PASS",
+    "generic-arity": "PASS",
+    "cooldown": "PASS"
+  },
+  "transactionHash": "0x8f1d3619716c446451326d895e6a7b1d2f46dcd1b529f71ba56866e100f35d51",
+  "version": 11458874815,
+  "previousVerificationErrors": [
+    "Generated view allowance delta differs"
+  ],
+  "cooldownVmStatus": "Move abort in 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::usdc: E_MINT_ACCOUNT_LIMIT_EXCEEDED(0x5): ",
+  "mintedAmount": 1000000,
+  "gasOctas": 13100
+}

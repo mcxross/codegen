@@ -1,0 +1,372 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { functions(first: 50, after: $after) { nodes { \\n        name visibility isEntry typeParameters { constraints }\\n        parameters { signature } return { signature }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24\",\"after\":null,\"module\":\"balances\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+                    "module": {
+                        "functions": {
+                            "nodes": [
+                                {
+                                    "name": "add_balances",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "add_base",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "add_deep",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "add_quote",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "base",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "deep",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "empty",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "mul",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "new",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "non_zero_value",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "quote",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "reset",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "InJlc2V0Ig=="
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

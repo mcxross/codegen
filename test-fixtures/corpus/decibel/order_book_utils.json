@@ -1,0 +1,37 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "order_book_utils",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::bulk_order_book",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::dead_mans_switch_tracker",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pre_cancellation_tracker",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::pending_order_book_index",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::single_order_book"
+  ],
+  "exposed_functions": [
+    {
+      "name": "new_default_big_ordered_map",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "store"
+          ]
+        },
+        {
+          "constraints": [
+            "store"
+          ]
+        }
+      ],
+      "params": [],
+      "return": [
+        "0x1::big_ordered_map::BigOrderedMap<T0, T1>"
+      ]
+    }
+  ],
+  "structs": []
+}

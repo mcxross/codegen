@@ -1,0 +1,392 @@
+{
+  "address": "0x5",
+  "name": "order_book_types",
+  "friends": [
+    "0x5::bulk_order_types",
+    "0x5::single_order_types"
+  ],
+  "exposed_functions": [
+    {
+      "name": "bulk_order_type",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x5::order_book_types::OrderType"
+      ]
+    },
+    {
+      "name": "get_order_id_value",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0x5::order_book_types::OrderId"
+      ],
+      "return": [
+        "u128"
+      ]
+    },
+    {
+      "name": "get_trigger_condition_indices",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0x5::order_book_types::TriggerCondition"
+      ],
+      "return": [
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>"
+      ]
+    },
+    {
+      "name": "good_till_cancelled",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x5::order_book_types::TimeInForce"
+      ]
+    },
+    {
+      "name": "immediate_or_cancel",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x5::order_book_types::TimeInForce"
+      ]
+    },
+    {
+      "name": "into_decreasing_idx_type",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0x5::order_book_types::IncreasingIdx"
+      ],
+      "return": [
+        "0x5::order_book_types::DecreasingIdx"
+      ]
+    },
+    {
+      "name": "is_bulk_order_type",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0x5::order_book_types::OrderType"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_single_order_type",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0x5::order_book_types::OrderType"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "new_account_client_order_id",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::string::String"
+      ],
+      "return": [
+        "0x5::order_book_types::AccountClientOrderId"
+      ]
+    },
+    {
+      "name": "new_order_id_type",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u128"
+      ],
+      "return": [
+        "0x5::order_book_types::OrderId"
+      ]
+    },
+    {
+      "name": "new_time_based_trigger_condition",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64"
+      ],
+      "return": [
+        "0x5::order_book_types::TriggerCondition"
+      ]
+    },
+    {
+      "name": "next_increasing_idx_type",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x5::order_book_types::IncreasingIdx"
+      ]
+    },
+    {
+      "name": "post_only",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x5::order_book_types::TimeInForce"
+      ]
+    },
+    {
+      "name": "price_move_down_condition",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64"
+      ],
+      "return": [
+        "0x5::order_book_types::TriggerCondition"
+      ]
+    },
+    {
+      "name": "price_move_up_condition",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64"
+      ],
+      "return": [
+        "0x5::order_book_types::TriggerCondition"
+      ]
+    },
+    {
+      "name": "single_order_type",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x5::order_book_types::OrderType"
+      ]
+    },
+    {
+      "name": "time_in_force_from_index",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u8"
+      ],
+      "return": [
+        "0x5::order_book_types::TimeInForce"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "AccountClientOrderId",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "name": "client_order_id",
+          "type": "0x1::string::String"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "DecreasingIdx",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "idx",
+          "type": "u128"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "IncreasingIdx",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "idx",
+          "type": "u128"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "OrderId",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "order_id",
+          "type": "u128"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "OrderType",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "type",
+          "type": "u16"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "TimeInForce",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "GTC",
+          "fields": []
+        },
+        {
+          "name": "POST_ONLY",
+          "fields": []
+        },
+        {
+          "name": "IOC",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "TriggerCondition",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "PriceMoveAbove",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "name": "PriceMoveBelow",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "name": "TimeBased",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

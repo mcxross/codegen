@@ -1,0 +1,8 @@
+{
+  "url": "https://api.testnet.aptoslabs.com/v1/accounts/0x7e783b349d3e89cf5931af376ebeadbfab855b3fa239b7ada8f5a92fbea6b387/module/price_identifier",
+  "headers": {
+    "x-aptos-chain-id": "2",
+    "x-aptos-ledger-version": "11493903987",
+    "x-aptos-ledger-timestampusec": "1790731831800919"
+  }
+}

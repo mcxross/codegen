@@ -1,0 +1,132 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "vault_api",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_read_api"
+  ],
+  "exposed_functions": [
+    {
+      "name": "distribute_fees",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": []
+    },
+    {
+      "name": "process_pending_requests",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u32"
+      ],
+      "return": []
+    },
+    {
+      "name": "activate_vault",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": []
+    },
+    {
+      "name": "contribute_funds",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address",
+        "0x1::fungible_asset::FungibleAsset"
+      ],
+      "return": []
+    },
+    {
+      "name": "create_vault",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::dex_accounts::Subaccount>",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "0x1::string::String",
+        "0x1::string::String",
+        "vector<0x1::string::String>",
+        "0x1::string::String",
+        "0x1::string::String",
+        "0x1::string::String",
+        "u64",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ]
+    },
+    {
+      "name": "contribute_from_dex",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::account_management_apis::TransferCapability"
+      ],
+      "return": []
+    },
+    {
+      "name": "create_and_fund_vault",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::dex_accounts::Subaccount>",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "0x1::string::String",
+        "0x1::string::String",
+        "vector<0x1::string::String>",
+        "0x1::string::String",
+        "0x1::string::String",
+        "0x1::string::String",
+        "u64",
+        "u64",
+        "u64",
+        "u64",
+        "bool",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_max_synchronous_redemption",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": [
+        "u64"
+      ]
+    }
+  ],
+  "structs": []
+}

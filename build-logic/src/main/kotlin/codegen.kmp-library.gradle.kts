@@ -8,7 +8,14 @@ plugins {
 }
 
 group = "xyz.mcxross.codegen"
-version = extensions.getByType(VersionCatalogsExtension::class.java).named("libs").findVersion("codegen").get().requiredVersion
+
+version =
+  extensions
+    .getByType(VersionCatalogsExtension::class.java)
+    .named("libs")
+    .findVersion("codegen")
+    .get()
+    .requiredVersion
 
 kotlin {
   explicitApi()

@@ -1,0 +1,32 @@
+{
+  "chain": "sui-testnet",
+  "packageId": "0x0b9027e4acbee600191d76daa80839e8aa14a77599b9b292ccd611b30364079f",
+  "status": "PASS",
+  "submissionAttempted": true,
+  "sender": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+  "payloadSha256": {
+    "positive": "968dc0822a4a19faf71687485f2e45c7e8a42b69b29f620dccd1b0a2fec31426",
+    "nested-index": "707ef3b62a7ddba4f4a34a1fbd2585243ea7aedffae2e35edc809bc2456d4206",
+    "ambiguous-result": "2776516bebf68ad050c6e8a0a60e48599b40298eb0721b0e433b4958008306a1",
+    "use-after-move": "8ab73508aea0d56e3bd69f90f376e498ff097e53fdcc822558346dcee6f902e7",
+    "unused-ticket": "453cb492e67707a451e882647cb41427cda1b96cbec16e97309d19259ea93bf1",
+    "forward-reference": "996dbfaba99fa15214ccb99bca2ed57dcdd2c9fde45a2566e1a560f73b71d125",
+    "wrong-type": "6d3d9161b7f80b9a00c869ea7db044aceb86614804f6a77cf7405eb8b788a0ea",
+    "assertion": "e8a1fa2304fc4baf67b0135b50b07a9ea7aba6290adf6a634dbab511f9c68bef",
+    "overflow": "95b9b19069cb7704c931189b0b6d931349f3880da5a7ad2033be079b66c27ae3"
+  },
+  "scenarios": {
+    "positive": "PASS",
+    "nested-index": "PASS",
+    "ambiguous-result": "PASS",
+    "use-after-move": "PASS",
+    "unused-ticket": "PASS",
+    "forward-reference": "PASS",
+    "wrong-type": "PASS",
+    "assertion": "PASS",
+    "overflow": "PASS"
+  },
+  "digest": "3uaVDXBwAggMWSq5YUpb9KDAVoKBvCurjEdSWE34r8rn",
+  "checkpoint": "389414789",
+  "netGasMist": 1009880
+}

@@ -1,0 +1,45 @@
+Calculating task graph as no cached configuration is available for tasks: :codegen-core:compileTestKotlinJvm
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+
+> Configure project :codegen-aptos
+w: ⚠️ Deprecated Gradle Version
+The used Gradle version (Gradle 8.13) is deprecated and will not be supported in future Kotlin Gradle Plugin releases.
+The minimum supported Gradle version will become Gradle 8.14.4 in Kotlin 2.5.0.
+
+This warning can be suppressed in 'gradle.properties':
+    kotlin.suppressGradlePluginWarnings=DeprecatedGradleVersionWarning
+Solution: Please update the Gradle version to at least Gradle 8.14.4.
+
+w: ⚠️ Native task 'macosX64Test' is disabled
+Task 'macosX64Test' for target 'macos_x64' cannot run on the current host (macos_arm64).
+Reason: tests can only run on macos_x64
+Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
+
+
+> Task :codegen-core:jvmProcessResources NO-SOURCE
+> Task :codegen-core:generateCodegenVersion UP-TO-DATE
+> Task :codegen-core:processJvmMainResources SKIPPED
+> Task :codegen-core:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-core:compileKotlinJvm
+> Task :codegen-core:compileJvmMainJava NO-SOURCE
+> Task :codegen-core:jvmMainClasses
+> Task :codegen-core:jvmJar
+> Task :codegen-core:compileTestKotlinJvm UP-TO-DATE
+
+[Incubating] Problems report is available at: file:///Users/eieiron/dev/codegen/build/mutation-check/workspace/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1s
+14 actionable tasks: 3 executed, 11 up-to-date
+Configuration cache entry stored.

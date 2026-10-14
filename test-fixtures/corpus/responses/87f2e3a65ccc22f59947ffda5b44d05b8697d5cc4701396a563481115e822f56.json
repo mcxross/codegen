@@ -1,0 +1,397 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { functions(first: 50, after: $after) { nodes { \\n        name visibility isEntry typeParameters { constraints }\\n        parameters { signature } return { signature }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24\",\"after\":null,\"module\":\"history\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+                    "module": {
+                        "functions": {
+                            "nodes": [
+                                {
+                                    "name": "add_total_fees_collected",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "history",
+                                                        "type": "History",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "add_volume",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "history",
+                                                        "type": "History",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "balance_to_burn",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "history",
+                                                        "type": "History",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "calculate_rebate_amount",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "history",
+                                                        "type": "History",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balances",
+                                                        "type": "Balances",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "empty",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "trade_params",
+                                                        "type": "TradeParams",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "history",
+                                                        "type": "History",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "historic_maker_fee",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "history",
+                                                        "type": "History",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "reset_balance_to_burn",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "history",
+                                                        "type": "History",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "reset_volumes",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "history",
+                                                        "type": "History",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "trade_params",
+                                                        "type": "TradeParams",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "update",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "history",
+                                                        "type": "History",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "trade_params",
+                                                        "type": "TradeParams",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "object",
+                                                        "type": "ID",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "update_historic_median",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "history",
+                                                        "type": "History",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "InVwZGF0ZV9oaXN0b3JpY19tZWRpYW4i"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

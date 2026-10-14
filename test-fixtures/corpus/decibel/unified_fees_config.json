@@ -1,0 +1,415 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "unified_fees_config",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "compute_fee_from_basis_points",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u128",
+        "u64"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_maker_fee_bps_for_volume",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::TradingVolumeBucketType",
+        "u128"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_taker_fee_bps_for_volume",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::TradingVolumeBucketType",
+        "u128"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_tier_for_volume",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u128"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_tier_maker_fees",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::TradingVolumeBucketType"
+      ],
+      "return": [
+        "vector<u64>"
+      ]
+    },
+    {
+      "name": "get_tier_taker_fees",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::TradingVolumeBucketType"
+      ],
+      "return": [
+        "vector<u64>"
+      ]
+    },
+    {
+      "name": "get_tier_thresholds",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "vector<u128>"
+      ]
+    },
+    {
+      "name": "get_weighted_volume_in_window",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "u128"
+      ]
+    },
+    {
+      "name": "set_perp_tier_fees",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "vector<u64>",
+        "vector<u64>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_perp_volume_weight",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_spot_tier_fees",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "vector<u64>",
+        "vector<u64>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_spot_volume_weight",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_tier_ladder",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "vector<u128>",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>",
+        "vector<u64>"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_tier_thresholds",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "vector<u128>"
+      ],
+      "return": []
+    },
+    {
+      "name": "view_perp_tier_maker_fees",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "vector<u64>"
+      ]
+    },
+    {
+      "name": "view_perp_tier_taker_fees",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "vector<u64>"
+      ]
+    },
+    {
+      "name": "view_perp_volume_weight",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "view_spot_tier_maker_fees",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "vector<u64>"
+      ]
+    },
+    {
+      "name": "view_spot_tier_taker_fees",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "vector<u64>"
+      ]
+    },
+    {
+      "name": "view_spot_volume_weight",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "view_tier_thresholds",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "vector<u128>"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "CrossProductVolumeWeightUpdatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "bucket_type",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::TradingVolumeBucketType"
+            },
+            {
+              "name": "old_weight",
+              "type": "u64"
+            },
+            {
+              "name": "new_weight",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TierFeeSchedule",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "maker_fees",
+              "type": "vector<u64>"
+            },
+            {
+              "name": "taker_fees",
+              "type": "vector<u64>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UnifiedFeeConfig",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "thresholds",
+              "type": "vector<u128>"
+            },
+            {
+              "name": "fees",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::TradingVolumeBucketType, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::unified_fees_config::TierFeeSchedule>"
+            },
+            {
+              "name": "weights",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::TradingVolumeBucketType, u64>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UnifiedTierFeesUpdatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "bucket_type",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::TradingVolumeBucketType"
+            },
+            {
+              "name": "maker_fees",
+              "type": "vector<u64>"
+            },
+            {
+              "name": "taker_fees",
+              "type": "vector<u64>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UnifiedTierThresholdsUpdatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "thresholds",
+              "type": "vector<u128>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

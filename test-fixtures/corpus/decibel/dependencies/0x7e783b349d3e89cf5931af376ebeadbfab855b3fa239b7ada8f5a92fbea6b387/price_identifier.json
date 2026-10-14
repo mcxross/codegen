@@ -1,0 +1,54 @@
+{
+  "address": "0x7e783b349d3e89cf5931af376ebeadbfab855b3fa239b7ada8f5a92fbea6b387",
+  "name": "price_identifier",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "from_byte_vec",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<u8>"
+      ],
+      "return": [
+        "0x7e783b349d3e89cf5931af376ebeadbfab855b3fa239b7ada8f5a92fbea6b387::price_identifier::PriceIdentifier"
+      ]
+    },
+    {
+      "name": "get_bytes",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0x7e783b349d3e89cf5931af376ebeadbfab855b3fa239b7ada8f5a92fbea6b387::price_identifier::PriceIdentifier"
+      ],
+      "return": [
+        "vector<u8>"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "PriceIdentifier",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "bytes",
+          "type": "vector<u8>"
+        }
+      ],
+      "variants": []
+    }
+  ]
+}

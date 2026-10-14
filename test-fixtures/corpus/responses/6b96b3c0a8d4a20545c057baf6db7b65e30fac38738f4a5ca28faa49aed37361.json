@@ -1,0 +1,61 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { structs(first: 50, after: $after) { nodes { \\n        name typeParameters { isPhantom constraints }\\n        fields { name type { signature } }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0x0000000000000000000000000000000000000000000000000000000000000002\",\"after\":null,\"module\":\"transfer\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                    "module": {
+                        "structs": {
+                            "nodes": [
+                                {
+                                    "name": "Receiving",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": [
+                                                "KEY"
+                                            ]
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "version",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "IlJlY2VpdmluZyI="
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

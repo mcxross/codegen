@@ -1,0 +1,184 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { functions(first: 50, after: $after) { nodes { \\n        name visibility isEntry typeParameters { constraints }\\n        parameters { signature } return { signature }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24\",\"after\":null,\"module\":\"trade_params\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+                    "module": {
+                        "functions": {
+                            "nodes": [
+                                {
+                                    "name": "maker_fee",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "trade_params",
+                                                        "type": "TradeParams",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "new",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "trade_params",
+                                                        "type": "TradeParams",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "stake_required",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "trade_params",
+                                                        "type": "TradeParams",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "taker_fee",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "trade_params",
+                                                        "type": "TradeParams",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "taker_fee_for_user",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "trade_params",
+                                                        "type": "TradeParams",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u128"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "InRha2VyX2ZlZV9mb3JfdXNlciI="
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

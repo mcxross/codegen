@@ -1,7 +1,5 @@
 package xyz.mcxross.codegen.sui
 
-import xyz.mcxross.codegen.move.*
-
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -10,6 +8,7 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import xyz.mcxross.codegen.move.*
 
 internal object SummaryParser {
   fun parseModuleSummary(content: String): ModuleSummary {
@@ -18,10 +17,17 @@ internal object SummaryParser {
       id = parseModuleId(root.requireObject("id")),
       doc = root.optionalString("doc"),
       functions =
-        root.requireObject("functions").mapValues { (_, value) -> parseFunctionSummary(value.jsonObject) },
+        root.requireObject("functions").mapValues { (_, value) ->
+          parseFunctionSummary(value.jsonObject)
+        },
       structs =
-        root.requireObject("structs").mapValues { (_, value) -> parseStructSummary(value.jsonObject) },
-      enums = root.requireObject("enums").mapValues { (_, value) -> parseEnumSummary(value.jsonObject) },
+        root.requireObject("structs").mapValues { (_, value) ->
+          parseStructSummary(value.jsonObject)
+        },
+      enums =
+        root.requireObject("enums").mapValues { (_, value) ->
+          parseEnumSummary(value.jsonObject)
+        },
     )
   }
 
@@ -32,7 +38,8 @@ internal object SummaryParser {
       visibility = MoveVisibility.fromRaw(value.requireString("visibility")),
       entry = value.requireBoolean("entry"),
       macro = value.optionalBoolean("macro_") ?: false,
-      typeParameters = value.requireArray("type_parameters").map { parseDatatypeParameter(it.jsonObject) },
+      typeParameters =
+        value.requireArray("type_parameters").map { parseDatatypeParameter(it.jsonObject) },
       parameters = value.requireArray("parameters").map { parseParameterSummary(it.jsonObject) },
       returns = value.requireArray("return_").map(::parseMoveType),
     )
@@ -41,7 +48,8 @@ internal object SummaryParser {
     StructSummary(
       index = value.requireULong("index"),
       doc = value.optionalString("doc"),
-      typeParameters = value.requireArray("type_parameters").map { parseDatatypeParameter(it.jsonObject) },
+      typeParameters =
+        value.requireArray("type_parameters").map { parseDatatypeParameter(it.jsonObject) },
       fields = parseFieldsSummary(value.requireObject("fields")),
     )
 
@@ -49,8 +57,12 @@ internal object SummaryParser {
     EnumSummary(
       index = value.requireULong("index"),
       doc = value.optionalString("doc"),
-      typeParameters = value.requireArray("type_parameters").map { parseDatatypeParameter(it.jsonObject) },
-      variants = value.requireObject("variants").mapValues { (_, entry) -> parseVariantSummary(entry.jsonObject) },
+      typeParameters =
+        value.requireArray("type_parameters").map { parseDatatypeParameter(it.jsonObject) },
+      variants =
+        value.requireObject("variants").mapValues { (_, entry) ->
+          parseVariantSummary(entry.jsonObject)
+        },
     )
 
   private fun parseVariantSummary(value: JsonObject): VariantSummary =
@@ -63,7 +75,10 @@ internal object SummaryParser {
   private fun parseFieldsSummary(value: JsonObject): FieldsSummary =
     FieldsSummary(
       positionalFields = value.requireBoolean("positional_fields"),
-      fields = value.requireObject("fields").mapValues { (_, entry) -> parseFieldSummary(entry.jsonObject) },
+      fields =
+        value.requireObject("fields").mapValues { (_, entry) ->
+          parseFieldSummary(entry.jsonObject)
+        },
     )
 
   private fun parseFieldSummary(value: JsonObject): FieldSummary =
@@ -74,10 +89,16 @@ internal object SummaryParser {
     )
 
   private fun parseParameterSummary(value: JsonObject): ParameterSummary =
-    ParameterSummary(name = value.optionalString("name"), type = parseMoveType(value.require("type_")))
+    ParameterSummary(
+      name = value.optionalString("name"),
+      type = parseMoveType(value.require("type_")),
+    )
 
   private fun parseDatatypeParameter(value: JsonObject): DatatypeParameter =
-    DatatypeParameter(phantom = value["phantom"]?.jsonPrimitive?.booleanOrNull == true, name = value.optionalString("name"))
+    DatatypeParameter(
+      phantom = value["phantom"]?.jsonPrimitive?.booleanOrNull == true,
+      name = value.optionalString("name"),
+    )
 
   private fun parseModuleId(value: JsonObject): ModuleId =
     ModuleId(address = value.requireString("address"), name = value.requireString("name"))
@@ -127,7 +148,8 @@ internal object SummaryParser {
         }
 
       "TypeParameter" in obj -> MoveType.IndexedTypeParameter(obj.requireInt("TypeParameter"))
-      "NamedTypeParameter" in obj -> MoveType.NamedTypeParameter(obj.requireString("NamedTypeParameter"))
+      "NamedTypeParameter" in obj ->
+        MoveType.NamedTypeParameter(obj.requireString("NamedTypeParameter"))
       "tuple" in obj -> MoveType.Tuple(obj.requireArray("tuple").map(::parseMoveType))
       "fun" in obj ->
         obj.requireArray("fun").let { fn ->

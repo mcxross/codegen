@@ -23,8 +23,7 @@ internal class ModuleRenderer(
   private val resolvedAddressMappings: Map<String, String> =
     resolvedPackage.addressMappings.mapValues { (_, value) -> canonicalAddress(value) }
 
-  private val addressCache: Set<String> =
-    resolvedAddressMappings.values.toSet()
+  private val addressCache: Set<String> = resolvedAddressMappings.values.toSet()
 
   private fun resolveAddress(value: String): String =
     resolvedAddressMappings[value] ?: canonicalAddress(value)
@@ -36,21 +35,23 @@ internal class ModuleRenderer(
     module.summary.enums.entries.sortedBy { it.key }.map { it.key to it.value }
 
   private val sortedFunctions: List<Pair<String, FunctionSummary>> =
-    module.summary.functions
-      .entries
+    module.summary.functions.entries
       .sortedBy { it.key }
       .filter { (_, summary) -> shouldGenerateFunction(summary) }
       .map { it.key to it.value }
 
   fun render(): String {
-    val estimatedSize = (sortedStructs.size * 100 + sortedEnums.size * 80 + sortedFunctions.size * 150) * 2
+    val estimatedSize =
+      (sortedStructs.size * 100 + sortedEnums.size * 80 + sortedFunctions.size * 150) * 2
     val writer = KotlinWriter(initialCapacity = estimatedSize)
+    writer.line("@file:OptIn(kotlin.ExperimentalUnsignedTypes::class)")
     writer.line("package $packageName")
     writer.line()
     writer.line("import $runtimePackage.MoveEnumDescriptor")
     writer.line("import $runtimePackage.MoveFieldDescriptor")
     writer.line("import $runtimePackage.MoveFunctionDescriptor")
     writer.line("import $runtimePackage.MoveInput")
+    writer.line("import $runtimePackage.MoveOption")
     writer.line("import $runtimePackage.MoveParameterDescriptor")
     writer.line("import $runtimePackage.MoveParameterSource")
     writer.line("import $runtimePackage.MoveStructDescriptor")
@@ -86,17 +87,21 @@ internal class ModuleRenderer(
         indented {
           line("MoveStructDescriptor(")
           indented {
-            line("address = ${quote(resolveAddress(module.summary.id.address))},")
+            line(
+              "address = ${quote(summary.definingAddress ?: resolveAddress(module.summary.id.address))},"
+            )
             line("module = ${quote(module.summary.id.name)},")
             line("name = ${quote(name)},")
             line("typeParameters = ${renderTypeParameterNames(summary.typeParameters)},")
             line("fields = listOf(")
             indented {
-              summary.fields.fields.entries.sortedBy { it.value.index }.forEach { (fieldName, field) ->
-                line(
-                  "MoveFieldDescriptor(name = ${quote(fieldName)}, type = ${renderMoveType(field.type)}, doc = ${renderNullableString(field.doc)}),"
-                )
-              }
+              summary.fields.fields.entries
+                .sortedBy { it.value.index }
+                .forEach { (fieldName, field) ->
+                  line(
+                    "MoveFieldDescriptor(name = ${quote(fieldName)}, type = ${renderMoveType(field.type)}, doc = ${renderNullableString(field.doc)}),"
+                  )
+                }
             }
             line("),")
             line("doc = ${renderNullableString(summary.doc)},")
@@ -112,17 +117,21 @@ internal class ModuleRenderer(
         indented {
           line("MoveEnumDescriptor(")
           indented {
-            line("address = ${quote(resolveAddress(module.summary.id.address))},")
+            line(
+              "address = ${quote(summary.definingAddress ?: resolveAddress(module.summary.id.address))},"
+            )
             line("module = ${quote(module.summary.id.name)},")
             line("name = ${quote(name)},")
             line("typeParameters = ${renderTypeParameterNames(summary.typeParameters)},")
             line("variants = listOf(")
             indented {
-              summary.variants.entries.sortedBy { it.value.index }.forEach { (variantName, variant) ->
-                line(
-                  "MoveVariantDescriptor(name = ${quote(variantName)}, fields = listOf(${variant.fields.fields.entries.sortedBy { it.value.index }.joinToString(", ") { (fieldName, field) -> "MoveFieldDescriptor(name = ${quote(fieldName)}, type = ${renderMoveType(field.type)}, doc = ${renderNullableString(field.doc)})" }}), doc = ${renderNullableString(variant.doc)}),"
-                )
-              }
+              summary.variants.entries
+                .sortedBy { it.value.index }
+                .forEach { (variantName, variant) ->
+                  line(
+                    "MoveVariantDescriptor(name = ${quote(variantName)}, fields = listOf(${variant.fields.fields.entries.sortedBy { it.value.index }.joinToString(", ") { (fieldName, field) -> "MoveFieldDescriptor(name = ${quote(fieldName)}, type = ${renderMoveType(field.type)}, doc = ${renderNullableString(field.doc)})" }}), doc = ${renderNullableString(variant.doc)}),"
+                  )
+                }
             }
             line("),")
             line("doc = ${renderNullableString(summary.doc)},")
@@ -171,20 +180,19 @@ internal class ModuleRenderer(
 
     sortedFunctions.forEach { (name, summary) ->
       val functionName = safeIdentifier(snakeToCamel(name))
-      val userParameters = summary.parameters.filter { parameterSource(it.type) == GeneratedParameterSource.USER }
-      val wrapperParameters =
-        userParameters.mapIndexed { index, parameter ->
-          val rawType = renderRawType(parameter.type)
-          val parameterName = renderedParameterName(parameter.name, index)
-            "$parameterName: MoveInput<$rawType>"
-        }
+      val userParameters =
+        summary.parameters.filter { parameterSource(it.type) == GeneratedParameterSource.USER }
+      val wrapperParameters = userParameters.mapIndexed { index, parameter ->
+        val rawType = renderRawType(parameter.type)
+        val parameterName = renderedParameterName(parameter.name, index)
+        "$parameterName: MoveInput<$rawType>"
+      }
 
-      val rawParameters =
-        userParameters.mapIndexed { index, parameter ->
-          val rawType = renderRawType(parameter.type)
-          val parameterName = renderedParameterName(parameter.name, index)
-            "$parameterName: $rawType"
-        }
+      val rawParameters = userParameters.mapIndexed { index, parameter ->
+        val rawType = renderRawType(parameter.type)
+        val parameterName = renderedParameterName(parameter.name, index)
+        "$parameterName: $rawType"
+      }
 
       val typeArgumentsParameter =
         if (summary.typeParameters.isEmpty()) {
@@ -198,25 +206,52 @@ internal class ModuleRenderer(
         "public fun $functionName(dsl: PtbDsl, ${typeArgumentsParameter}${wrapperParameters.joinToString(", ")}${if (wrapperParameters.isNotEmpty()) ", " else ""}packageId: String = DEFAULT_PACKAGE): Argument.Result ="
       )
       writer.indented {
-        val inputArguments =
-          userParameters.mapIndexed { index, parameter ->
-            renderedParameterName(parameter.name, index)
-          }
+        val inputArguments = userParameters.mapIndexed { index, parameter ->
+          renderedParameterName(parameter.name, index)
+        }
         line(
           "buildMoveCall(dsl = dsl, packageId = packageId, function = Functions.$functionName, inputs = listOf(${inputArguments.joinToString(", ")}), typeArgumentStrings = ${if (summary.typeParameters.isEmpty()) "emptyList()" else "typeArguments"})"
         )
       }
       writer.line()
 
+      if (
+        userParameters.any { containsOption(it.type) } &&
+          userParameters.none { containsObjectUid(it.type) }
+      ) {
+        val nullable = runCatching {
+          userParameters.mapIndexed { index, parameter ->
+            "${renderedParameterName(parameter.name, index)}: ${renderNullableType(parameter.type)}"
+          }
+        }
+          .getOrNull()
+        if (nullable != null) {
+          val convenience = safeIdentifier(snakeToCamel(name) + "Nullable")
+          require(sortedFunctions.none { safeIdentifier(snakeToCamel(it.first)) == convenience }) {
+            "Sui nullable helper collision: $convenience"
+          }
+          val converted = userParameters.mapIndexed { index, parameter ->
+            fromNullable(parameter.type, renderedParameterName(parameter.name, index))
+          }
+          writer.line(
+            "public fun $convenience(dsl: PtbDsl, $typeArgumentsParameter${nullable.joinToString(", ")}, packageId: String = DEFAULT_PACKAGE): Argument.Result ="
+          )
+          writer.indented {
+            line(
+              "$functionName(dsl, ${if (summary.typeParameters.isEmpty()) "" else "typeArguments, "}${converted.joinToString(", ")}, packageId)"
+            )
+          }
+        }
+      }
+
       if (rawParameters.isNotEmpty() && userParameters.none { containsObjectUid(it.type) }) {
         writer.line(
           "public fun $functionName(dsl: PtbDsl, ${typeArgumentsParameter}${rawParameters.joinToString(", ")}${if (rawParameters.isNotEmpty()) ", " else ""}packageId: String = DEFAULT_PACKAGE): Argument.Result ="
         )
         writer.indented {
-          val wrappedInputs =
-            userParameters.mapIndexed { index, parameter ->
-              "MoveInput.Value(${renderedParameterName(parameter.name, index)})"
-            }
+          val wrappedInputs = userParameters.mapIndexed { index, parameter ->
+            "MoveInput.Value(${renderedParameterName(parameter.name, index)})"
+          }
           line(
             "$functionName(dsl = dsl, ${if (summary.typeParameters.isNotEmpty()) "typeArguments = typeArguments, " else ""}${wrappedInputs.joinToString(", ")}${if (wrappedInputs.isNotEmpty()) ", " else ""}packageId = packageId)"
           )
@@ -232,7 +267,9 @@ internal class ModuleRenderer(
     }
     return when (summary.visibility) {
       MoveVisibility.PUBLIC -> true
-      MoveVisibility.FRIEND, MoveVisibility.PACKAGE, MoveVisibility.PRIVATE ->
+      MoveVisibility.FRIEND,
+      MoveVisibility.PACKAGE,
+      MoveVisibility.PRIVATE ->
         when (config.privateFunctions) {
           PrivateFunctionMode.NONE -> false
           PrivateFunctionMode.ENTRY -> summary.entry
@@ -264,9 +301,10 @@ internal class ModuleRenderer(
           return GeneratedParameterSource.DENY_LIST
         }
       }
-      if (address == "0x0000000000000000000000000000000000000000000000000000000000000003" &&
-        unwrapped.module.name == "sui_system" &&
-        unwrapped.name == "SuiSystemState"
+      if (
+        address == "0x0000000000000000000000000000000000000000000000000000000000000003" &&
+          unwrapped.module.name == "sui_system" &&
+          unwrapped.name == "SuiSystemState"
       ) {
         return GeneratedParameterSource.SYSTEM
       }
@@ -276,12 +314,16 @@ internal class ModuleRenderer(
   }
 
   private fun renderFunctionTypeParameters(parameters: List<DatatypeParameter>): String =
-    parameters.mapIndexed { index, parameter -> parameter.name ?: "T$index" }.joinToString(prefix = "listOf(", postfix = ")") { quote(it) }
+    parameters
+      .mapIndexed { index, parameter -> parameter.name ?: "T$index" }
+      .joinToString(prefix = "listOf(", postfix = ")") { quote(it) }
 
   private fun renderTypeParameterNames(parameters: List<DatatypeParameter>): String =
-    parameters.mapIndexed { index, parameter ->
-      (parameter.name ?: "T$index").let(::quote)
-    }.joinToString(prefix = "listOf(", postfix = ")")
+    parameters
+      .mapIndexed { index, parameter ->
+        (parameter.name ?: "T$index").let(::quote)
+      }
+      .joinToString(prefix = "listOf(", postfix = ")")
 
   private fun renderNullableString(value: String?): String = value?.let(::quote) ?: "null"
 
@@ -290,6 +332,13 @@ internal class ModuleRenderer(
 
   private fun renderRawType(type: MoveType): String =
     when (type) {
+      MoveType.I8,
+      MoveType.I16,
+      MoveType.I32,
+      MoveType.I64,
+      MoveType.I128,
+      MoveType.I256 ->
+        throw IllegalArgumentException("Signed integer types are not supported by the Sui backend")
       MoveType.Bool -> "Boolean"
       MoveType.U8 -> "UByte"
       MoveType.U16 -> "UShort"
@@ -305,7 +354,7 @@ internal class ModuleRenderer(
       is MoveType.Datatype ->
         when {
           isStringType(type) -> "String"
-          isOptionType(type) -> "${renderRawType(type.typeArguments.single().argument)}?"
+          isOptionType(type) -> "MoveOption<${renderRawType(type.typeArguments.single().argument)}>"
           isObjectUidType(type) -> "Nothing"
           isObjectIdType(type) -> "String"
           else -> "String"
@@ -317,8 +366,48 @@ internal class ModuleRenderer(
       is MoveType.Function -> "Any?"
     }
 
+  private fun containsOption(type: MoveType): Boolean =
+    when (type) {
+      is MoveType.Datatype ->
+        isOptionType(type) || type.typeArguments.any { containsOption(it.argument) }
+      is MoveType.Vector -> containsOption(type.elementType)
+      is MoveType.Reference -> containsOption(type.inner)
+      else -> false
+    }
+
+  private fun renderNullableType(type: MoveType): String =
+    when {
+      type is MoveType.Datatype && isOptionType(type) -> {
+        val inner = type.typeArguments.single().argument
+        require(!(inner is MoveType.Datatype && isOptionType(inner))) {
+          "Nested options require MoveOption"
+        }
+        "${renderNullableType(inner).removeSuffix("?")}?"
+      }
+      type is MoveType.Vector -> "List<${renderNullableType(type.elementType)}>"
+      type is MoveType.Reference -> renderNullableType(type.inner)
+      else -> renderRawType(type)
+    }
+
+  private fun fromNullable(type: MoveType, value: String): String =
+    when {
+      type is MoveType.Datatype && isOptionType(type) ->
+        "$value?.let { element -> MoveOption.Some(${fromNullable(type.typeArguments.single().argument, "element")}) } ?: MoveOption.None"
+      type is MoveType.Vector && containsOption(type.elementType) ->
+        "$value.map { element -> ${fromNullable(type.elementType, "element")} }"
+      type is MoveType.Reference -> fromNullable(type.inner, value)
+      else -> value
+    }
+
   private fun renderMoveType(type: MoveType): String =
     when (type) {
+      MoveType.I8,
+      MoveType.I16,
+      MoveType.I32,
+      MoveType.I64,
+      MoveType.I128,
+      MoveType.I256 ->
+        throw IllegalArgumentException("Signed integer types are not supported by the Sui backend")
       MoveType.Bool -> "MoveType.Bool"
       MoveType.U8 -> "MoveType.U8"
       MoveType.U16 -> "MoveType.U16"
@@ -330,7 +419,8 @@ internal class ModuleRenderer(
       MoveType.Signer -> "MoveType.Signer"
       MoveType.Placeholder -> "MoveType.Placeholder"
       is MoveType.Vector -> "MoveType.Vector(${renderMoveType(type.elementType)})"
-      is MoveType.Reference -> "MoveType.Reference(mutable = ${type.mutable}, inner = ${renderMoveType(type.inner)})"
+      is MoveType.Reference ->
+        "MoveType.Reference(mutable = ${type.mutable}, inner = ${renderMoveType(type.inner)})"
       is MoveType.IndexedTypeParameter -> "MoveType.IndexedTypeParameter(${type.index})"
       is MoveType.NamedTypeParameter -> "MoveType.NamedTypeParameter(${quote(type.name)})"
       is MoveType.Datatype ->
@@ -363,8 +453,10 @@ internal class ModuleRenderer(
   }
 
   private fun isObjectUidType(type: MoveType.Datatype): Boolean =
-    resolveAddress(type.module.address) == "0x0000000000000000000000000000000000000000000000000000000000000002" &&
-      type.module.name == "object" && type.name == "UID"
+    resolveAddress(type.module.address) ==
+      "0x0000000000000000000000000000000000000000000000000000000000000002" &&
+      type.module.name == "object" &&
+      type.name == "UID"
 
   private fun containsObjectUid(type: MoveType): Boolean =
     when (type) {

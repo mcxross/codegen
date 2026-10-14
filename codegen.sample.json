@@ -2,23 +2,51 @@
   "schemaVersion": 1,
   "output": {
     "directory": "./build/generated-sample",
-    "kotlin": { "basePackage": "com.acme.generated" }
+    "kotlin": {
+      "basePackage": "com.acme.generated"
+    }
   },
   "chains": {
     "sui": {
-      "options": { "privateFunctions": "entry", "dependencies": "rootOnly" },
+      "options": {
+        "privateFunctions": "entry",
+        "dependencies": "rootOnly"
+      },
       "targets": {
         "counter": {
-          "input": { "kind": "packageSummaries", "path": "./test-fixtures/testpkg" },
+          "input": {
+            "kind": "packageSummaries",
+            "path": "./test-fixtures/testpkg"
+          },
           "packageId": "@test/testpkg"
         }
       }
     },
     "aptos": {
-      "options": { "functions": ["entry", "view"] },
+      "options": {
+        "functions": [
+          "entry",
+          "view"
+        ]
+      },
       "targets": {
         "counter": {
-          "input": { "kind": "moduleAbi", "path": "./test-fixtures/aptos/counter.json" }
+          "input": {
+            "kind": "moduleAbi",
+            "path": "./test-fixtures/aptos/counter.json"
+          }
+        },
+        "edge_cases": {
+          "input": {
+            "kind": "moduleAbi",
+            "path": "./test-fixtures/aptos/edge_cases.json"
+          }
+        },
+        "oracle": {
+          "input": {
+            "kind": "moduleAbi",
+            "path": "./test-fixtures/aptos-conformance/abi/codegen_hardening_20260930.json"
+          }
         }
       }
     }

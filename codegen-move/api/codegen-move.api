@@ -69,6 +69,48 @@ public final class xyz/mcxross/codegen/move/MoveType$Function : xyz/mcxross/code
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class xyz/mcxross/codegen/move/MoveType$I128 : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$I128;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$I16 : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$I16;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$I256 : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$I256;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$I32 : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$I32;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$I64 : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$I64;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/move/MoveType$I8 : xyz/mcxross/codegen/move/MoveType {
+	public static final field INSTANCE Lxyz/mcxross/codegen/move/MoveType$I8;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class xyz/mcxross/codegen/move/MoveType$IndexedTypeParameter : xyz/mcxross/codegen/move/MoveType {
 	public fun <init> (I)V
 	public final fun component1 ()I

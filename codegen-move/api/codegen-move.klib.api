@@ -139,6 +139,42 @@ sealed interface xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move
         final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.Bool.toString|toString(){}[0]
     }
 
+    final object I128 : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.I128|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.I128.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.I128.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.I128.toString|toString(){}[0]
+    }
+
+    final object I16 : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.I16|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.I16.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.I16.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.I16.toString|toString(){}[0]
+    }
+
+    final object I256 : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.I256|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.I256.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.I256.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.I256.toString|toString(){}[0]
+    }
+
+    final object I32 : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.I32|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.I32.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.I32.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.I32.toString|toString(){}[0]
+    }
+
+    final object I64 : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.I64|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.I64.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.I64.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.I64.toString|toString(){}[0]
+    }
+
+    final object I8 : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.I8|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.I8.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.I8.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.move/MoveType.I8.toString|toString(){}[0]
+    }
+
     final object Placeholder : xyz.mcxross.codegen.move/MoveType { // xyz.mcxross.codegen.move/MoveType.Placeholder|null[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.move/MoveType.Placeholder.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.move/MoveType.Placeholder.hashCode|hashCode(){}[0]

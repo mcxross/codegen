@@ -1,0 +1,161 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "liquidation_config",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_positions",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::position_update",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::accounts_collateral"
+  ],
+  "exposed_functions": [
+    {
+      "name": "new_config",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation_config::LiquidationConfig"
+      ]
+    },
+    {
+      "name": "backstop_liquidator",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation_config::LiquidationConfig"
+      ],
+      "return": [
+        "address"
+      ]
+    },
+    {
+      "name": "backstop_margin_maintenance_divisor",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation_config::LiquidationConfig"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "backstop_margin_maintenance_multiplier",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation_config::LiquidationConfig"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_liquidation_margin",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation_config::LiquidationConfig",
+        "u64",
+        "bool"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_liquidation_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation_config::LiquidationConfig",
+        "u64",
+        "u8",
+        "bool"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "maintenance_margin_leverage_divisor",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation_config::LiquidationConfig"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "maintenance_margin_leverage_multiplier",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation_config::LiquidationConfig"
+      ],
+      "return": [
+        "u64"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "LiquidationConfig",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "backstop_liquidator",
+              "type": "address"
+            },
+            {
+              "name": "maintenance_margin_leverage_multiplier",
+              "type": "u64"
+            },
+            {
+              "name": "maintenance_margin_leverage_divisor",
+              "type": "u64"
+            },
+            {
+              "name": "backstop_margin_maintenance_multiplier",
+              "type": "u64"
+            },
+            {
+              "name": "backstop_margin_maintenance_divisor",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

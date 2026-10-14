@@ -1,0 +1,65 @@
+{
+  "mutants": [
+    {
+      "name": "sui-boolean",
+      "compiled": true,
+      "exitCode": 1,
+      "killed": true,
+      "failedTests": [
+        "xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest.unsignedBoundariesHaveExactWidthsAndLittleEndianOrder()[jvm]"
+      ]
+    },
+    {
+      "name": "sui-u64-endian",
+      "compiled": true,
+      "exitCode": 1,
+      "killed": true,
+      "failedTests": [
+        "xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest.explicitNestedOptionsHaveDistinctBytes()[jvm]",
+        "xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest.unsignedBoundariesHaveExactWidthsAndLittleEndianOrder()[jvm]",
+        "xyz.mcxross.codegen.runtime.sui.SuiRuntimeEncodingTest.fixedWidthValuesMatchSuiPureArgumentLayout()[jvm]"
+      ]
+    },
+    {
+      "name": "sui-option-none",
+      "compiled": true,
+      "exitCode": 1,
+      "killed": true,
+      "failedTests": [
+        "xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest.explicitNestedOptionsHaveDistinctBytes()[jvm]"
+      ]
+    },
+    {
+      "name": "aptos-view-cardinality",
+      "compiled": true,
+      "exitCode": 1,
+      "killed": true,
+      "failedTests": [
+        "GeneratedAptosEdgeCaseTest.viewReturnCardinalityAndJsonNullAreValidated()[jvm]"
+      ]
+    },
+    {
+      "name": "aptos-argument-order",
+      "compiled": true,
+      "exitCode": 1,
+      "killed": true,
+      "failedTests": [
+        "GeneratedClientBehaviorTest.entryArgumentsPreserveSignerAndContainerSemantics()[jvm]",
+        "GeneratedAptosEdgeCaseTest.signedMaximaZeroAndEveryWidthOverflowAreChecked()[jvm]",
+        "GeneratedAptosEdgeCaseTest.everySupportedArgumentHasIndependentBcsBytes()[jvm]",
+        "GeneratedAptosEdgeCaseTest.vectorLengthPrefixesAndOptionEmptyVersusNoneAreDistinct()[jvm]",
+        "GeneratedAptosEdgeCaseTest.signedIntegersUseTwosComplementAndRejectOverflow()[jvm]"
+      ]
+    },
+    {
+      "name": "stale-output-symlink",
+      "compiled": true,
+      "exitCode": 1,
+      "killed": true,
+      "failedTests": [
+        "xyz.mcxross.codegen.core.OwnedOutputWriterTest.staleSymlinksAndManifestTraversalCannotModifyOutsideFiles()[jvm]"
+      ]
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,190 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { structs(first: 50, after: $after) { nodes { \\n        name typeParameters { isPhantom constraints }\\n        fields { name type { signature } }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24\",\"after\":null,\"module\":\"vault\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+                    "module": {
+                        "structs": {
+                            "nodes": [
+                                {
+                                    "name": "FlashLoan",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "pool_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "borrow_quantity",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "type_name",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                            "module": "type_name",
+                                                            "type": "TypeName",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "FlashLoanBorrowed",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "pool_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "borrow_quantity",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "type_name",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                            "module": "type_name",
+                                                            "type": "TypeName",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Vault",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": []
+                                        },
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "base_balance",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "balance",
+                                                            "type": "Balance",
+                                                            "typeParameters": [
+                                                                {
+                                                                    "typeParameter": 0
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "quote_balance",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "balance",
+                                                            "type": "Balance",
+                                                            "typeParameters": [
+                                                                {
+                                                                    "typeParameter": 1
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "deep_balance",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "balance",
+                                                            "type": "Balance",
+                                                            "typeParameters": [
+                                                                {
+                                                                    "datatype": {
+                                                                        "package": "0x36dbef866a1d62bf7328989a10fb2f07d769f4ee587c0de4a0a256e57e0a58a8",
+                                                                        "module": "deep",
+                                                                        "type": "DEEP",
+                                                                        "typeParameters": []
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "IlZhdWx0Ig=="
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

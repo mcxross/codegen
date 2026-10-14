@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-09-30T09:52:10.219Z" hostname="Mashates-MacBook-Pro.local" time="0.001">
+  <properties/>
+  <testcase name="unsignedBoundariesHaveExactWidthsAndLittleEndianOrder[macosArm64]" classname="xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest" time="0.0"/>
+  <testcase name="vectorsCrossUleb128LengthBoundaries[macosArm64]" classname="xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest" time="0.0"/>
+  <testcase name="optionsPreserveEmptyValuesAndGenericSubstitution[macosArm64]" classname="xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest" time="0.001"/>
+  <testcase name="explicitNestedOptionsHaveDistinctBytes[macosArm64]" classname="xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest" time="0.0"/>
+  <testcase name="stringsUseUtf8BytesAndAsciiRejectsNonAscii[macosArm64]" classname="xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest" time="0.0"/>
+  <testcase name="addressesAndIdsUseFixedBytesWithoutVectorPrefix[macosArm64]" classname="xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest" time="0.0"/>
+  <testcase name="existingArgumentsAndContextOmissionPreserveCommandPositions[macosArm64]" classname="xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest" time="0.0"/>
+  <testcase name="invalidWidthsTypeArityAndInputArityFailLocally[macosArm64]" classname="xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

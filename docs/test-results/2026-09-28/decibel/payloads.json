@@ -1,0 +1,29 @@
+{
+    "positive": {
+        "function": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::usdc::restricted_mint",
+        "amount": "1000000",
+        "requiredSigners": 1,
+        "argumentsHex": [
+            "40420f0000000000"
+        ],
+        "payloadHex": "02e7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f04757364630f726573747269637465645f6d696e7400010840420f0000000000"
+    },
+    "zero": {
+        "function": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::usdc::restricted_mint",
+        "amount": "0",
+        "requiredSigners": 1,
+        "argumentsHex": [
+            "0000000000000000"
+        ],
+        "payloadHex": "02e7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f04757364630f726573747269637465645f6d696e740001080000000000000000"
+    },
+    "excess": {
+        "function": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::usdc::restricted_mint",
+        "amount": "18446744073709551615",
+        "requiredSigners": 1,
+        "argumentsHex": [
+            "ffffffffffffffff"
+        ],
+        "payloadHex": "02e7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f04757364630f726573747269637465645f6d696e74000108ffffffffffffffff"
+    }
+}

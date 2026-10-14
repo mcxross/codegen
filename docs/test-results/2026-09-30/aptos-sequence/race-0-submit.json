@@ -1,0 +1,3 @@
+{
+    "result": "Failure(error=Api(message=Transaction already in mempool with a different payload, errorCode=invalid_transaction_update, vmErrorCode=null, cause=ApiError(apiError=AptosApiError(message=Transaction already in mempool with a different payload, errorCode=invalid_transaction_update, vmErrorCode=null))))"
+}

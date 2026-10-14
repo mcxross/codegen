@@ -1,0 +1,426 @@
+{
+  "address": "0x42",
+  "name": "edge_cases",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "encode_all",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "bool",
+        "u8",
+        "u16",
+        "u32",
+        "u64",
+        "u128",
+        "u256",
+        "address",
+        "0x1::string::String",
+        "vector<u8>",
+        "vector<vector<u64>>",
+        "0x1::option::Option<u64>",
+        "vector<0x1::option::Option<u8>>",
+        "0x1::option::Option<vector<u8>>"
+      ],
+      "return": []
+    },
+    {
+      "name": "two_signers",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "signer",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "generic_call",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "read_bool",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "read_u8",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u8"
+      ]
+    },
+    {
+      "name": "read_u16",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u16"
+      ]
+    },
+    {
+      "name": "read_u32",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u32"
+      ]
+    },
+    {
+      "name": "read_u64",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "read_u128",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u128"
+      ]
+    },
+    {
+      "name": "read_u256",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u256"
+      ]
+    },
+    {
+      "name": "read_address",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "address"
+      ]
+    },
+    {
+      "name": "read_text",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x1::string::String"
+      ]
+    },
+    {
+      "name": "read_matrix",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "vector<vector<u64>>"
+      ]
+    },
+    {
+      "name": "read_bytes",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "vector<u8>"
+      ]
+    },
+    {
+      "name": "read_unit",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": []
+    },
+    {
+      "name": "signed",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "i8",
+        "i16",
+        "i32",
+        "i64",
+        "i128",
+        "i256"
+      ],
+      "return": []
+    },
+    {
+      "name": "object_arg",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x42::edge_cases::Thing>"
+      ],
+      "return": []
+    },
+    {
+      "name": "generic_object",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": []
+        }
+      ],
+      "params": [
+        "&signer",
+        "0x1::object::Object<T0>"
+      ],
+      "return": []
+    },
+    {
+      "name": "nested_option",
+      "visibility": "public",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::option::Option<0x1::option::Option<u64>>"
+      ],
+      "return": []
+    },
+    {
+      "name": "read_option",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x1::option::Option<0x1::option::Option<u64>>"
+      ]
+    },
+    {
+      "name": "read_object",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x1::object::Object<0x42::edge_cases::Thing>"
+      ]
+    },
+    {
+      "name": "read_record",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x42::edge_cases::Record<u64>"
+      ]
+    },
+    {
+      "name": "read_enum",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0x42::edge_cases::Event"
+      ]
+    },
+    {
+      "name": "read_multiple",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "i64",
+        "0x42::edge_cases::Record<u64>",
+        "0x1::option::Option<address>"
+      ]
+    },
+    {
+      "name": "read_i8",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "i8"
+      ]
+    },
+    {
+      "name": "read_i16",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "i16"
+      ]
+    },
+    {
+      "name": "read_i32",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "i32"
+      ]
+    },
+    {
+      "name": "read_i64",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "read_i128",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "i128"
+      ]
+    },
+    {
+      "name": "read_i256",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "i256"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "Thing",
+      "fields": [],
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": []
+    },
+    {
+      "name": "Record",
+      "fields": [
+        {
+          "name": "count",
+          "type": "T0"
+        },
+        {
+          "name": "labels",
+          "type": "vector<0x1::string::String>"
+        },
+        {
+          "name": "choice",
+          "type": "0x1::option::Option<u8>"
+        }
+      ],
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [
+        {
+          "constraints": []
+        }
+      ]
+    },
+    {
+      "name": "Event",
+      "is_enum": true,
+      "fields": [],
+      "variants": [
+        {
+          "name": "Empty",
+          "fields": []
+        },
+        {
+          "name": "Changed",
+          "fields": [
+            {
+              "name": "value",
+              "type": "i64"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,852 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "async_withdraw_queue",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::account_management_apis",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::admin_apis"
+  ],
+  "exposed_functions": [
+    {
+      "name": "initialize",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "cancel_withdrawal",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "configure_rate_limit",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "bool",
+        "u64",
+        "u64",
+        "u64",
+        "u8"
+      ],
+      "return": []
+    },
+    {
+      "name": "count_pending_individual_jobs_in_queue_capped",
+      "visibility": "private",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "u64"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "default_can_deposit",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "u64"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "get_current_window_usage",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": [
+        "u64",
+        "u64"
+      ]
+    },
+    {
+      "name": "get_pending_withdrawal_count",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_pending_withdrawals",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "address"
+      ],
+      "return": [
+        "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_withdraw_queue::PendingWithdrawRequest>"
+      ]
+    },
+    {
+      "name": "get_queue_length",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_rate_limit_config",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_withdraw_queue::RateLimitConfig>"
+      ]
+    },
+    {
+      "name": "get_rate_limit_status",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_withdraw_queue::RateLimitStatus"
+      ]
+    },
+    {
+      "name": "process_pending_withdrawals",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut u32"
+      ],
+      "return": []
+    },
+    {
+      "name": "request_withdrawal_from_cross",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64",
+        "address"
+      ],
+      "return": [
+        "0x1::option::Option<u128>"
+      ]
+    },
+    {
+      "name": "request_withdrawal_from_cross_with_callback",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64",
+        "address",
+        "|0x1::fungible_asset::FungibleAsset|",
+        "|bool|"
+      ],
+      "return": [
+        "0x1::option::Option<u128>"
+      ]
+    },
+    {
+      "name": "request_withdrawal_from_isolated",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64",
+        "address"
+      ],
+      "return": [
+        "0x1::option::Option<u128>"
+      ]
+    },
+    {
+      "name": "set_can_deposit_callback",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "|address,u64|bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_rate_limit_enabled",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_absolute_rate_limit",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_rate_limit_bps",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_window_duration",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "AsyncWithdrawQueueConfig",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "rate_limit_configs",
+              "type": "0x1::table::Table<address, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_withdraw_queue::RateLimitConfig>"
+            },
+            {
+              "name": "pending_withdrawals",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_withdraw_queue::PendingWithdrawKey, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_withdraw_queue::PendingWithdrawRequest>"
+            },
+            {
+              "name": "user_pending_requests",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_withdraw_queue::UserRequestKey, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_withdraw_queue::PendingWithdrawKey>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PendingWithdrawKey",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "time",
+          "type": "u64"
+        },
+        {
+          "name": "tie_breaker",
+          "type": "u128"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "PendingWithdrawRequest",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "request_id",
+              "type": "u128"
+            },
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "recipient",
+              "type": "address"
+            },
+            {
+              "name": "market",
+              "type": "0x1::option::Option<0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>>"
+            },
+            {
+              "name": "metadata",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "fungible_amount",
+              "type": "u64"
+            },
+            {
+              "name": "created_at",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "name": "V2",
+          "fields": [
+            {
+              "name": "request_id",
+              "type": "u128"
+            },
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "recipient",
+              "type": "address"
+            },
+            {
+              "name": "market",
+              "type": "0x1::option::Option<0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>>"
+            },
+            {
+              "name": "metadata",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "fungible_amount",
+              "type": "u64"
+            },
+            {
+              "name": "created_at",
+              "type": "u64"
+            },
+            {
+              "name": "dispatch_funds_callback",
+              "type": "0x1::option::Option<|0x1::fungible_asset::FungibleAsset|>"
+            },
+            {
+              "name": "withdrawal_done_callback",
+              "type": "0x1::option::Option<|bool|>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RateLimitCheckResult",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Allowed",
+          "fields": []
+        },
+        {
+          "name": "ExceedsEpochLimit",
+          "fields": []
+        },
+        {
+          "name": "ExceedsRemainingCapacity",
+          "fields": []
+        },
+        {
+          "name": "PartialAllowed",
+          "fields": [
+            {
+              "name": "remaining_capacity",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "name": "NoneAvailable",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "RateLimitConfig",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "enabled",
+              "type": "bool"
+            },
+            {
+              "name": "rate_limit_bps",
+              "type": "u64"
+            },
+            {
+              "name": "absolute_rate_limit",
+              "type": "u64"
+            },
+            {
+              "name": "window_duration_seconds",
+              "type": "u64"
+            },
+            {
+              "name": "num_buckets",
+              "type": "u8"
+            },
+            {
+              "name": "bucket_duration_seconds",
+              "type": "u64"
+            },
+            {
+              "name": "last_bucket_number",
+              "type": "u64"
+            },
+            {
+              "name": "bucket_withdrawn",
+              "type": "vector<u64>"
+            },
+            {
+              "name": "pending_requests_count",
+              "type": "u64"
+            },
+            {
+              "name": "can_deposit_f",
+              "type": "|address,u64|bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RateLimitConfigUpdatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "metadata",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "enabled",
+              "type": "bool"
+            },
+            {
+              "name": "rate_limit_bps",
+              "type": "u64"
+            },
+            {
+              "name": "absolute_rate_limit",
+              "type": "u64"
+            },
+            {
+              "name": "window_duration_seconds",
+              "type": "u64"
+            },
+            {
+              "name": "num_buckets",
+              "type": "u8"
+            },
+            {
+              "name": "timestamp",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RateLimitStatus",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "configured",
+              "type": "bool"
+            },
+            {
+              "name": "enabled",
+              "type": "bool"
+            },
+            {
+              "name": "rate_limit_bps",
+              "type": "u64"
+            },
+            {
+              "name": "absolute_rate_limit",
+              "type": "u64"
+            },
+            {
+              "name": "window_duration_seconds",
+              "type": "u64"
+            },
+            {
+              "name": "num_buckets",
+              "type": "u8"
+            },
+            {
+              "name": "window_withdrawn",
+              "type": "u64"
+            },
+            {
+              "name": "percentage_limit",
+              "type": "u64"
+            },
+            {
+              "name": "effective_limit",
+              "type": "u64"
+            },
+            {
+              "name": "remaining_capacity",
+              "type": "u64"
+            },
+            {
+              "name": "pending_requests_count",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UserRequestKey",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "name": "request_id",
+          "type": "u128"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "WithdrawCancelledEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "market",
+              "type": "0x1::option::Option<0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>>"
+            },
+            {
+              "name": "metadata",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "fungible_amount",
+              "type": "u64"
+            },
+            {
+              "name": "request_id",
+              "type": "u128"
+            },
+            {
+              "name": "reason",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "timestamp",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WithdrawDelayReason",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "MaxInstantWithdrawable",
+          "fields": []
+        },
+        {
+          "name": "GlobalRateLimit",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "WithdrawDelayedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "requested_amount",
+              "type": "u64"
+            },
+            {
+              "name": "asset_type",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "reduced_to",
+              "type": "u64"
+            },
+            {
+              "name": "reason",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_withdraw_queue::WithdrawDelayReason"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WithdrawProcessedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "recipient",
+              "type": "address"
+            },
+            {
+              "name": "market",
+              "type": "0x1::option::Option<0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>>"
+            },
+            {
+              "name": "metadata",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "fungible_amount",
+              "type": "u64"
+            },
+            {
+              "name": "request_id",
+              "type": "u128"
+            },
+            {
+              "name": "timestamp",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WithdrawQueuedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "recipient",
+              "type": "address"
+            },
+            {
+              "name": "market",
+              "type": "0x1::option::Option<0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>>"
+            },
+            {
+              "name": "metadata",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "fungible_amount",
+              "type": "u64"
+            },
+            {
+              "name": "request_id",
+              "type": "u128"
+            },
+            {
+              "name": "timestamp",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

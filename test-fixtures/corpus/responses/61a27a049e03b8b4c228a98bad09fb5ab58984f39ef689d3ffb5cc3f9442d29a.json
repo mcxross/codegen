@@ -1,0 +1,483 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { structs(first: 50, after: $after) { nodes { \\n        name typeParameters { isPhantom constraints }\\n        fields { name type { signature } }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24\",\"after\":null,\"module\":\"state\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+                    "module": {
+                        "structs": {
+                            "nodes": [
+                                {
+                                    "name": "ProposalEvent",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "pool_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "balance_manager_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "epoch",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "taker_fee",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "maker_fee",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "stake_required",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "RebateEvent",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "pool_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "balance_manager_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "epoch",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "claim_amount",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "RebateEventV2",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "pool_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "balance_manager_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "epoch",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "claim_amount",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                            "module": "balances",
+                                                            "type": "Balances",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "StakeEvent",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "pool_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "balance_manager_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "epoch",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "amount",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "stake",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "bool"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "State",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "accounts",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "table",
+                                                            "type": "Table",
+                                                            "typeParameters": [
+                                                                {
+                                                                    "datatype": {
+                                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                                        "module": "object",
+                                                                        "type": "ID",
+                                                                        "typeParameters": []
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "datatype": {
+                                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                                        "module": "account",
+                                                                        "type": "Account",
+                                                                        "typeParameters": []
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "history",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                            "module": "history",
+                                                            "type": "History",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "governance",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                            "module": "governance",
+                                                            "type": "Governance",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "TakerFeePenaltyApplied",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "pool_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "balance_manager_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "order_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u128"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "taker_fee_without_penalty",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "taker_fee",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "VoteEvent",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "pool_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "balance_manager_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "epoch",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "from_proposal_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                            "module": "option",
+                                                            "type": "Option",
+                                                            "typeParameters": [
+                                                                {
+                                                                    "datatype": {
+                                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                                        "module": "object",
+                                                                        "type": "ID",
+                                                                        "typeParameters": []
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "to_proposal_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "stake",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "IlZvdGVFdmVudCI="
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

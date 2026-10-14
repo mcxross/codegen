@@ -1,0 +1,10 @@
+{
+  "x-aptos-chain-id": "2",
+  "x-aptos-ledger-version": "11458872483",
+  "x-aptos-ledger-oldest-version": "11309072514",
+  "x-aptos-ledger-timestampusec": "1790576146857465",
+  "x-aptos-epoch": "36043",
+  "x-aptos-block-height": "867558183",
+  "x-aptos-oldest-block-height": "860393377",
+  "x-aptos-txn-encryption-key": "60a9fd75d6858db2a14ef6bbee7e20669d9c0e160f30071b66e096ac7c3b6044b7b6a5383db065c5a03ac34823fde99ef10999d2913419ed6898b1b7484d0e90e06b352dfc43032982348ca0090ba52d5f29fa58b41ce98915e516e798daff8d7960b6f13bc61cd05998a6fbdf3d2fe150c789eae8f7871ba5ff041c8c16cf0aef46de7f2b19a573708825037833bdc3dea911d9a9fb33f00ffa794485f097e3576c221ee51f7006cedd4b1bcf9b0260226cb4943a9cc845a6c93c1c9a861b78ab6b"
+}

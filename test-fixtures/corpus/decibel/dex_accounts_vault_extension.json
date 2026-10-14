@@ -1,0 +1,79 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "dex_accounts_vault_extension",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "contribute_to_vault",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::dex_accounts::Subaccount>",
+        "address",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "redeem_from_vault",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::dex_accounts::Subaccount>",
+        "address",
+        "u64"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "register_vault_callbacks",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "|address,address,0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::account_management_apis::TransferCapability|",
+        "|&signer,address,u64|bool"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "ExternalCallbacks",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault_contribute_f",
+              "type": "|address,address,0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::account_management_apis::TransferCapability|"
+            },
+            {
+              "name": "vault_redeem_and_deposit_to_dex_f",
+              "type": "|&signer,address,u64|bool"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

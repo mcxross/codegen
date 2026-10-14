@@ -20,29 +20,36 @@ public class KtorRemoteJsonClient : RemoteJsonClient, AutoCloseable {
     install(HttpTimeout) { requestTimeoutMillis = 20_000 }
   }
 
-  override fun get(url: String): RemoteJsonResponse = request(url) {
-    runBlocking {
-      val response = client.get(url)
-      RemoteJsonResponse(response.bodyAsText(), response.headers["X-Aptos-Cursor"])
+  override fun get(url: String): RemoteJsonResponse =
+    request(url) {
+      runBlocking {
+        val response = client.get(url)
+        RemoteJsonResponse(response.bodyAsText(), response.headers["X-Aptos-Cursor"])
+      }
     }
-  }
 
-  override fun post(url: String, body: String): String = request(url) {
-    runBlocking {
-      client.post(url) {
-        contentType(ContentType.Application.Json)
-        setBody(body)
-      }.bodyAsText()
+  override fun post(url: String, body: String): String =
+    request(url) {
+      runBlocking {
+        client
+          .post(url) {
+            contentType(ContentType.Application.Json)
+            setBody(body)
+          }
+          .bodyAsText()
+      }
     }
-  }
 
   override fun close(): Unit = client.close()
 
-  private fun <T> request(url: String, block: () -> T): T = try {
-    block()
-  } catch (error: ResponseException) {
-    throw IllegalArgumentException("On-chain request returned HTTP ${error.response.status.value}: $url")
-  } catch (error: Exception) {
-    throw IllegalArgumentException("On-chain request failed for $url: ${error.message}")
-  }
+  private fun <T> request(url: String, block: () -> T): T =
+    try {
+      block()
+    } catch (error: ResponseException) {
+      throw IllegalArgumentException(
+        "On-chain request returned HTTP ${error.response.status.value}: $url"
+      )
+    } catch (error: Exception) {
+      throw IllegalArgumentException("On-chain request failed for $url: ${error.message}")
+    }
 }

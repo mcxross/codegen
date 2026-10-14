@@ -1,0 +1,2354 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { functions(first: 50, after: $after) { nodes { \\n        name visibility isEntry typeParameters { constraints }\\n        parameters { signature } return { signature }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24\",\"after\":null,\"module\":\"balance_manager\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+                    "module": {
+                        "functions": {
+                            "nodes": [
+                                {
+                                    "name": "assert_referral_owner",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DeepBookPoolReferral",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "balance",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "balance_manager_referral_owner",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DeepBookPoolReferral",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "balance_manager_referral_pool_id",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DeepBookPoolReferral",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "object",
+                                                        "type": "ID",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "delete",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "deposit",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "deposit_permissionless",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Balance",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "deposit_with_cap",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DepositCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "deposit_with_proof",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeProof",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Balance",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "emit_balance_event",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "type_name",
+                                                        "type": "TypeName",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "generate_proof_as_depositor",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DepositCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeProof",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "generate_proof_as_owner",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeProof",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "generate_proof_as_trader",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeProof",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "generate_proof_as_withdrawer",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "WithdrawCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeProof",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "get_balance_manager_referral_id",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "object",
+                                                        "type": "ID",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "option",
+                                                        "type": "Option",
+                                                        "typeParameters": [
+                                                            {
+                                                                "datatype": {
+                                                                    "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                                    "module": "object",
+                                                                    "type": "ID",
+                                                                    "typeParameters": []
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "get_referral_id",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                                                        "module": "option",
+                                                        "type": "Option",
+                                                        "typeParameters": [
+                                                            {
+                                                                "datatype": {
+                                                                    "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                                    "module": "object",
+                                                                    "type": "ID",
+                                                                    "typeParameters": []
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "id",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "object",
+                                                        "type": "ID",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "mint_deposit_cap",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DepositCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "mint_deposit_cap_internal",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DepositCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "mint_referral",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "object",
+                                                        "type": "ID",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "object",
+                                                        "type": "ID",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "mint_trade_cap",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "mint_trade_cap_internal",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "mint_withdraw_cap",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "WithdrawCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "mint_withdraw_cap_internal",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "WithdrawCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "new",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "new_with_custom_owner",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "new_with_custom_owner_and_caps",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DepositCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "WithdrawCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "new_with_custom_owner_caps",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "DROP"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "registry",
+                                                        "type": "Registry",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DepositCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "WithdrawCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "new_with_custom_owner_caps_v2",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": [
+                                                "DROP"
+                                            ]
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "typeParameter": 0
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "registry",
+                                                        "type": "Registry",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DepositCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "WithdrawCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "new_with_owner",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "owner",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "referral_owner",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DeepBookReferral",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "register_balance_manager",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "registry",
+                                                        "type": "Registry",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "register_manager",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "registry",
+                                                        "type": "Registry",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "revoke_trade_cap",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "object",
+                                                        "type": "ID",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "set_balance_manager_referral",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DeepBookPoolReferral",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "set_referral",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DeepBookReferral",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "trader",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeProof",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": "address"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "unset_balance_manager_referral",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "object",
+                                                        "type": "ID",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "unset_referral",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "validate_deposit_cap",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "DepositCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "validate_owner",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "validate_proof",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeProof",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "validate_trader",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "validate_withdraw_cap",
+                                    "visibility": "PRIVATE",
+                                    "isEntry": false,
+                                    "typeParameters": [],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "WithdrawCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": []
+                                },
+                                {
+                                    "name": "withdraw",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "withdraw_all",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "withdraw_with_cap",
+                                    "visibility": "PUBLIC",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "WithdrawCap",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "tx_context",
+                                                        "type": "TxContext",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "coin",
+                                                        "type": "Coin",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "withdraw_with_proof",
+                                    "visibility": "FRIEND",
+                                    "isEntry": false,
+                                    "typeParameters": [
+                                        {
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "parameters": [
+                                        {
+                                            "signature": {
+                                                "ref": "&mut",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "BalanceManager",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "ref": "&",
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982",
+                                                        "module": "balance_manager",
+                                                        "type": "TradeProof",
+                                                        "typeParameters": []
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "u64"
+                                            }
+                                        },
+                                        {
+                                            "signature": {
+                                                "body": "bool"
+                                            }
+                                        }
+                                    ],
+                                    "return": [
+                                        {
+                                            "signature": {
+                                                "body": {
+                                                    "datatype": {
+                                                        "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                        "module": "balance",
+                                                        "type": "Balance",
+                                                        "typeParameters": [
+                                                            {
+                                                                "typeParameter": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "IndpdGhkcmF3X3dpdGhfcHJvb2Yi"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

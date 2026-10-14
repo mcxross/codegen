@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="GeneratedAptosEdgeCaseTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-09-30T14:47:30.248Z" hostname="Mashates-MacBook-Pro.local" time="0.002">
+  <properties/>
+  <testcase name="everySupportedArgumentHasIndependentBcsBytes[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.001"/>
+  <testcase name="vectorLengthPrefixesAndOptionEmptyVersusNoneAreDistinct[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="signerCountsAndGenericArityArePreserved[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="wideInputsRejectNegativeMalformedAndOverflowValues[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="viewsDecodeBoundaryValuesAndNestedContainers[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="malformedAndOutOfRangeViewNumbersFailInsteadOfCoercing[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="viewReturnCardinalityAndJsonNullAreValidated[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="viewServiceFailuresAndCancellationRemainDistinctFromDecodeFailures[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="signedIntegersUseTwosComplementAndRejectOverflow[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="signedMaximaZeroAndEveryWidthOverflowAreChecked[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="typedObjectsPreserveTypeIdentityWithoutEncodingTheResource[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="nestedOptionsPreserveEveryStateAndRejectMalformedVectors[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="structuredAndMultipleResultsValidateNestedFieldsAndCardinality[macosArm64]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

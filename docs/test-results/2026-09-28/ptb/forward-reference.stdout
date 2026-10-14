@@ -1,0 +1,4 @@
+Dry run failed
+
+Caused by:
+    code: 'Client specified an invalid argument', message: "Error checking transaction input objects: Invalid argument at command 0, argument 0: index 1 is out of bounds"

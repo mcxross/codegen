@@ -1,0 +1,107 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "oracle_market_status",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::internal_oracle_state",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::chainlink_state",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::admin_apis"
+  ],
+  "exposed_functions": [
+    {
+      "name": "from_u32",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u32"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus"
+      ]
+    },
+    {
+      "name": "from_u32_extended",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u32"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus"
+      ]
+    },
+    {
+      "name": "is_open",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "open",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::oracle_market_status::OracleMarketStatus"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "OracleMarketStatus",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Unknown",
+          "fields": []
+        },
+        {
+          "name": "Closed",
+          "fields": []
+        },
+        {
+          "name": "Open",
+          "fields": []
+        },
+        {
+          "name": "PreMarket",
+          "fields": []
+        },
+        {
+          "name": "RegularHours",
+          "fields": []
+        },
+        {
+          "name": "PostMarket",
+          "fields": []
+        },
+        {
+          "name": "Overnight",
+          "fields": []
+        }
+      ]
+    }
+  ]
+}

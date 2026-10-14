@@ -1,0 +1,48 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { structs(first: 50, after: $after) { nodes { \\n        name typeParameters { isPhantom constraints }\\n        fields { name type { signature } }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0x0000000000000000000000000000000000000000000000000000000000000001\",\"after\":null,\"module\":\"option\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                    "module": {
+                        "structs": {
+                            "nodes": [
+                                {
+                                    "name": "Option",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": false,
+                                            "constraints": []
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "vec",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "vector": {
+                                                            "typeParameter": 0
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "Ik9wdGlvbiI="
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

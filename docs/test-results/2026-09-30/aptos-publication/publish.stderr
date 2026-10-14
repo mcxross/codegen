@@ -1,0 +1,6 @@
+Compiling, may take a little while to download git dependencies...
+INCLUDING DEPENDENCY AptosFramework
+INCLUDING DEPENDENCY AptosStdlib
+INCLUDING DEPENDENCY MoveStdlib
+BUILDING codegen_hardening
+Transaction submitted: https://explorer.aptoslabs.com/txn/0xc16d60b4211a20ab3a18d54a08ed32dc44a52f4e46a1c1f8a998c07f81e3c90e?network=devnet

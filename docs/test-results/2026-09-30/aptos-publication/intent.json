@@ -1,0 +1,9 @@
+{
+  "chain": "aptos-testnet",
+  "sender": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+  "sequence": "81",
+  "module": "codegen_hardening_20260930",
+  "maxGas": 100000,
+  "gasUnitPrice": 100,
+  "submissionAttempted": true
+}

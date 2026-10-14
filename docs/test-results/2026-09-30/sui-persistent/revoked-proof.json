@@ -1,0 +1,189 @@
+{
+  "effects": {
+    "messageVersion": "v1",
+    "status": {
+      "status": "failure",
+      "error": "MoveAbort(MoveLocation { module: ModuleId { address: d874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24, name: Identifier(\"balance_manager\") }, function: 46, instruction: 8, function_name: Some(\"validate_trader\") }, 1) in command 0"
+    },
+    "executedEpoch": "1238",
+    "gasUsed": {
+      "computationCost": "1150000",
+      "storageCost": "4567600",
+      "storageRebate": "3543804",
+      "nonRefundableStorageFee": "35796"
+    },
+    "modifiedAtVersions": [
+      {
+        "objectId": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+        "sequenceNumber": "920577115"
+      },
+      {
+        "objectId": "0x7c59fcc672c1def048caef73ddd1bc482ac8cca0207a172a08a56141fd06d75d",
+        "sequenceNumber": "920577113"
+      },
+      {
+        "objectId": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "sequenceNumber": "1"
+      }
+    ],
+    "sharedObjects": [
+      {
+        "objectId": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+        "version": 920577115,
+        "digest": "6UEDsb1chxvwHr5AdysvEyEmDvkrqBmYA2rmsFbLdMzD"
+      }
+    ],
+    "transactionDigest": "kreiJDUxKa6A7cYQcyBkedS7WUZCRg6GdpmuBL3gC1P",
+    "mutated": [
+      {
+        "owner": {
+          "Shared": {
+            "initial_shared_version": 920577109
+          }
+        },
+        "reference": {
+          "objectId": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+          "version": 920577116,
+          "digest": "7K4PAPbgf1qrdyHLJqsfJkJinEW4qP2TqMDPBG2SMYu6"
+        }
+      },
+      {
+        "owner": {
+          "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+        },
+        "reference": {
+          "objectId": "0x7c59fcc672c1def048caef73ddd1bc482ac8cca0207a172a08a56141fd06d75d",
+          "version": 920577116,
+          "digest": "FxLKS8dQB7qrnGrxH1atcmUPkb7bw7DxhCG7Wg3y2M1c"
+        }
+      },
+      {
+        "owner": {
+          "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+        },
+        "reference": {
+          "objectId": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "version": 920577116,
+          "digest": "8cf2KzPgNyT1YMkmBvwiApEtCpytN3Z3dsnxrPcEuKoc"
+        }
+      }
+    ],
+    "gasObject": {
+      "owner": {
+        "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+      },
+      "reference": {
+        "objectId": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "version": 920577116,
+        "digest": "8cf2KzPgNyT1YMkmBvwiApEtCpytN3Z3dsnxrPcEuKoc"
+      }
+    },
+    "dependencies": [
+      "5pFnFnYYTwR9J4NcwTVcPFuJybFWU7n3iw4CAwAQXBWu",
+      "CFJMK5WfXEjFhH8AssMXFpymGd6V8sVjjBgTEhwJNCHV",
+      "F2fBGMLeyvD6WbAwdHoRRPZJvpE2zqXZUxJa6w3QqjVo"
+    ],
+    "abortError": {
+      "module_id": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24::balance_manager",
+      "function": "validate_trader",
+      "error_code": 1
+    }
+  },
+  "events": [],
+  "objectChanges": [
+    {
+      "type": "mutated",
+      "sender": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+      "owner": {
+        "Shared": {
+          "initial_shared_version": 920577109
+        }
+      },
+      "objectType": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982::balance_manager::BalanceManager",
+      "objectId": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+      "version": "920577116",
+      "previousVersion": "920577115",
+      "digest": "7K4PAPbgf1qrdyHLJqsfJkJinEW4qP2TqMDPBG2SMYu6"
+    },
+    {
+      "type": "mutated",
+      "sender": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+      "owner": {
+        "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+      },
+      "objectType": "0xfb28c4cbc6865bd1c897d26aecbe1f8792d1509a20ffec692c800660cbec6982::balance_manager::TradeCap",
+      "objectId": "0x7c59fcc672c1def048caef73ddd1bc482ac8cca0207a172a08a56141fd06d75d",
+      "version": "920577116",
+      "previousVersion": "920577113",
+      "digest": "FxLKS8dQB7qrnGrxH1atcmUPkb7bw7DxhCG7Wg3y2M1c"
+    },
+    {
+      "type": "mutated",
+      "sender": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+      "owner": {
+        "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+      },
+      "objectType": "0x2::coin::Coin<0x2::sui::SUI>",
+      "objectId": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "version": "920577116",
+      "previousVersion": "1",
+      "digest": "8cf2KzPgNyT1YMkmBvwiApEtCpytN3Z3dsnxrPcEuKoc"
+    }
+  ],
+  "balanceChanges": [
+    {
+      "owner": {
+        "AddressOwner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd"
+      },
+      "coinType": "0x2::sui::SUI",
+      "amount": "-2173796"
+    }
+  ],
+  "input": {
+    "messageVersion": "v1",
+    "transaction": {
+      "kind": "ProgrammableTransaction",
+      "inputs": [
+        {
+          "type": "object",
+          "objectType": "sharedObject",
+          "objectId": "0x1c30dbcbb8c2c58a511a7083fe8555defd61b30924cbf7d872128e333d8f6159",
+          "initialSharedVersion": "920577109",
+          "mutable": true
+        },
+        {
+          "type": "object",
+          "objectType": "immOrOwnedObject",
+          "objectId": "0x7c59fcc672c1def048caef73ddd1bc482ac8cca0207a172a08a56141fd06d75d",
+          "version": "920577113",
+          "digest": "7heBCXDHpY8XyM6GSiWKPQYHdXBFSEsSTqsPi34DCFwo"
+        }
+      ],
+      "transactions": [
+        {
+          "MoveCall": {
+            "package": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+            "module": "balance_manager",
+            "function": "generate_proof_as_trader",
+            "arguments": [
+              {
+                "Input": 0
+              },
+              {
+                "Input": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "sender": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+    "gasData": {
+      "payment": [],
+      "owner": "0x48b77db2ba6fb1fae7e87c63ada556606fdd92e9a3cf787c01ab767b8a81cefd",
+      "price": "1000",
+      "budget": "20000000"
+    }
+  },
+  "executionErrorSource": "MoveAbort(MoveLocation { module: ModuleId { address: d874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24, name: Identifier(\"balance_manager\") }, function: 46, instruction: 8, function_name: Some(\"validate_trader\") }, 1)"
+}

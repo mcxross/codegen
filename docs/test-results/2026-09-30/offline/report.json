@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "command": "./gradlew check publishAllPublicationsToConformanceRepository --console=plain",
+  "counts": {
+    "jvmTest": {
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "iosSimulatorArm64Test": {
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "macosArm64Test": {
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "reports": [
+    "offline/junit/codegen-aptos/jvmTest/TEST-xyz.mcxross.codegen.aptos.AptosEdgePlanningTest.xml",
+    "offline/junit/codegen-core/jvmTest/TEST-xyz.mcxross.codegen.core.BackendRegistryTest.xml",
+    "offline/junit/codegen-core/jvmTest/TEST-xyz.mcxross.codegen.core.OwnedOutputWriterTest.xml",
+    "offline/junit/gradle-plugin/test/TEST-xyz.mcxross.codegen.gradle.CodegenTestKitTest.xml",
+    "offline/junit/runtime-sui/iosSimulatorArm64Test/TEST-xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest.xml",
+    "offline/junit/runtime-sui/jvmTest/TEST-xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest.xml",
+    "offline/junit/runtime-sui/jvmTest/TEST-xyz.mcxross.codegen.runtime.sui.SuiRuntimeEncodingTest.xml",
+    "offline/junit/runtime-sui/macosArm64Test/TEST-xyz.mcxross.codegen.runtime.sui.SuiConformanceEncodingTest.xml",
+    "offline/junit/codegen-cli/jvmTest/TEST-xyz.mcxross.codegen.cli.GenerationTest.xml",
+    "offline/junit/codegen-sui/jvmTest/TEST-xyz.mcxross.codegen.sui.SuiTypeOriginTest.xml",
+    "offline/junit/codegen-sui/jvmTest/TEST-xyz.mcxross.codegen.sui.SummaryParserTest.xml",
+    "offline/junit/consumer/iosSimulatorArm64Test/TEST-GeneratedAptosEdgeCaseTest.xml",
+    "offline/junit/consumer/iosSimulatorArm64Test/TEST-GeneratedDecibelTest.xml",
+    "offline/junit/consumer/iosSimulatorArm64Test/TEST-GeneratedDeepBookTest.xml",
+    "offline/junit/consumer/iosSimulatorArm64Test/TEST-GeneratedPtbOracleTest.xml",
+    "offline/junit/consumer/jvmTest/TEST-GeneratedAptosEdgeCaseTest.xml",
+    "offline/junit/consumer/jvmTest/TEST-GeneratedClientBehaviorTest.xml",
+    "offline/junit/consumer/jvmTest/TEST-GeneratedDecibelTest.xml",
+    "offline/junit/consumer/jvmTest/TEST-GeneratedDeepBookTest.xml",
+    "offline/junit/consumer/jvmTest/TEST-GeneratedPtbOracleTest.xml",
+    "offline/junit/consumer/macosArm64Test/TEST-GeneratedAptosEdgeCaseTest.xml",
+    "offline/junit/consumer/macosArm64Test/TEST-GeneratedDecibelTest.xml",
+    "offline/junit/consumer/macosArm64Test/TEST-GeneratedDeepBookTest.xml",
+    "offline/junit/consumer/macosArm64Test/TEST-GeneratedPtbOracleTest.xml"
+  ]
+}

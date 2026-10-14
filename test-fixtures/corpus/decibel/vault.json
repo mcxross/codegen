@@ -1,0 +1,1376 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "vault",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_vault_work",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_api",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_read_api",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_admin_api"
+  ],
+  "exposed_functions": [
+    {
+      "name": "cancel_bulk_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_reserved_collateral",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "u64"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "distribute_fees",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": []
+    },
+    {
+      "name": "activate_vault",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": []
+    },
+    {
+      "name": "approve_become_admin",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": []
+    },
+    {
+      "name": "burn_shares_for_liquidation",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::fungible_asset::FungibleAsset",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "cancel_admin_change_request",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": []
+    },
+    {
+      "name": "cancel_open_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "0x5::order_book_types::OrderId"
+      ],
+      "return": []
+    },
+    {
+      "name": "close_vault",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": []
+    },
+    {
+      "name": "compute_min_shares_for_manager",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "contribute_from_dex_balance",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::account_management_apis::TransferCapability"
+      ],
+      "return": []
+    },
+    {
+      "name": "contribute_funds",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address",
+        "0x1::fungible_asset::FungibleAsset"
+      ],
+      "return": []
+    },
+    {
+      "name": "create_vault",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::dex_accounts::Subaccount>",
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "0x1::string::String",
+        "0x1::string::String",
+        "vector<0x1::string::String>",
+        "0x1::string::String",
+        "0x1::string::String",
+        "0x1::string::String",
+        "u64",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "0x1::object::ConstructorRef",
+        "signer"
+      ]
+    },
+    {
+      "name": "delegate_dex_actions_to",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "address",
+        "0x1::option::Option<u64>"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_max_withdrawable_amount",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_order_ref_market",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::OrderRef"
+      ],
+      "return": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ]
+    },
+    {
+      "name": "get_order_ref_order_id",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::OrderRef"
+      ],
+      "return": [
+        "0x5::order_book_types::OrderId"
+      ]
+    },
+    {
+      "name": "get_order_ref_subaccount",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::OrderRef"
+      ],
+      "return": [
+        "address"
+      ]
+    },
+    {
+      "name": "get_redemption_funds_needed",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "u64"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_vault_admin",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": [
+        "address"
+      ]
+    },
+    {
+      "name": "get_vault_contribution_asset_type",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ]
+    },
+    {
+      "name": "get_vault_net_asset_value",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_vault_net_asset_value_in_contribution_asset",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_vault_num_shares",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_vault_portfolio_subaccounts",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": [
+        "vector<address>"
+      ]
+    },
+    {
+      "name": "get_vault_share_asset_type",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ]
+    },
+    {
+      "name": "get_vault_share_asset_type_public",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ]
+    },
+    {
+      "name": "lock_for_initated_redemption",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "place_force_closing_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::OrderRef>"
+      ]
+    },
+    {
+      "name": "request_admin_change",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "revoke_all_dex_actions_delegations",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": []
+    },
+    {
+      "name": "revoke_dex_actions_delegations",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "vector<address>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_not_respecting_manager_minimum_shares_requirement",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+      ],
+      "return": []
+    },
+    {
+      "name": "try_complete_redemption",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "u64",
+        "bool"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "update_vault_manager_subaccount",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_vault_max_outstanding_shares",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_vault_use_global_redemption_slippage_adjustment",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>",
+        "bool"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "ContributionEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "assets_contributed",
+              "type": "u64"
+            },
+            {
+              "name": "shares_received",
+              "type": "u64"
+            },
+            {
+              "name": "unlock_time_s",
+              "type": "u64"
+            },
+            {
+              "name": "reduction_shares",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FeeDistributionEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "fee_recipient",
+              "type": "address"
+            },
+            {
+              "name": "previous_nav",
+              "type": "u64"
+            },
+            {
+              "name": "previous_shares",
+              "type": "u64"
+            },
+            {
+              "name": "current_nav",
+              "type": "u64"
+            },
+            {
+              "name": "current_shares",
+              "type": "u64"
+            },
+            {
+              "name": "current_fee_amount",
+              "type": "u64"
+            },
+            {
+              "name": "accrued_during_period_fee_shares",
+              "type": "i64"
+            },
+            {
+              "name": "shares_received",
+              "type": "u64"
+            },
+            {
+              "name": "diluted_shares",
+              "type": "u64"
+            },
+            {
+              "name": "min_shares_for_manager",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ManagerRedeemptionRejectedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "shares_tried_to_redeemed",
+              "type": "u64"
+            },
+            {
+              "name": "min_shares_for_manager",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OrderRef",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "subaccount",
+              "type": "address"
+            },
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "order_id",
+              "type": "0x5::order_book_types::OrderId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RedeemptionInitiatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "shares_to_redeem",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RedeemptionSettledEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "shares_redeemed",
+              "type": "u64"
+            },
+            {
+              "name": "assets_received",
+              "type": "u64"
+            },
+            {
+              "name": "outstanding_fee_shares_paid",
+              "type": "u64"
+            },
+            {
+              "name": "slippage_adjustment_bps",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vault",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "admin",
+              "type": "address"
+            },
+            {
+              "name": "vault_manager_subaccount",
+              "type": "address"
+            },
+            {
+              "name": "vault_ref",
+              "type": "0x1::object::ExtendRef"
+            },
+            {
+              "name": "contribution_asset_type",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "share_def",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::VaultShareDef"
+            },
+            {
+              "name": "contribution_config",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::VaultContributionConfig"
+            },
+            {
+              "name": "redemption_config",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::VaultRedemptionConfig"
+            },
+            {
+              "name": "fee_config",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::VaultFeeConfig"
+            },
+            {
+              "name": "fee_state",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::VaultFeeState"
+            },
+            {
+              "name": "portfolio",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::VaultPortfolio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultActivatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "num_shares",
+              "type": "u64"
+            },
+            {
+              "name": "nav",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "name": "V2",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "num_shares",
+              "type": "u64"
+            },
+            {
+              "name": "nav",
+              "type": "u64"
+            },
+            {
+              "name": "respects_manager_minimum_shares_requirement",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultAdminChangeRequest",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "proposed_admin",
+              "type": "address"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultAdminChangedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "admin",
+              "type": "address"
+            },
+            {
+              "name": "new_admin",
+              "type": "address"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultClosedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "closing_num_shares",
+              "type": "u64"
+            },
+            {
+              "name": "closing_nav",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultContributionConfig",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "max_outstanding_shares_when_contributing",
+              "type": "u64"
+            },
+            {
+              "name": "accepts_contributions",
+              "type": "bool"
+            },
+            {
+              "name": "contribution_lockup_duration_s",
+              "type": "u64"
+            }
+          ]
+        },
+        {
+          "name": "V2",
+          "fields": [
+            {
+              "name": "max_outstanding_shares_when_contributing",
+              "type": "u64"
+            },
+            {
+              "name": "state",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::VaultState"
+            },
+            {
+              "name": "contribution_lockup_duration_s",
+              "type": "u64"
+            },
+            {
+              "name": "respects_manager_minimum_shares_requirement",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultContributionConfigUpdatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "max_outstanding_shares_when_contributing",
+              "type": "u64"
+            },
+            {
+              "name": "contribution_lockup_duration_s",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultCreatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "address"
+            },
+            {
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "name": "vault_name",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "vault_description",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "vault_social_links",
+              "type": "vector<0x1::string::String>"
+            },
+            {
+              "name": "vault_share_symbol",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "contribution_asset_type",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "share_asset_type",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            },
+            {
+              "name": "contribution_lockup_duration_s",
+              "type": "u64"
+            },
+            {
+              "name": "dex_primary_subaccount",
+              "type": "address"
+            },
+            {
+              "name": "fee_bps",
+              "type": "u64"
+            },
+            {
+              "name": "vault_manager_subaccount",
+              "type": "address"
+            },
+            {
+              "name": "fee_interval_s",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultFeeConfig",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "fee_bps",
+              "type": "u64"
+            },
+            {
+              "name": "fee_interval_s",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultFeeConfigUpdatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "fee_bps",
+              "type": "u64"
+            },
+            {
+              "name": "fee_interval_s",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultFeeState",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "last_fee_distribution_time_s",
+              "type": "u64"
+            },
+            {
+              "name": "last_fee_distribution_nav",
+              "type": "u64"
+            },
+            {
+              "name": "last_fee_distribution_shares",
+              "type": "u64"
+            },
+            {
+              "name": "outstanding_fee_shares",
+              "type": "i64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultMetadata",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault_name",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "vault_description",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "vault_social_links",
+              "type": "vector<0x1::string::String>"
+            },
+            {
+              "name": "vault_share_symbol",
+              "type": "0x1::string::String"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultPortfolio",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "dex_primary_subaccount",
+              "type": "address"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultRedemptionConfig",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "use_global_redemption_slippage_adjustment",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultRedemptionConfigUpdatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "use_global_redemption_slippage_adjustment",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultShareDef",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "share_asset_type",
+              "type": "0x1::object::Object<0x1::fungible_asset::Metadata>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultState",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "NewNotActivated",
+          "fields": []
+        },
+        {
+          "name": "Active",
+          "fields": []
+        },
+        {
+          "name": "Closed",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "VaultVaultManagerSubaccountUpdatedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "vault",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault::Vault>"
+            },
+            {
+              "name": "vault_manager_subaccount",
+              "type": "address"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

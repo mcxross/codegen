@@ -1,0 +1,122 @@
+Calculating task graph as configuration cache cannot be reused because the set of Gradle properties has changed: the value of 'testnetOperation' was changed.
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+
+> Configure project :codegen-aptos
+w: ⚠️ Deprecated Gradle Version
+The used Gradle version (Gradle 8.13) is deprecated and will not be supported in future Kotlin Gradle Plugin releases.
+The minimum supported Gradle version will become Gradle 8.14.4 in Kotlin 2.5.0.
+
+This warning can be suppressed in 'gradle.properties':
+    kotlin.suppressGradlePluginWarnings=DeprecatedGradleVersionWarning
+Solution: Please update the Gradle version to at least Gradle 8.14.4.
+
+w: ⚠️ Native task 'macosX64Test' is disabled
+Task 'macosX64Test' for target 'macos_x64' cannot run on the current host (macos_arm64).
+Reason: tests can only run on macos_x64
+Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
+
+
+> Task :codegen-aptos:jvmProcessResources NO-SOURCE
+> Task :codegen-cli:jvmTestProcessResources NO-SOURCE
+> Task :codegen-sui:jvmProcessResources NO-SOURCE
+> Task :codegen-core:jvmProcessResources NO-SOURCE
+> Task :codegen-network:jvmProcessResources NO-SOURCE
+> Task :codegen-cli:jvmProcessResources NO-SOURCE
+> Task :codegen-core:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-cli:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-network:kmpPartiallyResolvedDependenciesChecker
+> Task :runtime-aptos:kmpPartiallyResolvedDependenciesChecker
+> Task :consumer-fixture:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-core:generateCodegenVersion UP-TO-DATE
+> Task :codegen-sui:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-aptos:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-move:jvmProcessResources NO-SOURCE
+> Task :codegen-move:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-aptos:processJvmMainResources SKIPPED
+> Task :codegen-sui:processJvmMainResources SKIPPED
+> Task :codegen-sui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-cli:processJvmTestResources SKIPPED
+> Task :codegen-network:processJvmMainResources SKIPPED
+> Task :codegen-cli:processJvmMainResources SKIPPED
+> Task :codegen-core:processJvmMainResources SKIPPED
+> Task :codegen-move:processJvmMainResources SKIPPED
+> Task :codegen-move:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :runtime-aptos:jvmProcessResources NO-SOURCE
+> Task :consumer-fixture:jvmProcessResources NO-SOURCE
+> Task :codegen-aptos:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :consumer-fixture:jvmTestProcessResources NO-SOURCE
+> Task :codegen-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-cli:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :runtime-aptos:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-network:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :runtime-sui:jvmProcessResources NO-SOURCE
+> Task :consumer-fixture:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :runtime-aptos:processJvmMainResources SKIPPED
+> Task :runtime-sui:kmpPartiallyResolvedDependenciesChecker
+> Task :consumer-fixture:processJvmTestResources SKIPPED
+> Task :runtime-sui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :consumer-fixture:processJvmMainResources SKIPPED
+> Task :runtime-sui:processJvmMainResources SKIPPED
+> Task :runtime-aptos:compileKotlinJvm UP-TO-DATE
+> Task :runtime-sui:compileKotlinJvm UP-TO-DATE
+> Task :codegen-core:compileKotlinJvm UP-TO-DATE
+> Task :runtime-aptos:compileJvmMainJava NO-SOURCE
+> Task :codegen-core:compileJvmMainJava NO-SOURCE
+> Task :runtime-aptos:jvmMainClasses UP-TO-DATE
+> Task :codegen-core:jvmMainClasses UP-TO-DATE
+> Task :runtime-sui:compileJvmMainJava NO-SOURCE
+> Task :runtime-sui:jvmMainClasses UP-TO-DATE
+> Task :runtime-sui:jvmJar UP-TO-DATE
+> Task :codegen-core:jvmJar UP-TO-DATE
+> Task :runtime-aptos:jvmJar UP-TO-DATE
+> Task :codegen-move:compileKotlinJvm UP-TO-DATE
+> Task :codegen-network:compileKotlinJvm UP-TO-DATE
+> Task :codegen-move:compileJvmMainJava NO-SOURCE
+> Task :codegen-network:compileJvmMainJava NO-SOURCE
+> Task :codegen-move:jvmMainClasses UP-TO-DATE
+> Task :codegen-network:jvmMainClasses UP-TO-DATE
+> Task :codegen-network:jvmJar UP-TO-DATE
+> Task :codegen-move:jvmJar UP-TO-DATE
+> Task :codegen-aptos:compileKotlinJvm UP-TO-DATE
+> Task :codegen-sui:compileKotlinJvm UP-TO-DATE
+> Task :codegen-aptos:compileJvmMainJava NO-SOURCE
+> Task :codegen-aptos:jvmMainClasses UP-TO-DATE
+> Task :codegen-sui:compileJvmMainJava NO-SOURCE
+> Task :codegen-sui:jvmMainClasses UP-TO-DATE
+> Task :codegen-aptos:jvmJar UP-TO-DATE
+> Task :codegen-sui:jvmJar UP-TO-DATE
+> Task :codegen-cli:compileKotlinJvm UP-TO-DATE
+> Task :codegen-cli:compileJvmMainJava NO-SOURCE
+> Task :codegen-cli:jvmMainClasses UP-TO-DATE
+> Task :codegen-cli:jvmJar UP-TO-DATE
+> Task :codegen-cli:generateSample UP-TO-DATE
+> Task :codegen-cli:compileTestKotlinJvm UP-TO-DATE
+> Task :codegen-cli:compileJvmTestJava NO-SOURCE
+> Task :codegen-cli:jvmTestClasses UP-TO-DATE
+> Task :codegen-cli:generateCorpus UP-TO-DATE
+> Task :codegen-cli:generateDecibelCompatibility UP-TO-DATE
+> Task :consumer-fixture:compileKotlinJvm UP-TO-DATE
+> Task :consumer-fixture:compileJvmMainJava NO-SOURCE
+> Task :consumer-fixture:jvmMainClasses UP-TO-DATE
+> Task :consumer-fixture:jvmJar UP-TO-DATE
+> Task :consumer-fixture:compileTestKotlinJvm UP-TO-DATE
+> Task :consumer-fixture:compileJvmTestJava NO-SOURCE
+> Task :consumer-fixture:jvmTestClasses UP-TO-DATE
+> Task :consumer-fixture:prepareSuiTrading
+
+[Incubating] Problems report is available at: file:///Users/eieiron/dev/codegen/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 6s
+43 actionable tasks: 10 executed, 33 up-to-date
+Configuration cache entry stored.

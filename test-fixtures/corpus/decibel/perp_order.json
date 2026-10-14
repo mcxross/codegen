@@ -1,0 +1,334 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "perp_order",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_placement_utils",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::liquidation",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine"
+  ],
+  "exposed_functions": [
+    {
+      "name": "get_order_id",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestExtendedArgs"
+      ],
+      "return": [
+        "0x5::order_book_types::OrderId"
+      ]
+    },
+    {
+      "name": "get_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "common_as_inner",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs"
+      ],
+      "return": [
+        "u64",
+        "u64",
+        "bool",
+        "0x5::order_book_types::TimeInForce",
+        "0x1::option::Option<0x1::string::String>"
+      ]
+    },
+    {
+      "name": "common_into_inner",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs"
+      ],
+      "return": [
+        "u64",
+        "u64",
+        "bool",
+        "0x5::order_book_types::TimeInForce",
+        "0x1::option::Option<0x1::string::String>"
+      ]
+    },
+    {
+      "name": "extended_as_inner",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestExtendedArgs"
+      ],
+      "return": [
+        "address",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs",
+        "0x5::order_book_types::OrderId",
+        "0x1::option::Option<0x5::order_book_types::TriggerCondition>"
+      ]
+    },
+    {
+      "name": "extended_into_inner",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestExtendedArgs"
+      ],
+      "return": [
+        "address",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs",
+        "0x5::order_book_types::OrderId",
+        "0x1::option::Option<0x5::order_book_types::TriggerCondition>"
+      ]
+    },
+    {
+      "name": "get_common_args",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestExtendedArgs"
+      ],
+      "return": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs"
+      ]
+    },
+    {
+      "name": "get_is_buy",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "get_orig_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "new_empty_order_tp_sl_args",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestTpSlArgs"
+      ]
+    },
+    {
+      "name": "new_order_common_args",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "u64",
+        "u64",
+        "bool",
+        "0x5::order_book_types::TimeInForce",
+        "0x1::option::Option<0x1::string::String>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs"
+      ]
+    },
+    {
+      "name": "new_order_extended_args",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs",
+        "0x5::order_book_types::OrderId",
+        "0x1::option::Option<0x5::order_book_types::TriggerCondition>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestExtendedArgs"
+      ]
+    },
+    {
+      "name": "new_order_tp_sl_args",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestTpSlArgs"
+      ]
+    },
+    {
+      "name": "tpsl_into_inner",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestTpSlArgs"
+      ],
+      "return": [
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>",
+        "0x1::option::Option<u64>"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "PerpOrderRequestCommonArgs",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "price",
+              "type": "u64"
+            },
+            {
+              "name": "orig_size",
+              "type": "u64"
+            },
+            {
+              "name": "is_buy",
+              "type": "bool"
+            },
+            {
+              "name": "time_in_force",
+              "type": "0x5::order_book_types::TimeInForce"
+            },
+            {
+              "name": "client_order_id",
+              "type": "0x1::option::Option<0x1::string::String>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PerpOrderRequestExtendedArgs",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "common_args",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_order::PerpOrderRequestCommonArgs"
+            },
+            {
+              "name": "order_id",
+              "type": "0x5::order_book_types::OrderId"
+            },
+            {
+              "name": "trigger_condition",
+              "type": "0x1::option::Option<0x5::order_book_types::TriggerCondition>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PerpOrderRequestTpSlArgs",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "tp_trigger_price",
+              "type": "0x1::option::Option<u64>"
+            },
+            {
+              "name": "tp_limit_price",
+              "type": "0x1::option::Option<u64>"
+            },
+            {
+              "name": "sl_trigger_price",
+              "type": "0x1::option::Option<u64>"
+            },
+            {
+              "name": "sl_limit_price",
+              "type": "0x1::option::Option<u64>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

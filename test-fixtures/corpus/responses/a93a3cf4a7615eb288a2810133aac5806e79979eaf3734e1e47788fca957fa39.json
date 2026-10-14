@@ -1,0 +1,43 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $after: String) { object(address: $id) { asMovePackage { address typeOrigins { module struct definingId } modules(first: 50, after: $after) { nodes { name } pageInfo { hasNextPage endCursor } } } } }\",\"variables\":{\"id\":\"0x0b9027e4acbee600191d76daa80839e8aa14a77599b9b292ccd611b30364079f\",\"after\":null}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0x0b9027e4acbee600191d76daa80839e8aa14a77599b9b292ccd611b30364079f",
+                    "typeOrigins": [
+                        {
+                            "module": "codegen_ptb",
+                            "struct": "Box",
+                            "definingId": "0x0b9027e4acbee600191d76daa80839e8aa14a77599b9b292ccd611b30364079f"
+                        },
+                        {
+                            "module": "codegen_ptb",
+                            "struct": "Ticket",
+                            "definingId": "0x0b9027e4acbee600191d76daa80839e8aa14a77599b9b292ccd611b30364079f"
+                        },
+                        {
+                            "module": "codegen_ptb",
+                            "struct": "Verified",
+                            "definingId": "0x0b9027e4acbee600191d76daa80839e8aa14a77599b9b292ccd611b30364079f"
+                        }
+                    ],
+                    "modules": {
+                        "nodes": [
+                            {
+                                "name": "codegen_ptb"
+                            }
+                        ],
+                        "pageInfo": {
+                            "hasNextPage": false,
+                            "endCursor": "ImNvZGVnZW5fcHRiIg=="
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

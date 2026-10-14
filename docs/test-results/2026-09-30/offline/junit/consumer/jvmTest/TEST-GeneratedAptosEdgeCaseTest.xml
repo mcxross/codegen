@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="GeneratedAptosEdgeCaseTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-09-30T14:58:00.693Z" hostname="Mashates-MacBook-Pro.local" time="0.073">
+  <properties/>
+  <testcase name="signedMaximaZeroAndEveryWidthOverflowAreChecked()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.036"/>
+  <testcase name="structuredAndMultipleResultsValidateNestedFieldsAndCardinality()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.01"/>
+  <testcase name="everySupportedArgumentHasIndependentBcsBytes()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.005"/>
+  <testcase name="vectorLengthPrefixesAndOptionEmptyVersusNoneAreDistinct()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.006"/>
+  <testcase name="signerCountsAndGenericArityArePreserved()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.001"/>
+  <testcase name="viewsDecodeBoundaryValuesAndNestedContainers()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.001"/>
+  <testcase name="typedObjectsPreserveTypeIdentityWithoutEncodingTheResource()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.007"/>
+  <testcase name="nestedOptionsPreserveEveryStateAndRejectMalformedVectors()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.001"/>
+  <testcase name="wideInputsRejectNegativeMalformedAndOverflowValues()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="signedIntegersUseTwosComplementAndRejectOverflow()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="malformedAndOutOfRangeViewNumbersFailInsteadOfCoercing()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.0"/>
+  <testcase name="viewReturnCardinalityAndJsonNullAreValidated()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.001"/>
+  <testcase name="viewServiceFailuresAndCancellationRemainDistinctFromDecodeFailures()[jvm]" classname="GeneratedAptosEdgeCaseTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

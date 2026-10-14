@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="xyz.mcxross.codegen.core.BackendRegistryTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-09-30T09:51:48.673Z" hostname="Mashates-MacBook-Pro.local" time="0.053">
+  <properties/>
+  <testcase name="externalBackendRegistersWithoutCoreChanges()[jvm]" classname="xyz.mcxross.codegen.core.BackendRegistryTest" time="0.053"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

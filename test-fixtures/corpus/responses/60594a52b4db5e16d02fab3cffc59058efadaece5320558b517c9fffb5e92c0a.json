@@ -1,0 +1,140 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { structs(first: 50, after: $after) { nodes { \\n        name typeParameters { isPhantom constraints }\\n        fields { name type { signature } }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24\",\"after\":null,\"module\":\"ewma\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+                    "module": {
+                        "structs": {
+                            "nodes": [
+                                {
+                                    "name": "EWMAState",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "mean",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "variance",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "alpha",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "z_score_threshold",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "additional_taker_fee",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "last_updated_timestamp",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "enabled",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "bool"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "EWMAUpdate",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "pool_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "ID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "gas_price",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "mean",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "variance",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "timestamp",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "IkVXTUFVcGRhdGUi"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

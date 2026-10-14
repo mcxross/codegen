@@ -1,0 +1,344 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "vault_share_asset",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault"
+  ],
+  "exposed_functions": [
+    {
+      "name": "can_withdraw",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "address",
+        "u64"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "burn_redeemed_shares_from",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "address",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "burn_vault_shares",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::fungible_asset::FungibleAsset"
+      ],
+      "return": []
+    },
+    {
+      "name": "cleanup_expired_entries",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "create_vault_shares",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0x1::string::String",
+        "0x1::string::String",
+        "0x1::string::String",
+        "0x1::string::String",
+        "u8"
+      ],
+      "return": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>"
+      ]
+    },
+    {
+      "name": "get_user_unlocked_balance",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "address"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_user_unlocked_balance_public",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "address"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "lock_for_redemption",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "address",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "mint_and_deposit_with_lockup",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "address",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "mint_and_deposit_without_lockup",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "address",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "unlock_for_redemption",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "address",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "update_manager_min_amount",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0x1::fungible_asset::Metadata>",
+        "address",
+        "u64",
+        "bool"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "vault_share_withdraw",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "key"
+          ]
+        }
+      ],
+      "params": [
+        "0x1::object::Object<T0>",
+        "u64",
+        "&0x1::fungible_asset::TransferRef"
+      ],
+      "return": [
+        "0x1::fungible_asset::FungibleAsset"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "LockedEntry",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "amount",
+              "type": "u64"
+            },
+            {
+              "name": "unlock_time_s",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PrimaryStoreLockups",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "contribution_lockup_entries",
+              "type": "vector<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_share_asset::LockedEntry>"
+            },
+            {
+              "name": "pending_redemption_amount",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultLockupRegistry",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "primary_store_lockups",
+              "type": "0x1::table::Table<address, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::vault_share_asset::PrimaryStoreLockups>"
+            },
+            {
+              "name": "manager_store_address",
+              "type": "address"
+            },
+            {
+              "name": "manager_min_amount",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VaultShareConfig",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "mint_ref",
+              "type": "0x1::fungible_asset::MintRef"
+            },
+            {
+              "name": "burn_ref",
+              "type": "0x1::fungible_asset::BurnRef"
+            },
+            {
+              "name": "transfer_ref",
+              "type": "0x1::fungible_asset::TransferRef"
+            },
+            {
+              "name": "vault_ref",
+              "type": "0x1::object::ExtendRef"
+            }
+          ]
+        },
+        {
+          "name": "V2",
+          "fields": [
+            {
+              "name": "mint_ref",
+              "type": "0x1::fungible_asset::MintRef"
+            },
+            {
+              "name": "burn_ref",
+              "type": "0x1::fungible_asset::BurnRef"
+            },
+            {
+              "name": "transfer_ref",
+              "type": "0x1::fungible_asset::TransferRef"
+            },
+            {
+              "name": "vault_ref",
+              "type": "0x1::object::ExtendRef"
+            },
+            {
+              "name": "mutate_metadata_ref",
+              "type": "0x1::fungible_asset::MutateMetadataRef"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

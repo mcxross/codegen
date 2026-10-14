@@ -1,0 +1,166 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $module: String!, $after: String) { object(address: $id) { asMovePackage { address module(name: $module) { structs(first: 50, after: $after) { nodes { \\n        name typeParameters { isPhantom constraints }\\n        fields { name type { signature } }\\n       } pageInfo { hasNextPage endCursor } } } } } }\",\"variables\":{\"id\":\"0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24\",\"after\":null,\"module\":\"big_vector\"}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+                    "module": {
+                        "structs": {
+                            "nodes": [
+                                {
+                                    "name": "BigVector",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": true,
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "datatype": {
+                                                            "package": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                                                            "module": "object",
+                                                            "type": "UID",
+                                                            "typeParameters": []
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "depth",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u8"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "length",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "max_slice_size",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "max_fan_out",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "root_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "last_id",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Slice",
+                                    "typeParameters": [
+                                        {
+                                            "isPhantom": false,
+                                            "constraints": [
+                                                "STORE"
+                                            ]
+                                        }
+                                    ],
+                                    "fields": [
+                                        {
+                                            "name": "prev",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "next",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "keys",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "vector": "u128"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "name": "vals",
+                                            "type": {
+                                                "signature": {
+                                                    "body": {
+                                                        "vector": {
+                                                            "typeParameter": 0
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "SliceRef",
+                                    "typeParameters": [],
+                                    "fields": [
+                                        {
+                                            "name": "ix",
+                                            "type": {
+                                                "signature": {
+                                                    "body": "u64"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "pageInfo": {
+                                "hasNextPage": false,
+                                "endCursor": "IlNsaWNlUmVmIg=="
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

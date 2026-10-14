@@ -1,0 +1,251 @@
+{
+  "version": "11500649060",
+  "hash": "0x1b9637411de838b8cc7fdc3db4f60c7b7327a6ba778c7830288c711e1f589824",
+  "state_change_hash": "0x37c6aa387db154e1636852f65a5e1724a3cca2d9918e851ef31647905387c798",
+  "event_root_hash": "0xd21ec95cc049c1fcc84939f0b31643a7b28d953e6a670413a5333b403765a092",
+  "state_checkpoint_hash": null,
+  "gas_used": "31",
+  "success": true,
+  "vm_status": "Executed successfully",
+  "accumulator_root_hash": "0x1380d6bdca7cb7cad3967f9da1d062d9dc399c9067a0530a33c4be92b6d533d2",
+  "changes": [
+    {
+      "address": "0xa",
+      "state_key_hash": "0x1db5441d8fa4229c5844f73fd66da4ad8176cb8793d8b3a7f6ca858722030043",
+      "data": {
+        "type": "0x1::coin::PairedCoinType",
+        "data": {
+          "type": {
+            "account_address": "0x1",
+            "module_name": "0x6170746f735f636f696e",
+            "struct_name": "0x4170746f73436f696e"
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xa",
+      "state_key_hash": "0x1db5441d8fa4229c5844f73fd66da4ad8176cb8793d8b3a7f6ca858722030043",
+      "data": {
+        "type": "0x1::coin::PairedFungibleAssetRefs",
+        "data": {
+          "burn_ref_opt": {
+            "vec": [
+              {
+                "metadata": {
+                  "inner": "0xa"
+                }
+              }
+            ]
+          },
+          "mint_ref_opt": {
+            "vec": [
+              {
+                "metadata": {
+                  "inner": "0xa"
+                }
+              }
+            ]
+          },
+          "transfer_ref_opt": {
+            "vec": [
+              {
+                "metadata": {
+                  "inner": "0xa"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xa",
+      "state_key_hash": "0x1db5441d8fa4229c5844f73fd66da4ad8176cb8793d8b3a7f6ca858722030043",
+      "data": {
+        "type": "0x1::fungible_asset::ConcurrentSupply",
+        "data": {
+          "current": {
+            "max_value": "340282366920938463463374607431768211455",
+            "value": "5834703567399778129210"
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xa",
+      "state_key_hash": "0x1db5441d8fa4229c5844f73fd66da4ad8176cb8793d8b3a7f6ca858722030043",
+      "data": {
+        "type": "0x1::fungible_asset::Metadata",
+        "data": {
+          "decimals": 8,
+          "icon_uri": "",
+          "name": "Aptos Coin",
+          "project_uri": "",
+          "symbol": "APT"
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xa",
+      "state_key_hash": "0x1db5441d8fa4229c5844f73fd66da4ad8176cb8793d8b3a7f6ca858722030043",
+      "data": {
+        "type": "0x1::object::ObjectCore",
+        "data": {
+          "allow_ungated_transfer": true,
+          "guid_creation_num": "1125899906842625",
+          "owner": "0x1",
+          "transfer_events": {
+            "counter": "0",
+            "guid": {
+              "id": {
+                "addr": "0xa",
+                "creation_num": "1125899906842624"
+              }
+            }
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xa",
+      "state_key_hash": "0x1db5441d8fa4229c5844f73fd66da4ad8176cb8793d8b3a7f6ca858722030043",
+      "data": {
+        "type": "0x1::primary_fungible_store::DeriveRefPod",
+        "data": {
+          "metadata_derive_ref": {
+            "self": "0xa"
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0x95840ad0aaf396ca0255cda81e9d48cbf6e9ad85e37a169409d7d9b27d6b0be0",
+      "state_key_hash": "0x94542e6391420fe84482a02c94a6def096925ebc617440f4b18b0321e4ef8f17",
+      "data": {
+        "type": "0x1::fungible_asset::FungibleStore",
+        "data": {
+          "balance": "7433470100",
+          "frozen": false,
+          "metadata": {
+            "inner": "0xa"
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0x95840ad0aaf396ca0255cda81e9d48cbf6e9ad85e37a169409d7d9b27d6b0be0",
+      "state_key_hash": "0x94542e6391420fe84482a02c94a6def096925ebc617440f4b18b0321e4ef8f17",
+      "data": {
+        "type": "0x1::object::ObjectCore",
+        "data": {
+          "allow_ungated_transfer": false,
+          "guid_creation_num": "1125899906842625",
+          "owner": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+          "transfer_events": {
+            "counter": "0",
+            "guid": {
+              "id": {
+                "addr": "0x95840ad0aaf396ca0255cda81e9d48cbf6e9ad85e37a169409d7d9b27d6b0be0",
+                "creation_num": "1125899906842624"
+              }
+            }
+          }
+        }
+      },
+      "type": "write_resource"
+    },
+    {
+      "address": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+      "state_key_hash": "0x5921b3b54f1c3c8b2b1ad9c28d2f7c0f646ad2f624586a3c650186b82f9e6be9",
+      "data": {
+        "type": "0x1::account::Account",
+        "data": {
+          "authentication_key": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+          "coin_register_events": {
+            "counter": "0",
+            "guid": {
+              "id": {
+                "addr": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+                "creation_num": "0"
+              }
+            }
+          },
+          "guid_creation_num": "2",
+          "key_rotation_events": {
+            "counter": "0",
+            "guid": {
+              "id": {
+                "addr": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+                "creation_num": "1"
+              }
+            }
+          },
+          "rotation_capability_offer": {
+            "for": {
+              "vec": []
+            }
+          },
+          "sequence_number": "83",
+          "signer_capability_offer": {
+            "for": {
+              "vec": []
+            }
+          }
+        }
+      },
+      "type": "write_resource"
+    }
+  ],
+  "sender": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+  "sequence_number": "82",
+  "max_gas_amount": "20000",
+  "gas_unit_price": "100",
+  "expiration_timestamp_secs": "1790761589",
+  "payload": {
+    "function": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b::codegen_hardening_20260930::check_signed",
+    "type_arguments": [],
+    "arguments": [
+      -1,
+      -1,
+      -1,
+      "-1",
+      "-1",
+      "-1"
+    ],
+    "type": "entry_function_payload"
+  },
+  "signature": {
+    "public_key": "0x2110858c17438e9f1d0ef6db48482746d9306a345fc192f4e01868d0b7dfaa2b",
+    "signature": "0xdcce254324156b237966ec4098d2bbdcfcdb36f7ecbdf414fe62446970f88c8381b0f2327024a9be9f5894b2bb0b6b0bb7d15d41c2c321c74a08a89784787601",
+    "type": "ed25519_signature"
+  },
+  "replay_protection_nonce": null,
+  "txn_limits_request": null,
+  "events": [
+    {
+      "guid": {
+        "creation_number": "0",
+        "account_address": "0x0"
+      },
+      "sequence_number": "0",
+      "type": "0x1::transaction_fee::FeeStatement",
+      "data": {
+        "execution_gas_units": "30",
+        "io_gas_units": "1",
+        "storage_fee_octas": "0",
+        "storage_fee_refund_octas": "0",
+        "total_charge_gas_units": "31"
+      }
+    }
+  ],
+  "timestamp": "1790761471712761",
+  "type": "user_transaction"
+}

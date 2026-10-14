@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="GeneratedDeepBookTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-09-30T14:47:30.250Z" hostname="Mashates-MacBook-Pro.local" time="0.0">
+  <properties/>
+  <testcase name="lifecycleUsesGeneratedTargetsAndComposesResults[macosArm64]" classname="GeneratedDeepBookTest" time="0.0"/>
+  <testcase name="upgradedPackageKeepsDefiningTypeInFunctionAbi[macosArm64]" classname="GeneratedDeepBookTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

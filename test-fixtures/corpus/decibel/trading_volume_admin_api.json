@@ -1,0 +1,47 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "trading_volume_admin_api",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "admin_install_global_volume",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::TradingVolumeBucketType",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeHistorySnapshot"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_perp_and_take_writer_cap",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeWriterCap"
+      ]
+    },
+    {
+      "name": "register_spot_and_take_writer_cap",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeWriterCap"
+      ]
+    }
+  ],
+  "structs": []
+}

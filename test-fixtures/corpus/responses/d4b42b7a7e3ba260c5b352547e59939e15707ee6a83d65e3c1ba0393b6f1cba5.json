@@ -1,0 +1,141 @@
+{
+    "method": "POST",
+    "url": "https://graphql.testnet.sui.io/graphql",
+    "request": "{\"query\":\"query($id: SuiAddress!, $after: String) { object(address: $id) { asMovePackage { address typeOrigins { module struct definingId } modules(first: 50, after: $after) { nodes { name } pageInfo { hasNextPage endCursor } } } } }\",\"variables\":{\"id\":\"0x0000000000000000000000000000000000000000000000000000000000000001\",\"after\":null}}",
+    "response": {
+        "data": {
+            "object": {
+                "asMovePackage": {
+                    "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                    "typeOrigins": [
+                        {
+                            "module": "fixed_point32",
+                            "struct": "FixedPoint32",
+                            "definingId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+                        },
+                        {
+                            "module": "internal",
+                            "struct": "Permit",
+                            "definingId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+                        },
+                        {
+                            "module": "option",
+                            "struct": "Option",
+                            "definingId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+                        },
+                        {
+                            "module": "ascii",
+                            "struct": "String",
+                            "definingId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+                        },
+                        {
+                            "module": "ascii",
+                            "struct": "Char",
+                            "definingId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+                        },
+                        {
+                            "module": "bit_vector",
+                            "struct": "BitVector",
+                            "definingId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+                        },
+                        {
+                            "module": "string",
+                            "struct": "String",
+                            "definingId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+                        },
+                        {
+                            "module": "type_name",
+                            "struct": "TypeName",
+                            "definingId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+                        },
+                        {
+                            "module": "uq32_32",
+                            "struct": "UQ32_32",
+                            "definingId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+                        },
+                        {
+                            "module": "uq64_64",
+                            "struct": "UQ64_64",
+                            "definingId": "0x0000000000000000000000000000000000000000000000000000000000000001"
+                        }
+                    ],
+                    "modules": {
+                        "nodes": [
+                            {
+                                "name": "address"
+                            },
+                            {
+                                "name": "ascii"
+                            },
+                            {
+                                "name": "bcs"
+                            },
+                            {
+                                "name": "bit_vector"
+                            },
+                            {
+                                "name": "bool"
+                            },
+                            {
+                                "name": "debug"
+                            },
+                            {
+                                "name": "fixed_point32"
+                            },
+                            {
+                                "name": "hash"
+                            },
+                            {
+                                "name": "internal"
+                            },
+                            {
+                                "name": "macros"
+                            },
+                            {
+                                "name": "option"
+                            },
+                            {
+                                "name": "string"
+                            },
+                            {
+                                "name": "type_name"
+                            },
+                            {
+                                "name": "u128"
+                            },
+                            {
+                                "name": "u16"
+                            },
+                            {
+                                "name": "u256"
+                            },
+                            {
+                                "name": "u32"
+                            },
+                            {
+                                "name": "u64"
+                            },
+                            {
+                                "name": "u8"
+                            },
+                            {
+                                "name": "uq32_32"
+                            },
+                            {
+                                "name": "uq64_64"
+                            },
+                            {
+                                "name": "vector"
+                            }
+                        ],
+                        "pageInfo": {
+                            "hasNextPage": false,
+                            "endCursor": "InZlY3RvciI="
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "nextCursor": null
+}

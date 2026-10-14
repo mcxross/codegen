@@ -1,0 +1,96 @@
+Reusing configuration cache.
+> Task :codegen-aptos:jvmProcessResources NO-SOURCE
+> Task :codegen-cli:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-aptos:processJvmMainResources SKIPPED
+> Task :consumer-fixture:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-cli:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :consumer-fixture:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :runtime-aptos:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-cli:jvmProcessResources NO-SOURCE
+> Task :codegen-core:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-sui:jvmProcessResources NO-SOURCE
+> Task :codegen-core:jvmProcessResources NO-SOURCE
+> Task :codegen-aptos:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-network:jvmProcessResources NO-SOURCE
+> Task :codegen-move:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-move:jvmProcessResources NO-SOURCE
+> Task :runtime-aptos:jvmProcessResources NO-SOURCE
+> Task :codegen-core:generateCodegenVersion UP-TO-DATE
+> Task :codegen-network:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-sui:kmpPartiallyResolvedDependenciesChecker
+> Task :runtime-aptos:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-cli:jvmTestProcessResources NO-SOURCE
+> Task :codegen-aptos:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-move:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-move:processJvmMainResources SKIPPED
+> Task :codegen-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-sui:processJvmMainResources SKIPPED
+> Task :codegen-cli:processJvmMainResources SKIPPED
+> Task :codegen-cli:processJvmTestResources SKIPPED
+> Task :codegen-network:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-core:processJvmMainResources SKIPPED
+> Task :runtime-sui:jvmProcessResources NO-SOURCE
+> Task :codegen-sui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :consumer-fixture:jvmProcessResources NO-SOURCE
+> Task :consumer-fixture:processJvmMainResources SKIPPED
+> Task :codegen-network:processJvmMainResources SKIPPED
+> Task :runtime-sui:kmpPartiallyResolvedDependenciesChecker
+> Task :runtime-aptos:processJvmMainResources SKIPPED
+> Task :runtime-sui:processJvmMainResources SKIPPED
+> Task :runtime-sui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-core:compileKotlinJvm UP-TO-DATE
+> Task :runtime-aptos:compileKotlinJvm UP-TO-DATE
+> Task :runtime-sui:compileKotlinJvm UP-TO-DATE
+> Task :runtime-aptos:compileJvmMainJava NO-SOURCE
+> Task :codegen-core:compileJvmMainJava NO-SOURCE
+> Task :runtime-sui:compileJvmMainJava NO-SOURCE
+> Task :runtime-aptos:jvmMainClasses UP-TO-DATE
+> Task :codegen-core:jvmMainClasses UP-TO-DATE
+> Task :runtime-sui:jvmMainClasses UP-TO-DATE
+> Task :runtime-aptos:jvmJar UP-TO-DATE
+> Task :codegen-core:jvmJar UP-TO-DATE
+> Task :runtime-sui:jvmJar UP-TO-DATE
+> Task :codegen-move:compileKotlinJvm UP-TO-DATE
+> Task :codegen-network:compileKotlinJvm UP-TO-DATE
+> Task :codegen-move:compileJvmMainJava NO-SOURCE
+> Task :codegen-move:jvmMainClasses UP-TO-DATE
+> Task :codegen-network:compileJvmMainJava NO-SOURCE
+> Task :codegen-network:jvmMainClasses UP-TO-DATE
+> Task :codegen-move:jvmJar UP-TO-DATE
+> Task :codegen-network:jvmJar UP-TO-DATE
+> Task :codegen-sui:compileKotlinJvm UP-TO-DATE
+> Task :codegen-sui:compileJvmMainJava NO-SOURCE
+> Task :codegen-sui:jvmMainClasses UP-TO-DATE
+> Task :codegen-sui:jvmJar UP-TO-DATE
+> Task :codegen-aptos:compileKotlinJvm
+> Task :codegen-aptos:compileJvmMainJava NO-SOURCE
+> Task :codegen-aptos:jvmMainClasses
+> Task :codegen-aptos:jvmJar
+> Task :codegen-cli:compileKotlinJvm UP-TO-DATE
+> Task :codegen-cli:compileJvmMainJava NO-SOURCE
+> Task :codegen-cli:jvmMainClasses UP-TO-DATE
+> Task :codegen-cli:jvmJar UP-TO-DATE
+> Task :codegen-cli:compileTestKotlinJvm UP-TO-DATE
+> Task :codegen-cli:compileJvmTestJava NO-SOURCE
+> Task :codegen-cli:jvmTestClasses UP-TO-DATE
+
+> Task :codegen-cli:generateSample
+Generated 4 target(s)
+Requires xyz.mcxross.codegen:runtime-aptos:0.1.0
+Requires xyz.mcxross.codegen:runtime-sui:0.1.0
+
+> Task :codegen-cli:generateCorpus
+Verified 7 targets, 29 generated modules, 88 recorded requests
+
+> Task :codegen-cli:generateDecibelCompatibility
+Decibel: 118 generated modules, 1 explicitly unsupported modules
+
+> Task :consumer-fixture:compileKotlinJvm
+> Task :consumer-fixture:compileJvmMainJava NO-SOURCE
+> Task :consumer-fixture:jvmMainClasses
+> Task :consumer-fixture:jvmJar
+> Task :consumer-fixture:compileTestKotlinJvm UP-TO-DATE
+
+BUILD SUCCESSFUL in 5s
+33 actionable tasks: 16 executed, 17 up-to-date
+Configuration cache entry reused.

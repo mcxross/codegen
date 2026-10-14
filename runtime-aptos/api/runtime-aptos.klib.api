@@ -6,6 +6,31 @@
 // - Show declarations: true
 
 // Library unique name: <xyz.mcxross.codegen:runtime-aptos>
+sealed interface <#A: out kotlin/Any?> xyz.mcxross.codegen.runtime.aptos/MoveOption { // xyz.mcxross.codegen.runtime.aptos/MoveOption|null[0]
+    final class <#A1: kotlin/Any> Some : xyz.mcxross.codegen.runtime.aptos/MoveOption<#A1> { // xyz.mcxross.codegen.runtime.aptos/MoveOption.Some|null[0]
+        constructor <init>(#A1) // xyz.mcxross.codegen.runtime.aptos/MoveOption.Some.<init>|<init>(1:0){}[0]
+
+        final val value // xyz.mcxross.codegen.runtime.aptos/MoveOption.Some.value|{}value[0]
+            final fun <get-value>(): #A1 // xyz.mcxross.codegen.runtime.aptos/MoveOption.Some.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // xyz.mcxross.codegen.runtime.aptos/MoveOption.Some.component1|component1(){}[0]
+        final fun copy(#A1 = ...): xyz.mcxross.codegen.runtime.aptos/MoveOption.Some<#A1> // xyz.mcxross.codegen.runtime.aptos/MoveOption.Some.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.runtime.aptos/MoveOption.Some.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.runtime.aptos/MoveOption.Some.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/MoveOption.Some.toString|toString(){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.runtime.aptos/MoveOption.Companion|null[0]
+        final fun <#A2: kotlin/Any> fromNullable(#A2?): xyz.mcxross.codegen.runtime.aptos/MoveOption<#A2> // xyz.mcxross.codegen.runtime.aptos/MoveOption.Companion.fromNullable|fromNullable(0:0?){0§<kotlin.Any>}[0]
+    }
+
+    final object None : xyz.mcxross.codegen.runtime.aptos/MoveOption<kotlin/Nothing> { // xyz.mcxross.codegen.runtime.aptos/MoveOption.None|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.runtime.aptos/MoveOption.None.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.runtime.aptos/MoveOption.None.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/MoveOption.None.toString|toString(){}[0]
+    }
+}
+
 final class <#A: kotlin/Any?> xyz.mcxross.codegen.runtime.aptos/ViewRequest { // xyz.mcxross.codegen.runtime.aptos/ViewRequest|null[0]
     constructor <init>(kotlin/String, kotlin.collections/List<xyz.mcxross.kaptos.model/TypeTag>, kotlin.collections/List<xyz.mcxross.kaptos.move/MoveArgument>, kotlin/Function1<xyz.mcxross.kaptos.view/MoveViewResult, #A>) // xyz.mcxross.codegen.runtime.aptos/ViewRequest.<init>|<init>(kotlin.String;kotlin.collections.List<xyz.mcxross.kaptos.model.TypeTag>;kotlin.collections.List<xyz.mcxross.kaptos.move.MoveArgument>;kotlin.Function1<xyz.mcxross.kaptos.view.MoveViewResult,1:0>){}[0]
 
@@ -17,6 +42,28 @@ final class <#A: kotlin/Any?> xyz.mcxross.codegen.runtime.aptos/ViewRequest { //
         final fun <get-typeArguments>(): kotlin.collections/List<xyz.mcxross.kaptos.model/TypeTag> // xyz.mcxross.codegen.runtime.aptos/ViewRequest.typeArguments.<get-typeArguments>|<get-typeArguments>(){}[0]
 
     final suspend fun execute(xyz.mcxross.kaptos.view/ViewService): xyz.mcxross.kaptos.model/AptosResult<#A> // xyz.mcxross.codegen.runtime.aptos/ViewRequest.execute|execute(xyz.mcxross.kaptos.view.ViewService){}[0]
+}
+
+final class xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor { // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin.collections/List<xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor>) // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.collections.List<xyz.mcxross.codegen.runtime.aptos.AptosVariantDescriptor>){}[0]
+
+    final val address // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.address|{}address[0]
+        final fun <get-address>(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.address.<get-address>|<get-address>(){}[0]
+    final val module // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.module|{}module[0]
+        final fun <get-module>(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.module.<get-module>|<get-module>(){}[0]
+    final val name // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.name|{}name[0]
+        final fun <get-name>(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.name.<get-name>|<get-name>(){}[0]
+    final val variants // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.variants|{}variants[0]
+        final fun <get-variants>(): kotlin.collections/List<xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor> // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.variants.<get-variants>|<get-variants>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.component1|component1(){}[0]
+    final fun component2(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.component2|component2(){}[0]
+    final fun component3(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/List<xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor> // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin.collections/List<xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor> = ...): xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.collections.List<xyz.mcxross.codegen.runtime.aptos.AptosVariantDescriptor>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosEnumDescriptor.toString|toString(){}[0]
 }
 
 final class xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor { // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor|null[0]
@@ -33,6 +80,27 @@ final class xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor { // xyz.mcxr
     final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor.toString|toString(){}[0]
+}
+
+final class xyz.mcxross.codegen.runtime.aptos/AptosObject { // xyz.mcxross.codegen.runtime.aptos/AptosObject|null[0]
+    constructor <init>(xyz.mcxross.kaptos.model/AccountAddress, xyz.mcxross.kaptos.model/TypeTag) // xyz.mcxross.codegen.runtime.aptos/AptosObject.<init>|<init>(xyz.mcxross.kaptos.model.AccountAddress;xyz.mcxross.kaptos.model.TypeTag){}[0]
+
+    final val address // xyz.mcxross.codegen.runtime.aptos/AptosObject.address|{}address[0]
+        final fun <get-address>(): xyz.mcxross.kaptos.model/AccountAddress // xyz.mcxross.codegen.runtime.aptos/AptosObject.address.<get-address>|<get-address>(){}[0]
+    final val resourceType // xyz.mcxross.codegen.runtime.aptos/AptosObject.resourceType|{}resourceType[0]
+        final fun <get-resourceType>(): xyz.mcxross.kaptos.model/TypeTag // xyz.mcxross.codegen.runtime.aptos/AptosObject.resourceType.<get-resourceType>|<get-resourceType>(){}[0]
+
+    final fun argument(xyz.mcxross.kaptos.model/TypeTag): xyz.mcxross.kaptos.move/MoveArgument // xyz.mcxross.codegen.runtime.aptos/AptosObject.argument|argument(xyz.mcxross.kaptos.model.TypeTag){}[0]
+    final fun component1(): xyz.mcxross.kaptos.model/AccountAddress // xyz.mcxross.codegen.runtime.aptos/AptosObject.component1|component1(){}[0]
+    final fun component2(): xyz.mcxross.kaptos.model/TypeTag // xyz.mcxross.codegen.runtime.aptos/AptosObject.component2|component2(){}[0]
+    final fun copy(xyz.mcxross.kaptos.model/AccountAddress = ..., xyz.mcxross.kaptos.model/TypeTag = ...): xyz.mcxross.codegen.runtime.aptos/AptosObject // xyz.mcxross.codegen.runtime.aptos/AptosObject.copy|copy(xyz.mcxross.kaptos.model.AccountAddress;xyz.mcxross.kaptos.model.TypeTag){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.runtime.aptos/AptosObject.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.runtime.aptos/AptosObject.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosObject.toString|toString(){}[0]
+
+    final object Companion { // xyz.mcxross.codegen.runtime.aptos/AptosObject.Companion|null[0]
+        final fun decode(kotlinx.serialization.json/JsonElement, xyz.mcxross.kaptos.model/TypeTag): xyz.mcxross.codegen.runtime.aptos/AptosObject // xyz.mcxross.codegen.runtime.aptos/AptosObject.Companion.decode|decode(kotlinx.serialization.json.JsonElement;xyz.mcxross.kaptos.model.TypeTag){}[0]
+    }
 }
 
 final class xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor { // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor|null[0]
@@ -57,6 +125,22 @@ final class xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor { // xyz.mcx
     final fun toString(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosStructDescriptor.toString|toString(){}[0]
 }
 
+final class xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor { // xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor|null[0]
+    constructor <init>(kotlin/String, kotlin.collections/List<xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor>) // xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor.<init>|<init>(kotlin.String;kotlin.collections.List<xyz.mcxross.codegen.runtime.aptos.AptosFieldDescriptor>){}[0]
+
+    final val fields // xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor.fields|{}fields[0]
+        final fun <get-fields>(): kotlin.collections/List<xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor> // xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor.fields.<get-fields>|<get-fields>(){}[0]
+    final val name // xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor.name|{}name[0]
+        final fun <get-name>(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor.name.<get-name>|<get-name>(){}[0]
+
+    final fun component1(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor> // xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin.collections/List<xyz.mcxross.codegen.runtime.aptos/AptosFieldDescriptor> = ...): xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor // xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor.copy|copy(kotlin.String;kotlin.collections.List<xyz.mcxross.codegen.runtime.aptos.AptosFieldDescriptor>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.runtime.aptos/AptosVariantDescriptor.toString|toString(){}[0]
+}
+
 final class xyz.mcxross.codegen.runtime.aptos/EntryCall { // xyz.mcxross.codegen.runtime.aptos/EntryCall|null[0]
     constructor <init>(kotlin/String, kotlin.collections/List<xyz.mcxross.kaptos.model/TypeTag>, kotlin.collections/List<xyz.mcxross.kaptos.move/MoveArgument>, kotlin/Int) // xyz.mcxross.codegen.runtime.aptos/EntryCall.<init>|<init>(kotlin.String;kotlin.collections.List<xyz.mcxross.kaptos.model.TypeTag>;kotlin.collections.List<xyz.mcxross.kaptos.move.MoveArgument>;kotlin.Int){}[0]
 
@@ -71,3 +155,8 @@ final class xyz.mcxross.codegen.runtime.aptos/EntryCall { // xyz.mcxross.codegen
 
     final fun payload(): xyz.mcxross.kaptos.model/TransactionPayload.EntryFunction // xyz.mcxross.codegen.runtime.aptos/EntryCall.payload|payload(){}[0]
 }
+
+final fun <#A: kotlin/Any> xyz.mcxross.codegen.runtime.aptos/decodeMoveOption(kotlinx.serialization.json/JsonElement, kotlin/Function1<kotlinx.serialization.json/JsonElement, #A>): xyz.mcxross.codegen.runtime.aptos/MoveOption<#A> // xyz.mcxross.codegen.runtime.aptos/decodeMoveOption|decodeMoveOption(kotlinx.serialization.json.JsonElement;kotlin.Function1<kotlinx.serialization.json.JsonElement,0:0>){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any?> (xyz.mcxross.codegen.runtime.aptos/MoveOption<#A>).xyz.mcxross.codegen.runtime.aptos/argument(kotlin/Function1<#A, xyz.mcxross.kaptos.move/MoveArgument>): xyz.mcxross.kaptos.move/MoveArgument // xyz.mcxross.codegen.runtime.aptos/argument|argument@xyz.mcxross.codegen.runtime.aptos.MoveOption<0:0>(kotlin.Function1<0:0,xyz.mcxross.kaptos.move.MoveArgument>){0§<kotlin.Any?>}[0]
+final fun xyz.mcxross.codegen.runtime.aptos/enumArgument(kotlin/Int, kotlin.collections/List<xyz.mcxross.kaptos.move/MoveArgument>): xyz.mcxross.kaptos.move/MoveArgument // xyz.mcxross.codegen.runtime.aptos/enumArgument|enumArgument(kotlin.Int;kotlin.collections.List<xyz.mcxross.kaptos.move.MoveArgument>){}[0]
+final fun xyz.mcxross.codegen.runtime.aptos/structArgument(kotlin.collections/List<xyz.mcxross.kaptos.move/MoveArgument>): xyz.mcxross.kaptos.move/MoveArgument // xyz.mcxross.codegen.runtime.aptos/structArgument|structArgument(kotlin.collections.List<xyz.mcxross.kaptos.move.MoveArgument>){}[0]

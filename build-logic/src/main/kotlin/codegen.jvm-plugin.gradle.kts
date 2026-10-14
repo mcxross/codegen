@@ -1,7 +1,7 @@
 @file:OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
 
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.api.artifacts.VersionCatalogsExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
   id("org.jetbrains.kotlin.jvm")
@@ -10,7 +10,14 @@ plugins {
 }
 
 group = "xyz.mcxross.codegen"
-version = extensions.getByType(VersionCatalogsExtension::class.java).named("libs").findVersion("codegen").get().requiredVersion
+
+version =
+  extensions
+    .getByType(VersionCatalogsExtension::class.java)
+    .named("libs")
+    .findVersion("codegen")
+    .get()
+    .requiredVersion
 
 kotlin {
   jvmToolchain(17)

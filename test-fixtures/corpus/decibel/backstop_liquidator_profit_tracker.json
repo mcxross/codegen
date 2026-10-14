@@ -1,0 +1,757 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "backstop_liquidator_profit_tracker",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::fee_distribution",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::accounts_collateral",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::clearinghouse_perp",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::backstop_liquidation",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::adl",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::async_matching_engine",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_engine",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::admin_apis"
+  ],
+  "exposed_functions": [
+    {
+      "name": "unpack",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::backstop_liquidator_profit_tracker::MarketTrackingData"
+      ],
+      "return": [
+        "i64",
+        "i64",
+        "u128",
+        "u64",
+        "bool"
+      ]
+    },
+    {
+      "name": "initialize",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&signer"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_adl_tracker_status",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::backstop_liquidator_profit_tracker::AdlTrackerStatus"
+      ]
+    },
+    {
+      "name": "get_is_long",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "get_liquidation_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "get_realized_pnl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "get_total_pnl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "get_unrealized_pnl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "get_unrealized_pnl_at_funding_index",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_management::AccumulativeIndex"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "handle_liquidation_acquisition",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "u64",
+        "bool",
+        "u64",
+        "bool",
+        "u128",
+        "u64",
+        "bool",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "handle_regular_trade",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "u64",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "initialize_market",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_blp_margin_as_profit_percentage",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_realized_pnl_watermark",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "i64"
+      ],
+      "return": []
+    },
+    {
+      "name": "should_trigger_adl_at_funding_index",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_management::AccumulativeIndex",
+        "u64"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "should_trigger_adl_at_observed_funding_index",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64",
+        "u64"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "track_profit",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "i64"
+      ],
+      "return": []
+    },
+    {
+      "name": "view_blp_margin_as_profit_pct",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "view_market_tracking_data",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::backstop_liquidator_profit_tracker::MarketTrackingData>"
+      ]
+    },
+    {
+      "name": "view_realized_pnl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "view_total_pnl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "view_total_pnl_at_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "view_unrealized_pnl",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+      ],
+      "return": [
+        "i64"
+      ]
+    },
+    {
+      "name": "view_unrealized_pnl_at_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [
+        "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>",
+        "u64"
+      ],
+      "return": [
+        "i64"
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "ADLSpecialCaseLogs",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "mark_price",
+              "type": "u64"
+            },
+            {
+              "name": "details",
+              "type": "0x1::string::String"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AdlTrackerStatus",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Status",
+          "fields": [
+            {
+              "name": "adl_threshold",
+              "type": "u64"
+            },
+            {
+              "name": "mark_price",
+              "type": "u64"
+            },
+            {
+              "name": "realized_pnl",
+              "type": "i64"
+            },
+            {
+              "name": "realized_pnl_watermark",
+              "type": "i64"
+            },
+            {
+              "name": "unrealized_pnl",
+              "type": "i64"
+            },
+            {
+              "name": "total_pnl",
+              "type": "i64"
+            },
+            {
+              "name": "pnl_from_watermark",
+              "type": "i64"
+            },
+            {
+              "name": "inventory_size",
+              "type": "u64"
+            },
+            {
+              "name": "inventory_is_long",
+              "type": "bool"
+            },
+            {
+              "name": "entry_px_times_size_sum",
+              "type": "u128"
+            },
+            {
+              "name": "would_trigger_adl",
+              "type": "bool"
+            },
+            {
+              "name": "adl_price",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BackstopLiquidatorProfitEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "pnl_delta",
+              "type": "i64"
+            },
+            {
+              "name": "new_realized_pnl",
+              "type": "i64"
+            },
+            {
+              "name": "reason",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::backstop_liquidator_profit_tracker::BackstopProfitChangeReason"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BackstopLiquidatorProfitTracker",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "market_data",
+              "type": "0x1::table::Table<0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::backstop_liquidator_profit_tracker::MarketTrackingData>"
+            },
+            {
+              "name": "blp_margin_as_profit_percentage",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BackstopProfitChangeReason",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "LiquidationProfit",
+          "fields": []
+        },
+        {
+          "name": "LiquidationLoss",
+          "fields": []
+        },
+        {
+          "name": "PositionNetting",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "BlpMarginAsProfitPercentageChanged",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "caller",
+              "type": "address"
+            },
+            {
+              "name": "old_value",
+              "type": "u64"
+            },
+            {
+              "name": "new_value",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MMSubsidyLog",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "account_transferred_from",
+              "type": "address"
+            },
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "liquidation_size",
+              "type": "u64"
+            },
+            {
+              "name": "liquidation_is_long",
+              "type": "bool"
+            },
+            {
+              "name": "tracked_liquidation_size_before",
+              "type": "u64"
+            },
+            {
+              "name": "tracked_liquidation_entry_px_times_size_sum_before",
+              "type": "u128"
+            },
+            {
+              "name": "tracked_liquidation_size_after",
+              "type": "u64"
+            },
+            {
+              "name": "tracked_liquidation_entry_px_times_size_sum_after",
+              "type": "u128"
+            },
+            {
+              "name": "price_transferred_at",
+              "type": "u64"
+            },
+            {
+              "name": "latest_pushed_mark_price",
+              "type": "u64"
+            },
+            {
+              "name": "pre_dlp_position_size",
+              "type": "u64"
+            },
+            {
+              "name": "pre_dlp_position_is_long",
+              "type": "bool"
+            },
+            {
+              "name": "pre_dlp_entry_px_times_size_sum",
+              "type": "u128"
+            },
+            {
+              "name": "post_dlp_position_size",
+              "type": "u64"
+            },
+            {
+              "name": "post_dlp_position_is_long",
+              "type": "bool"
+            },
+            {
+              "name": "post_dlp_entry_px_times_size_sum",
+              "type": "u128"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MarketTrackingData",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "realized_pnl",
+              "type": "i64"
+            },
+            {
+              "name": "realized_pnl_watermark",
+              "type": "i64"
+            },
+            {
+              "name": "entry_px_times_size_sum",
+              "type": "u128"
+            },
+            {
+              "name": "liquidation_size",
+              "type": "u64"
+            },
+            {
+              "name": "is_long",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "name": "V2",
+          "fields": [
+            {
+              "name": "realized_pnl",
+              "type": "i64"
+            },
+            {
+              "name": "realized_pnl_watermark",
+              "type": "i64"
+            },
+            {
+              "name": "entry_px_times_size_sum",
+              "type": "u128"
+            },
+            {
+              "name": "liquidation_size",
+              "type": "u64"
+            },
+            {
+              "name": "is_long",
+              "type": "bool"
+            },
+            {
+              "name": "funding_index_at_last_update",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_management::AccumulativeIndex"
+            },
+            {
+              "name": "unrealized_funding_amount_before_last_update",
+              "type": "i64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RealizedPnlWatermarkChanged",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "caller",
+              "type": "address"
+            },
+            {
+              "name": "market",
+              "type": "0x1::object::Object<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::perp_market::PerpMarket>"
+            },
+            {
+              "name": "old_value",
+              "type": "i64"
+            },
+            {
+              "name": "new_value",
+              "type": "i64"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

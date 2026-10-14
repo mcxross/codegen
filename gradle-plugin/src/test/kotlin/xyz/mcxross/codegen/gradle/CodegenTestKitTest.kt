@@ -1,10 +1,10 @@
 package xyz.mcxross.codegen.gradle
 
-import java.io.File
-import java.nio.file.Files
-import java.net.InetSocketAddress
-import java.util.concurrent.atomic.AtomicInteger
 import com.sun.net.httpserver.HttpServer
+import java.io.File
+import java.net.InetSocketAddress
+import java.nio.file.Files
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.Test
 import kotlin.test.assertTrue
 import org.gradle.testkit.runner.GradleRunner
@@ -27,7 +27,9 @@ class CodegenTestKitTest {
       val project = Files.createTempDirectory("codegen-network-testkit").toFile()
       val kotlinVersion = System.getProperty("codegen.kotlinVersion")
       File(project, "settings.gradle.kts").writeText("rootProject.name = \"network-consumer\"\n")
-      File(project, "build.gradle.kts").writeText("""
+      File(project, "build.gradle.kts")
+        .writeText(
+          """
         plugins {
           id("org.jetbrains.kotlin.jvm") version "$kotlinVersion"
           id("xyz.mcxross.codegen")
@@ -40,15 +42,21 @@ class CodegenTestKitTest {
             }
           }
         }
-      """.trimIndent())
-      fun run() = GradleRunner.create()
-        .withProjectDir(project)
-        .withArguments("generateCodegenAptosCounter", "--configuration-cache")
-        .withPluginClasspath()
-        .build()
+      """
+            .trimIndent()
+        )
+      fun run() =
+        GradleRunner.create()
+          .withProjectDir(project)
+          .withArguments("generateCodegenAptosCounter", "--configuration-cache")
+          .withPluginClasspath()
+          .build()
       assertTrue(run().task(":generateCodegenAptosCounter")?.outcome == TaskOutcome.SUCCESS)
       val second = run()
-      assertTrue(second.task(":generateCodegenAptosCounter")?.outcome == TaskOutcome.SUCCESS, second.output)
+      assertTrue(
+        second.task(":generateCodegenAptosCounter")?.outcome == TaskOutcome.SUCCESS,
+        second.output,
+      )
       assertTrue(calls.get() == 2)
     } finally {
       server.stop(0)
@@ -60,7 +68,9 @@ class CodegenTestKitTest {
     val project = Files.createTempDirectory("codegen-testkit").toFile()
     File(project, "settings.gradle.kts").writeText("rootProject.name = \"consumer\"\n")
     val kotlinVersion = System.getProperty("codegen.kotlinVersion")
-    File(project, "build.gradle.kts").writeText("""
+    File(project, "build.gradle.kts")
+      .writeText(
+        """
       plugins {
         id("org.jetbrains.kotlin.jvm") version "$kotlinVersion"
         id("xyz.mcxross.codegen")
@@ -82,23 +92,44 @@ class CodegenTestKitTest {
           }
         }
       }
-    """.trimIndent())
+    """
+          .trimIndent()
+      )
     val sourceRoot = File("../test-fixtures")
     require(sourceRoot.isDirectory)
     sourceRoot.resolve("testpkg").copyRecursively(File(project, "sui"), overwrite = true)
     File(project, "aptos").mkdirs()
     sourceRoot.resolve("aptos/counter.json").copyTo(File(project, "aptos/counter.json"))
-    fun run() = GradleRunner.create()
-      .withProjectDir(project)
-      .withArguments("generateCodegen", "--configuration-cache", "--stacktrace")
-      .withPluginClasspath()
-      .build()
+    fun run() =
+      GradleRunner.create()
+        .withProjectDir(project)
+        .withArguments("generateCodegen", "--configuration-cache", "--stacktrace")
+        .withPluginClasspath()
+        .build()
 
     val first = run()
     assertTrue(first.task(":generateCodegenSuiCounter")?.outcome == TaskOutcome.SUCCESS)
     assertTrue(first.task(":generateCodegenAptosCounter")?.outcome == TaskOutcome.SUCCESS)
-    assertTrue(File(project, "build/generated/codegen/main/sui/counter/kotlin/com/acme/generated/sui/counter/Counter.kt").exists())
-    assertTrue(File(project, "build/generated/codegen/main/aptos/counter/kotlin/com/acme/generated/aptos/counter/Counter.kt").exists())
+    assertTrue(
+      File(
+          project,
+          "build/generated/codegen/main/sui/counter/kotlin/com/acme/generated/sui/counter/Counter.kt",
+        )
+        .exists()
+    )
+    assertTrue(
+      File(
+          project,
+          "build/generated/codegen/main/aptos/counter/kotlin/com/acme/generated/aptos/counter/Counter.kt",
+        )
+        .exists()
+    )
+    val aptosSource =
+      project.walkTopDown().single { it.name == "Counter.kt" && "/aptos/" in it.path }.readText()
+    assertTrue(
+      "public fun" in aptosSource && "EntryCall" in aptosSource && "ViewRequest<" in aptosSource,
+      aptosSource,
+    )
     val second = run()
     assertTrue(second.output.contains("Reusing configuration cache"), second.output)
     assertTrue(second.task(":generateCodegenSuiCounter")?.outcome == TaskOutcome.UP_TO_DATE)
@@ -114,7 +145,9 @@ class CodegenTestKitTest {
     val project = Files.createTempDirectory("codegen-kmp-testkit").toFile()
     File(project, "settings.gradle.kts").writeText("rootProject.name = \"kmp-consumer\"\n")
     val kotlinVersion = System.getProperty("codegen.kotlinVersion")
-    File(project, "build.gradle.kts").writeText("""
+    File(project, "build.gradle.kts")
+      .writeText(
+        """
       plugins {
         id("xyz.mcxross.codegen")
         id("org.jetbrains.kotlin.multiplatform") version "$kotlinVersion"
@@ -131,15 +164,24 @@ class CodegenTestKitTest {
           }
         }
       }
-    """.trimIndent())
+    """
+          .trimIndent()
+      )
     File("../test-fixtures/aptos/counter.json").copyTo(File(project, "counter.json"))
-    val result = GradleRunner.create()
-      .withProjectDir(project)
-      .withArguments("generateCodegen", "--configuration-cache")
-      .withPluginClasspath()
-      .build()
+    val result =
+      GradleRunner.create()
+        .withProjectDir(project)
+        .withArguments("generateCodegen", "--configuration-cache")
+        .withPluginClasspath()
+        .build()
     assertTrue(result.task(":generateCodegenAptosCounter")?.outcome == TaskOutcome.SUCCESS)
-    assertTrue(File(project, "build/generated/codegen/jvmMain/aptos/counter/kotlin/com/acme/generated/aptos/counter/Counter.kt").exists())
+    assertTrue(
+      File(
+          project,
+          "build/generated/codegen/jvmMain/aptos/counter/kotlin/com/acme/generated/aptos/counter/Counter.kt",
+        )
+        .exists()
+    )
   }
 
   @Test
@@ -149,7 +191,9 @@ class CodegenTestKitTest {
     fun createProject(): File {
       val project = Files.createTempDirectory("codegen-relocated-project").toFile()
       File(project, "settings.gradle.kts").writeText("rootProject.name = \"relocated-consumer\"\n")
-      File(project, "build.gradle.kts").writeText("""
+      File(project, "build.gradle.kts")
+        .writeText(
+          """
         plugins {
           id("org.jetbrains.kotlin.jvm") version "$kotlinVersion"
           id("xyz.mcxross.codegen")
@@ -163,23 +207,35 @@ class CodegenTestKitTest {
             }
           }
         }
-      """.trimIndent())
+      """
+            .trimIndent()
+        )
       File("../test-fixtures/aptos/counter.json").copyTo(File(project, "counter.json"))
       return project
     }
-    fun run(project: File) = GradleRunner.create()
-      .withProjectDir(project)
-      .withTestKitDir(testKit)
-      .withArguments("generateCodegenAptosCounter", "--build-cache")
-      .withPluginClasspath()
-      .build()
+    fun run(project: File) =
+      GradleRunner.create()
+        .withProjectDir(project)
+        .withTestKitDir(testKit)
+        .withArguments("generateCodegenAptosCounter", "--build-cache")
+        .withPluginClasspath()
+        .build()
 
     val first = run(createProject())
     assertTrue(first.task(":generateCodegenAptosCounter")?.outcome == TaskOutcome.SUCCESS)
     val relocated = createProject()
     val second = run(relocated)
-    assertTrue(second.task(":generateCodegenAptosCounter")?.outcome == TaskOutcome.FROM_CACHE, second.output)
-    assertTrue(File(relocated, "build/generated/codegen/main/aptos/counter/kotlin/com/acme/generated/aptos/counter/Counter.kt").exists())
+    assertTrue(
+      second.task(":generateCodegenAptosCounter")?.outcome == TaskOutcome.FROM_CACHE,
+      second.output,
+    )
+    assertTrue(
+      File(
+          relocated,
+          "build/generated/codegen/main/aptos/counter/kotlin/com/acme/generated/aptos/counter/Counter.kt",
+        )
+        .exists()
+    )
   }
 
   @Test
@@ -187,7 +243,9 @@ class CodegenTestKitTest {
     val project = Files.createTempDirectory("codegen-output-alias").toFile()
     val kotlinVersion = System.getProperty("codegen.kotlinVersion")
     File(project, "settings.gradle.kts").writeText("rootProject.name = \"alias-consumer\"\n")
-    File(project, "build.gradle.kts").writeText("""
+    File(project, "build.gradle.kts")
+      .writeText(
+        """
       plugins {
         id("org.jetbrains.kotlin.jvm") version "$kotlinVersion"
         id("xyz.mcxross.codegen")
@@ -206,18 +264,21 @@ class CodegenTestKitTest {
           }
         }
       }
-    """.trimIndent())
+    """
+          .trimIndent()
+      )
     File("../test-fixtures/testpkg").copyRecursively(File(project, "sui"))
     File("../test-fixtures/aptos/counter.json").copyTo(File(project, "counter.json"))
     val base = File(project, "build/generated/codegen/main")
     File(base, "sui").mkdirs()
     Files.createSymbolicLink(File(base, "aptos").toPath(), File("sui").toPath())
 
-    val result = GradleRunner.create()
-      .withProjectDir(project)
-      .withArguments("generateCodegen")
-      .withPluginClasspath()
-      .buildAndFail()
+    val result =
+      GradleRunner.create()
+        .withProjectDir(project)
+        .withArguments("generateCodegen")
+        .withPluginClasspath()
+        .buildAndFail()
     assertTrue(result.output.contains("Overlapping codegen output roots"), result.output)
     assertTrue(!File(base, "sui/counter").exists())
   }

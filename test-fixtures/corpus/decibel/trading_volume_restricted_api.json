@@ -1,0 +1,99 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "trading_volume_restricted_api",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "cap_install_user_maker_volume",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeWriterCap",
+        "address",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeHistorySnapshot"
+      ],
+      "return": []
+    },
+    {
+      "name": "cap_install_user_taker_volume",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeWriterCap",
+        "address",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeHistorySnapshot"
+      ],
+      "return": []
+    },
+    {
+      "name": "record_global_and_maker",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeWriterCap",
+        "address",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "record_global_only",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeWriterCap",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "record_maker_only",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeWriterCap",
+        "address",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "record_taker_only",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeWriterCap",
+        "address",
+        "u128"
+      ],
+      "return": []
+    },
+    {
+      "name": "record_volume",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeWriterCap",
+        "address",
+        "address",
+        "u128"
+      ],
+      "return": []
+    }
+  ],
+  "structs": []
+}

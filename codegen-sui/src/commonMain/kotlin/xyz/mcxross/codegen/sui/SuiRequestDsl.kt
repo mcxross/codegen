@@ -10,18 +10,28 @@ public class SuiTargetBuilder {
   public var privateFunctions: PrivateFunctionMode? = null
   public var dependencies: SuiDependencies? = null
 
-  public fun packageSummaries(path: String) { input = SuiInput("packageSummaries", path) }
-  public fun exportedSummaries(path: String) { input = SuiInput("exportedSummaries", path) }
+  public fun packageSummaries(path: String) {
+    input = SuiInput("packageSummaries", path)
+  }
+
+  public fun exportedSummaries(path: String) {
+    input = SuiInput("exportedSummaries", path)
+  }
+
   public fun onChainPackage(packageId: String, network: String, url: String? = null) {
     input = SuiInput("onChainPackage", packageId = packageId, network = network, url = url)
   }
-  public fun packageId(value: String) { packageId = value }
 
-  internal fun build(): SuiTarget = SuiTarget(
-    input = requireNotNull(input) { "Sui input is required" },
-    packageId = packageId,
-    options = SuiOptions(privateFunctions, dependencies),
-  )
+  public fun packageId(value: String) {
+    packageId = value
+  }
+
+  internal fun build(): SuiTarget =
+    SuiTarget(
+      input = requireNotNull(input) { "Sui input is required" },
+      packageId = packageId,
+      options = SuiOptions(privateFunctions, dependencies),
+    )
 }
 
 public fun CodegenRequestBuilder.sui(name: String, block: SuiTargetBuilder.() -> Unit) {

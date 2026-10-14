@@ -1,0 +1,258 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "price_time_index",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::bulk_order_book",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::single_order_book",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::order_book"
+  ],
+  "exposed_functions": [
+    {
+      "name": "best_ask_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceTimeIndex"
+      ],
+      "return": [
+        "0x1::option::Option<u64>"
+      ]
+    },
+    {
+      "name": "best_bid_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceTimeIndex"
+      ],
+      "return": [
+        "0x1::option::Option<u64>"
+      ]
+    },
+    {
+      "name": "cancel_active_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceTimeIndex",
+        "u64",
+        "0x5::order_book_types::IncreasingIdx",
+        "bool"
+      ],
+      "return": [
+        "u64"
+      ]
+    },
+    {
+      "name": "decrease_order_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceTimeIndex",
+        "u64",
+        "0x5::order_book_types::IncreasingIdx",
+        "u64",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "get_single_match_result",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceTimeIndex",
+        "u64",
+        "u64",
+        "bool"
+      ],
+      "return": [
+        "0x5::order_match_types::ActiveMatchedOrder"
+      ]
+    },
+    {
+      "name": "get_slippage_price",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceTimeIndex",
+        "bool",
+        "u64"
+      ],
+      "return": [
+        "0x1::option::Option<u64>"
+      ]
+    },
+    {
+      "name": "increase_order_size",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceTimeIndex",
+        "u64",
+        "0x5::order_book_types::IncreasingIdx",
+        "u64",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "is_taker_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceTimeIndex",
+        "u64",
+        "bool"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "new_price_time_idx",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceTimeIndex"
+      ]
+    },
+    {
+      "name": "place_maker_order",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceTimeIndex",
+        "0x5::order_book_types::OrderId",
+        "0x5::order_book_types::OrderType",
+        "u64",
+        "0x5::order_book_types::IncreasingIdx",
+        "u64",
+        "bool"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "OrderData",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "order_id",
+          "type": "0x5::order_book_types::OrderId"
+        },
+        {
+          "name": "order_book_type",
+          "type": "0x5::order_book_types::OrderType"
+        },
+        {
+          "name": "size",
+          "type": "u64"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "PriceAscTime",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "price",
+          "type": "u64"
+        },
+        {
+          "name": "tie_breaker",
+          "type": "0x5::order_book_types::IncreasingIdx"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "PriceDescTime",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": false,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [
+        {
+          "name": "price",
+          "type": "u64"
+        },
+        {
+          "name": "tie_breaker",
+          "type": "0x5::order_book_types::DecreasingIdx"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "name": "PriceTimeIndex",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "buys",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceDescTime, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::OrderData>"
+            },
+            {
+              "name": "sells",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::PriceAscTime, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::price_time_index::OrderData>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+
+Simulating transaction locally...
+2026-09-28T06:13:30.118716Z [main] WARN aptos-move/aptos-vm-logging/src/lib.rs:111 Speculative state not initialized to log message = [aptos_vm] Unexpected prologue error: ERROR { status_code: STORAGE_ERROR, sub_status: None, message: Some("Unexpected storage error for resource at StateKey::AccessPath { address: 0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b, path: \"Resource(0x1::account::Account)\" }: Other(\"Unknown error Per anonymous IP rate limit exceeded. Limit: 40000 compute units per 300 seconds window. This means you have hit a per IP ratelimit. If you are using a dapp, it means the dapp you are using is not using API keys. If you are the developer of this dapp, please start using API keys for your services, both frontend and backend. Get started at https://geomi.dev/docs/start\")\n\nState: >>>>>>>>>>>>\nCall stack:\n frame #0: 0x0000000000000000000000000000000000000000000000000000000000000001::transaction_validation::versioned_prologue [pc = 26]\n frame #1: 0x0000000000000000000000000000000000000000000000000000000000000001::transaction_validation::prologue_common [pc = 139]\n*frame #2: 0x0000000000000000000000000000000000000000000000000000000000000001::account::get_authentication_key [pc = 1]:\n0> CopyLoc(0)\n1* Exists(StructDefinitionIndex(0))\nLocals:\n[0] Address(e05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b)\nOperand Stack:\nfalse\n\n<<<<<<<<<<<<\n") }
+{
+  "Result": {
+    "transaction_hash": "0xe5a048af9d6ed0e3b4e6017250d18f1752f7c25f371d0207f96fc3c41c1b4df4",
+    "gas_used": 0,
+    "gas_unit_price": 100,
+    "sender": "e05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+    "version": 11458840813,
+    "vm_status": "Discarded: UNEXPECTED_ERROR_FROM_KNOWN_MOVE_FUNCTION"
+  }
+}

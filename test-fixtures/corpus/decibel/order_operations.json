@@ -1,0 +1,137 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "order_operations",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "decrease_order_size",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        },
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::Market<T0>",
+        "address",
+        "0x5::order_book_types::OrderId",
+        "u64",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<T0, T1>"
+      ],
+      "return": []
+    },
+    {
+      "name": "cancel_order",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        },
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::Market<T0>",
+        "address",
+        "0x5::order_book_types::OrderId",
+        "bool",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::OrderCancellationReason",
+        "0x1::string::String",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<T0, T1>"
+      ],
+      "return": [
+        "0x5::single_order_types::SingleOrder<T0>"
+      ]
+    },
+    {
+      "name": "try_cancel_order",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        },
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::Market<T0>",
+        "address",
+        "0x5::order_book_types::OrderId",
+        "bool",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::OrderCancellationReason",
+        "0x1::string::String",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<T0, T1>"
+      ],
+      "return": [
+        "0x1::option::Option<0x5::single_order_types::SingleOrder<T0>>"
+      ]
+    },
+    {
+      "name": "cancel_order_with_client_id",
+      "visibility": "public",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        },
+        {
+          "constraints": [
+            "copy",
+            "drop",
+            "store"
+          ]
+        }
+      ],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::Market<T0>",
+        "address",
+        "0x1::string::String",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::OrderCancellationReason",
+        "0x1::string::String",
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::market_types::MarketClearinghouseCallbacks<T0, T1>"
+      ],
+      "return": []
+    }
+  ],
+  "structs": []
+}

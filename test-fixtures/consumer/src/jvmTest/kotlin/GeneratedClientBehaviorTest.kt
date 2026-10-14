@@ -18,7 +18,7 @@ import xyz.mcxross.kaptos.view.ViewService
 class GeneratedClientBehaviorTest {
   @Test
   fun entryArgumentsPreserveSignerAndContainerSemantics() {
-    val call = CounterModule.batchSet(listOf(1uL, 42uL), 7u)
+    val call = CounterModule.batchSetNullable(listOf(1uL, 42uL), 7u)
     assertEquals("0x42::counter::batch_set", call.function)
     assertEquals(1, call.requiredSigners)
     assertEquals(
@@ -37,7 +37,9 @@ class GeneratedClientBehaviorTest {
     val success = runImmediate { request.execute(FakeViewService(listOf(values))) }
     assertEquals(listOf(1uL, 42uL), assertIs<AptosResult.Success<List<ULong>>>(success).value)
 
-    val malformed = runImmediate { request.execute(FakeViewService(listOf(JsonPrimitive("not-an-array")))) }
+    val malformed = runImmediate {
+      request.execute(FakeViewService(listOf(JsonPrimitive("not-an-array"))))
+    }
     assertIs<AptosResult.Failure>(malformed)
   }
 }
@@ -60,9 +62,14 @@ private class FakeViewService(private val values: List<JsonElement>) : ViewServi
 
 private fun <T> runImmediate(block: suspend () -> T): T {
   var result: Result<T>? = null
-  block.startCoroutine(object : Continuation<T> {
-    override val context = EmptyCoroutineContext
-    override fun resumeWith(value: Result<T>) { result = value }
-  })
+  block.startCoroutine(
+    object : Continuation<T> {
+      override val context = EmptyCoroutineContext
+
+      override fun resumeWith(value: Result<T>) {
+        result = value
+      }
+    }
+  )
   return requireNotNull(result) { "Test coroutine suspended unexpectedly" }.getOrThrow()
 }

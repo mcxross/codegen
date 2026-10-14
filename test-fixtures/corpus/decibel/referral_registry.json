@@ -1,0 +1,349 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "referral_registry",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_fees_manager"
+  ],
+  "exposed_functions": [
+    {
+      "name": "initialize",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::Referrals"
+      ]
+    },
+    {
+      "name": "get_referral_code_state",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::Referrals",
+        "0x1::string::String"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::ReferralCode>"
+      ]
+    },
+    {
+      "name": "get_referral_codes",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::Referrals",
+        "address"
+      ],
+      "return": [
+        "vector<0x1::string::String>"
+      ]
+    },
+    {
+      "name": "get_referrer_addr",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::Referrals",
+        "address"
+      ],
+      "return": [
+        "0x1::option::Option<address>"
+      ]
+    },
+    {
+      "name": "get_referrer_for_code",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::Referrals",
+        "0x1::string::String"
+      ],
+      "return": [
+        "0x1::option::Option<address>"
+      ]
+    },
+    {
+      "name": "get_referrer_state",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::Referrals",
+        "address"
+      ],
+      "return": [
+        "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::ReferrerState>"
+      ]
+    },
+    {
+      "name": "register_affiliate",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::Referrals",
+        "address"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_referral",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::Referrals",
+        "address",
+        "0x1::string::String",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "register_referral_code",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::Referrals",
+        "address",
+        "0x1::string::String",
+        "bool"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_max_referral_codes_for_address",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::Referrals",
+        "address",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "set_max_usage_per_referral_code_for_address",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "&mut 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::Referrals",
+        "address",
+        "u64"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "AffiliateRegisteredEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "affiliate_addr",
+              "type": "address"
+            },
+            {
+              "name": "referrer_state",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::ReferrerState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ReferralCode",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "code",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "num_referred",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ReferralCodeRegisteredEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "referrer_addr",
+              "type": "address"
+            },
+            {
+              "name": "referral_code",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "referrer_state",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::ReferrerState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ReferralRegisteredEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "referral_code",
+              "type": "0x1::string::String"
+            },
+            {
+              "name": "referree_addr",
+              "type": "address"
+            },
+            {
+              "name": "referrer_addr",
+              "type": "address"
+            },
+            {
+              "name": "referral_code_state",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::ReferralCode"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Referrals",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "addr_to_referrer_state",
+              "type": "0x1::big_ordered_map::BigOrderedMap<address, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::ReferrerState>"
+            },
+            {
+              "name": "referral_code_to_addr",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0x1::string::String, address>"
+            },
+            {
+              "name": "referral_code_to_state",
+              "type": "0x1::big_ordered_map::BigOrderedMap<0x1::string::String, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::referral_registry::ReferralCode>"
+            },
+            {
+              "name": "addr_to_referrer_addr",
+              "type": "0x1::big_ordered_map::BigOrderedMap<address, address>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ReferrerState",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "codes",
+              "type": "vector<0x1::string::String>"
+            },
+            {
+              "name": "max_referral_codes",
+              "type": "0x1::option::Option<u64>"
+            },
+            {
+              "name": "max_usage_per_referral_code",
+              "type": "0x1::option::Option<u64>"
+            },
+            {
+              "name": "is_affiliate",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

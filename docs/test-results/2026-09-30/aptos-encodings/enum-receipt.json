@@ -1,0 +1,34 @@
+{
+    "version": "11500651973",
+    "hash": "0x1b48330f605ba166772a49de07cb5130b5bb156d9a7b271f9899254fa578a4cf",
+    "state_change_hash": "0x1154e85e1f211171095552620a2b5c41ab7ec08e90c340c35d775c730d126813",
+    "event_root_hash": "0xa3ca89ffb6de038eb07141bbd153af82b290606e66af6fcdf03b77ce9d036804",
+    "state_checkpoint_hash": null,
+    "gas_used": "30",
+    "success": true,
+    "vm_status": "Executed successfully",
+    "accumulator_root_hash": "0xd0cb0699acab1f2d5eb3cca2babc6226ae37cc212c8cc2d0b9a8610a9866b5af",
+    "sender": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+    "sequence_number": "88",
+    "max_gas_amount": "20000",
+    "gas_unit_price": "100",
+    "expiration_timestamp_secs": "1790761607",
+    "events": [
+        {
+            "guid": {
+                "creation_number": "0",
+                "account_address": "0x0"
+            },
+            "sequence_number": "0",
+            "type": "0x1::transaction_fee::FeeStatement",
+            "data": {
+                "execution_gas_units": "30",
+                "io_gas_units": "1",
+                "storage_fee_octas": "0",
+                "storage_fee_refund_octas": "0",
+                "total_charge_gas_units": "30"
+            }
+        }
+    ],
+    "timestamp": "1790761488840461"
+}

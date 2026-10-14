@@ -1,0 +1,918 @@
+Calculating task graph as configuration cache cannot be reused because file 'test-fixtures/consumer/build.gradle.kts' has changed.
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+
+> Configure project :codegen-aptos
+w: ⚠️ Deprecated Gradle Version
+The used Gradle version (Gradle 8.13) is deprecated and will not be supported in future Kotlin Gradle Plugin releases.
+The minimum supported Gradle version will become Gradle 8.14.4 in Kotlin 2.5.0.
+
+This warning can be suppressed in 'gradle.properties':
+    kotlin.suppressGradlePluginWarnings=DeprecatedGradleVersionWarning
+Solution: Please update the Gradle version to at least Gradle 8.14.4.
+
+w: ⚠️ Native task 'macosX64Test' is disabled
+Task 'macosX64Test' for target 'macos_x64' cannot run on the current host (macos_arm64).
+Reason: tests can only run on macos_x64
+Solution: To suppress this warning, add 'kotlin.native.ignoreDisabledTargets=true' to gradle.properties.
+
+
+> Task :codegen-aptos:iosSimulatorArm64ProcessResources NO-SOURCE
+> Task :codegen-aptos:fingerprintSyntheticPackage UP-TO-DATE
+> Task :codegen-aptos:validateLocalSwiftPMDependencies
+> Task :codegen-aptos:generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump SKIPPED
+> Task :codegen-core:exportCrossCompilationMetadataForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :codegen-core:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-move:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-aptos:serializeSwiftPMDependenciesMetadataForLockFiles UP-TO-DATE
+> Task :codegen-aptos:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-core:generateCodegenVersion UP-TO-DATE
+> Task :codegen-move:exportCrossCompilationMetadataForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :codegen-cli:serializeSwiftPMDependenciesMetadataForLockFiles UP-TO-DATE
+> Task :codegen-move:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-core:serializeSwiftPMDependenciesMetadataForLockFiles UP-TO-DATE
+> Task :checkDependencyBoundaries
+> Task :codegen-move:serializeSwiftPMDependenciesMetadataForLockFiles UP-TO-DATE
+> Task :codegen-aptos:computeLocalPackageDependencyInputFiles UP-TO-DATE
+> Task :codegen-sui:serializeSwiftPMDependenciesMetadataForLockFiles UP-TO-DATE
+> Task :runtime-aptos:serializeSwiftPMDependenciesMetadataForLockFiles UP-TO-DATE
+> Task :codegen-core:jvmProcessResources NO-SOURCE
+> Task :codegen-network:serializeSwiftPMDependenciesMetadataForLockFiles UP-TO-DATE
+> Task :runtime-sui:serializeSwiftPMDependenciesMetadataForLockFiles UP-TO-DATE
+> Task :consumer-fixture:serializeSwiftPMDependenciesMetadataForLockFiles UP-TO-DATE
+> Task :codegen-move:jvmProcessResources NO-SOURCE
+> Task :codegen-move:processJvmMainResources SKIPPED
+> Task :codegen-aptos:jvmTestProcessResources NO-SOURCE
+> Task :codegen-core:exportCrossCompilationMetadataForMacosArm64ApiElements UP-TO-DATE
+> Task :codegen-aptos:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-move:exportCrossCompilationMetadataForMacosArm64ApiElements UP-TO-DATE
+> Task :codegen-aptos:fingerprintXcodebuildIphonesimulator UP-TO-DATE
+> Task :codegen-core:processJvmMainResources SKIPPED
+> Task :codegen-aptos:jvmProcessResources NO-SOURCE
+> Task :codegen-aptos:macosArm64ProcessResources NO-SOURCE
+> Task :codegen-aptos:processJvmTestResources SKIPPED
+> Task :codegen-move:exportCrossCompilationMetadataForMacosX64ApiElements UP-TO-DATE
+> Task :codegen-aptos:fingerprintXcodebuildMacosx UP-TO-DATE
+> Task :codegen-aptos:macosX64ProcessResources NO-SOURCE
+> Task :codegen-core:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
+> Task :codegen-aptos:iosArm64ProcessResources NO-SOURCE
+> Task :codegen-core:exportCrossCompilationMetadataForMacosX64ApiElements UP-TO-DATE
+> Task :codegen-aptos:processJvmMainResources SKIPPED
+> Task :codegen-move:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
+> Task :codegen-aptos:exportCrossCompilationMetadataForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :codegen-network:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-sui:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-sui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-network:exportCrossCompilationMetadataForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :codegen-core:compileKotlinJvm UP-TO-DATE
+> Task :codegen-sui:exportCrossCompilationMetadataForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :codegen-cli:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-cli:iosSimulatorArm64ProcessResources NO-SOURCE
+> Task :codegen-core:compileJvmMainJava NO-SOURCE
+> Task :codegen-cli:validateLocalSwiftPMDependencies
+> Task :codegen-network:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-cli:fingerprintSyntheticPackage UP-TO-DATE
+> Task :codegen-cli:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-cli:computeLocalPackageDependencyInputFiles UP-TO-DATE
+> Task :codegen-network:jvmProcessResources NO-SOURCE
+> Task :codegen-sui:jvmProcessResources NO-SOURCE
+> Task :codegen-network:processJvmMainResources SKIPPED
+> Task :codegen-core:jvmMainClasses UP-TO-DATE
+> Task :codegen-cli:fingerprintXcodebuildIphonesimulator UP-TO-DATE
+> Task :codegen-cli:jvmProcessResources NO-SOURCE
+> Task :codegen-cli:generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump SKIPPED
+> Task :codegen-cli:jvmTestProcessResources NO-SOURCE
+> Task :codegen-cli:processJvmTestResources SKIPPED
+> Task :codegen-sui:exportCrossCompilationMetadataForMacosArm64ApiElements UP-TO-DATE
+> Task :codegen-cli:macosArm64ProcessResources NO-SOURCE
+> Task :codegen-sui:processJvmMainResources SKIPPED
+> Task :codegen-cli:processJvmMainResources SKIPPED
+> Task :codegen-network:exportCrossCompilationMetadataForMacosArm64ApiElements UP-TO-DATE
+> Task :codegen-aptos:exportCrossCompilationMetadataForMacosArm64ApiElements UP-TO-DATE
+> Task :codegen-cli:fingerprintXcodebuildMacosx UP-TO-DATE
+> Task :codegen-core:jvmJar UP-TO-DATE
+> Task :codegen-network:exportCrossCompilationMetadataForMacosX64ApiElements UP-TO-DATE
+> Task :codegen-cli:macosX64ProcessResources NO-SOURCE
+> Task :codegen-aptos:generateUmbrellaPackageIdentifierBasedResolutionForDefault SKIPPED
+> Task :codegen-aptos:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
+> Task :codegen-sui:exportCrossCompilationMetadataForMacosX64ApiElements UP-TO-DATE
+> Task :codegen-cli:iosArm64ProcessResources NO-SOURCE
+> Task :codegen-aptos:exportCrossCompilationMetadataForMacosX64ApiElements UP-TO-DATE
+> Task :codegen-network:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
+> Task :codegen-core:iosSimulatorArm64ProcessResources NO-SOURCE
+> Task :codegen-sui:exportCrossCompilationMetadataForIosArm64ApiElements UP-TO-DATE
+> Task :codegen-core:validateLocalSwiftPMDependencies
+> Task :codegen-core:computeLocalPackageDependencyInputFiles UP-TO-DATE
+> Task :codegen-core:macosX64ProcessResources NO-SOURCE
+> Task :codegen-core:fingerprintSyntheticPackage UP-TO-DATE
+> Task :codegen-core:jvmTestProcessResources NO-SOURCE
+> Task :codegen-core:generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump SKIPPED
+> Task :codegen-core:macosArm64ProcessResources NO-SOURCE
+> Task :codegen-core:processJvmTestResources SKIPPED
+> Task :codegen-core:iosArm64ProcessResources NO-SOURCE
+> Task :codegen-move:compileKotlinJvm UP-TO-DATE
+> Task :codegen-move:validateLocalSwiftPMDependencies
+> Task :codegen-move:iosSimulatorArm64ProcessResources NO-SOURCE
+> Task :codegen-move:fingerprintSyntheticPackage UP-TO-DATE
+> Task :codegen-move:jvmTestProcessResources NO-SOURCE
+> Task :codegen-move:generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump SKIPPED
+> Task :codegen-move:compileJvmMainJava NO-SOURCE
+> Task :codegen-core:fingerprintXcodebuildIphonesimulator UP-TO-DATE
+> Task :codegen-network:compileKotlinJvm UP-TO-DATE
+> Task :codegen-move:computeLocalPackageDependencyInputFiles UP-TO-DATE
+> Task :codegen-move:processJvmTestResources SKIPPED
+> Task :codegen-core:fingerprintXcodebuildMacosx UP-TO-DATE
+> Task :codegen-move:fingerprintXcodebuildIphonesimulator UP-TO-DATE
+> Task :codegen-move:jvmMainClasses UP-TO-DATE
+> Task :codegen-move:macosArm64ProcessResources NO-SOURCE
+> Task :codegen-move:macosX64ProcessResources NO-SOURCE
+> Task :codegen-move:iosArm64ProcessResources NO-SOURCE
+> Task :codegen-move:fingerprintXcodebuildMacosx UP-TO-DATE
+> Task :codegen-network:iosSimulatorArm64ProcessResources NO-SOURCE
+> Task :codegen-network:validateLocalSwiftPMDependencies
+> Task :codegen-network:compileJvmMainJava NO-SOURCE
+> Task :codegen-network:jvmTestProcessResources NO-SOURCE
+> Task :codegen-network:macosArm64ProcessResources NO-SOURCE
+> Task :codegen-network:fingerprintSyntheticPackage UP-TO-DATE
+> Task :codegen-network:jvmMainClasses UP-TO-DATE
+> Task :codegen-network:computeLocalPackageDependencyInputFiles UP-TO-DATE
+> Task :codegen-network:generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump SKIPPED
+> Task :codegen-network:macosX64ProcessResources NO-SOURCE
+> Task :codegen-network:processJvmTestResources SKIPPED
+> Task :codegen-move:jvmJar UP-TO-DATE
+> Task :codegen-sui:iosSimulatorArm64ProcessResources NO-SOURCE
+> Task :codegen-aptos:fetchUmbrellaPackageIdentifierForDefault SKIPPED
+> Task :codegen-network:fingerprintXcodebuildMacosx UP-TO-DATE
+> Task :codegen-sui:validateLocalSwiftPMDependencies
+> Task :codegen-network:iosArm64ProcessResources NO-SOURCE
+> Task :codegen-aptos:syncPersistedPackageResolvedToSynthetic SKIPPED
+> Task :codegen-cli:syncPersistedPackageResolvedToSynthetic SKIPPED
+> Task :codegen-core:compileTestKotlinJvm UP-TO-DATE
+> Task :codegen-core:syncPersistedPackageResolvedToSynthetic SKIPPED
+> Task :codegen-network:fingerprintXcodebuildIphonesimulator UP-TO-DATE
+> Task :codegen-move:compileTestKotlinJvm NO-SOURCE
+> Task :codegen-network:jvmJar UP-TO-DATE
+> Task :codegen-move:syncPersistedPackageResolvedToSynthetic SKIPPED
+> Task :codegen-aptos:fetchSyntheticImportProjectPackages SKIPPED
+> Task :codegen-network:syncPersistedPackageResolvedToSynthetic SKIPPED
+> Task :codegen-move:compileJvmTestJava NO-SOURCE
+> Task :codegen-aptos:dumpXcodebuildArgsIphonesimulator SKIPPED
+> Task :codegen-cli:fetchSyntheticImportProjectPackages SKIPPED
+> Task :codegen-core:compileJvmTestJava NO-SOURCE
+> Task :codegen-cli:dumpXcodebuildArgsMacosx SKIPPED
+> Task :codegen-aptos:dumpXcodebuildArgsMacosx SKIPPED
+> Task :codegen-cli:dumpXcodebuildArgsIphonesimulator SKIPPED
+> Task :codegen-sui:compileKotlinJvm UP-TO-DATE
+> Task :codegen-core:fetchSyntheticImportProjectPackages SKIPPED
+> Task :codegen-core:jvmTestClasses UP-TO-DATE
+> Task :codegen-move:fetchSyntheticImportProjectPackages SKIPPED
+> Task :codegen-move:jvmTestClasses UP-TO-DATE
+> Task :codegen-sui:compileJvmMainJava NO-SOURCE
+> Task :codegen-aptos:convertSyntheticImportProjectIntoDefFileIphonesimulator UP-TO-DATE
+> Task :codegen-sui:jvmMainClasses UP-TO-DATE
+> Task :codegen-core:dumpXcodebuildArgsIphonesimulator SKIPPED
+> Task :codegen-aptos:convertSyntheticImportProjectIntoDefFileMacosx UP-TO-DATE
+> Task :codegen-cli:convertSyntheticImportProjectIntoDefFileMacosx UP-TO-DATE
+> Task :codegen-cli:convertSyntheticImportProjectIntoDefFileIphonesimulator UP-TO-DATE
+> Task :codegen-move:dumpXcodebuildArgsIphonesimulator SKIPPED
+> Task :codegen-core:dumpXcodebuildArgsMacosx SKIPPED
+> Task :codegen-move:dumpXcodebuildArgsMacosx SKIPPED
+> Task :codegen-sui:jvmJar UP-TO-DATE
+> Task :codegen-network:compileTestKotlinJvm NO-SOURCE
+> Task :codegen-move:convertSyntheticImportProjectIntoDefFileIphonesimulator UP-TO-DATE
+> Task :codegen-core:convertSyntheticImportProjectIntoDefFileMacosx UP-TO-DATE
+> Task :codegen-network:fetchSyntheticImportProjectPackages SKIPPED
+> Task :codegen-sui:computeLocalPackageDependencyInputFiles UP-TO-DATE
+> Task :codegen-move:convertSyntheticImportProjectIntoDefFileMacosx UP-TO-DATE
+> Task :codegen-move:jvmTest NO-SOURCE
+> Task :codegen-network:dumpXcodebuildArgsIphonesimulator SKIPPED
+> Task :codegen-core:convertSyntheticImportProjectIntoDefFileIphonesimulator UP-TO-DATE
+> Task :codegen-network:compileJvmTestJava NO-SOURCE
+> Task :codegen-network:dumpXcodebuildArgsMacosx SKIPPED
+> Task :codegen-sui:macosArm64ProcessResources NO-SOURCE
+> Task :codegen-sui:macosX64ProcessResources NO-SOURCE
+> Task :codegen-sui:jvmTestProcessResources NO-SOURCE
+> Task :codegen-sui:processJvmTestResources SKIPPED
+> Task :codegen-sui:fingerprintSyntheticPackage UP-TO-DATE
+> Task :codegen-network:jvmTestClasses UP-TO-DATE
+> Task :codegen-core:jvmTest UP-TO-DATE
+> Task :codegen-sui:generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump SKIPPED
+> Task :codegen-sui:iosArm64ProcessResources NO-SOURCE
+> Task :codegen-sui:syncPersistedPackageResolvedToSynthetic SKIPPED
+> Task :codegen-network:convertSyntheticImportProjectIntoDefFileIphonesimulator UP-TO-DATE
+> Task :consumer-fixture:kmpPartiallyResolvedDependenciesChecker
+> Task :codegen-sui:fingerprintXcodebuildIphonesimulator UP-TO-DATE
+> Task :codegen-aptos:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :codegen-sui:fingerprintXcodebuildMacosx UP-TO-DATE
+> Task :codegen-network:convertSyntheticImportProjectIntoDefFileMacosx UP-TO-DATE
+> Task :codegen-sui:fetchSyntheticImportProjectPackages SKIPPED
+> Task :runtime-aptos:kmpPartiallyResolvedDependenciesChecker
+> Task :consumer-fixture:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-sui:dumpXcodebuildArgsIphonesimulator SKIPPED
+> Task :codegen-sui:dumpXcodebuildArgsMacosx SKIPPED
+> Task :codegen-network:jvmTest NO-SOURCE
+> Task :runtime-aptos:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :runtime-aptos:exportCrossCompilationMetadataForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :runtime-sui:exportCrossCompilationMetadataForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :consumer-fixture:iosSimulatorArm64ProcessResources NO-SOURCE
+> Task :codegen-sui:compileTestKotlinJvm UP-TO-DATE
+> Task :codegen-sui:convertSyntheticImportProjectIntoDefFileIphonesimulator UP-TO-DATE
+> Task :codegen-sui:convertSyntheticImportProjectIntoDefFileMacosx UP-TO-DATE
+> Task :consumer-fixture:validateLocalSwiftPMDependencies
+> Task :codegen-sui:compileJvmTestJava NO-SOURCE
+> Task :codegen-sui:jvmTestClasses UP-TO-DATE
+> Task :consumer-fixture:computeLocalPackageDependencyInputFiles UP-TO-DATE
+> Task :consumer-fixture:fingerprintSyntheticPackage UP-TO-DATE
+> Task :runtime-aptos:jvmProcessResources NO-SOURCE
+> Task :runtime-aptos:processJvmMainResources SKIPPED
+> Task :consumer-fixture:jvmProcessResources NO-SOURCE
+> Task :runtime-sui:jvmProcessResources NO-SOURCE
+> Task :consumer-fixture:generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump SKIPPED
+> Task :runtime-sui:kmpPartiallyResolvedDependenciesChecker
+> Task :runtime-sui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :consumer-fixture:syncPersistedPackageResolvedToSynthetic SKIPPED
+> Task :runtime-sui:processJvmMainResources SKIPPED
+> Task :consumer-fixture:processJvmMainResources SKIPPED
+> Task :consumer-fixture:fingerprintXcodebuildIphonesimulator UP-TO-DATE
+> Task :consumer-fixture:fetchSyntheticImportProjectPackages SKIPPED
+> Task :consumer-fixture:jvmTestProcessResources NO-SOURCE
+> Task :consumer-fixture:processJvmTestResources SKIPPED
+> Task :consumer-fixture:dumpXcodebuildArgsIphonesimulator SKIPPED
+> Task :runtime-aptos:compileKotlinJvm UP-TO-DATE
+> Task :codegen-network:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :runtime-aptos:exportCrossCompilationMetadataForMacosArm64ApiElements UP-TO-DATE
+> Task :runtime-sui:exportCrossCompilationMetadataForMacosArm64ApiElements UP-TO-DATE
+> Task :consumer-fixture:macosArm64ProcessResources NO-SOURCE
+> Task :runtime-aptos:compileJvmMainJava NO-SOURCE
+> Task :runtime-aptos:jvmMainClasses UP-TO-DATE
+> Task :consumer-fixture:fingerprintXcodebuildMacosx UP-TO-DATE
+> Task :gradle-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :codegen-sui:jvmTest UP-TO-DATE
+> Task :runtime-sui:compileKotlinJvm UP-TO-DATE
+> Task :gradle-plugin:pluginDescriptors UP-TO-DATE
+> Task :consumer-fixture:dumpXcodebuildArgsMacosx SKIPPED
+> Task :consumer-fixture:convertSyntheticImportProjectIntoDefFileIphonesimulator UP-TO-DATE
+> Task :gradle-plugin:processTestResources NO-SOURCE
+> Task :runtime-sui:compileJvmMainJava NO-SOURCE
+> Task :runtime-sui:jvmMainClasses UP-TO-DATE
+> Task :runtime-aptos:validateLocalSwiftPMDependencies
+> Task :codegen-cli:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :runtime-aptos:iosSimulatorArm64ProcessResources NO-SOURCE
+> Task :runtime-aptos:jvmTestProcessResources NO-SOURCE
+> Task :runtime-aptos:jvmJar UP-TO-DATE
+> Task :gradle-plugin:processResources UP-TO-DATE
+> Task :gradle-plugin:sourcesJar UP-TO-DATE
+> Task :runtime-aptos:computeLocalPackageDependencyInputFiles UP-TO-DATE
+> Task :runtime-aptos:macosArm64ProcessResources NO-SOURCE
+> Task :consumer-fixture:convertSyntheticImportProjectIntoDefFileMacosx UP-TO-DATE
+> Task :runtime-aptos:processJvmTestResources SKIPPED
+> Task :runtime-aptos:fingerprintSyntheticPackage UP-TO-DATE
+> Task :runtime-aptos:syncPersistedPackageResolvedToSynthetic SKIPPED
+> Task :runtime-aptos:generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump SKIPPED
+> Task :runtime-sui:jvmJar UP-TO-DATE
+> Task :runtime-aptos:macosX64ProcessResources NO-SOURCE
+> Task :runtime-aptos:compileTestKotlinJvm NO-SOURCE
+> Task :runtime-aptos:iosArm64ProcessResources NO-SOURCE
+> Task :runtime-sui:iosSimulatorArm64ProcessResources NO-SOURCE
+> Task :runtime-aptos:fetchSyntheticImportProjectPackages SKIPPED
+> Task :runtime-aptos:fingerprintXcodebuildIphonesimulator UP-TO-DATE
+> Task :runtime-aptos:dumpXcodebuildArgsIphonesimulator SKIPPED
+> Task :runtime-aptos:fingerprintXcodebuildMacosx UP-TO-DATE
+> Task :runtime-sui:jvmTestProcessResources NO-SOURCE
+> Task :runtime-aptos:dumpXcodebuildArgsMacosx SKIPPED
+> Task :runtime-sui:validateLocalSwiftPMDependencies
+> Task :runtime-sui:processJvmTestResources SKIPPED
+> Task :runtime-aptos:compileJvmTestJava NO-SOURCE
+> Task :runtime-sui:fingerprintSyntheticPackage UP-TO-DATE
+> Task :runtime-sui:macosArm64ProcessResources NO-SOURCE
+> Task :runtime-sui:computeLocalPackageDependencyInputFiles UP-TO-DATE
+> Task :runtime-sui:generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump SKIPPED
+> Task :runtime-sui:syncPersistedPackageResolvedToSynthetic SKIPPED
+> Task :runtime-aptos:jvmTestClasses UP-TO-DATE
+> Task :runtime-aptos:convertSyntheticImportProjectIntoDefFileIphonesimulator UP-TO-DATE
+> Task :runtime-sui:fetchSyntheticImportProjectPackages SKIPPED
+> Task :runtime-sui:fingerprintXcodebuildIphonesimulator UP-TO-DATE
+> Task :runtime-sui:iosArm64ProcessResources NO-SOURCE
+> Task :runtime-sui:fingerprintXcodebuildMacosx UP-TO-DATE
+> Task :runtime-aptos:convertSyntheticImportProjectIntoDefFileMacosx UP-TO-DATE
+> Task :runtime-sui:dumpXcodebuildArgsIphonesimulator SKIPPED
+> Task :runtime-sui:dumpXcodebuildArgsMacosx SKIPPED
+> Task :codegen-core:exportTargetPublicationCoordinatesForIosArm64ApiElements UP-TO-DATE
+> Task :codegen-move:exportTargetPublicationCoordinatesForIosArm64ApiElements UP-TO-DATE
+> Task :runtime-aptos:jvmTest NO-SOURCE
+> Task :codegen-aptos:iosArm64MetadataElements UP-TO-DATE
+> Task :codegen-aptos:iosSimulatorArm64MetadataElements UP-TO-DATE
+> Task :codegen-core:exportTargetPublicationCoordinatesForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :codegen-move:exportTargetPublicationCoordinatesForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :runtime-sui:convertSyntheticImportProjectIntoDefFileMacosx UP-TO-DATE
+> Task :codegen-sui:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :runtime-sui:convertSyntheticImportProjectIntoDefFileIphonesimulator UP-TO-DATE
+> Task :codegen-move:exportTargetPublicationCoordinatesForJvmApiElements UP-TO-DATE
+> Task :codegen-core:exportTargetPublicationCoordinatesForJvmRuntimeElements UP-TO-DATE
+> Task :codegen-core:exportTargetPublicationCoordinatesForJvmApiElements UP-TO-DATE
+> Task :consumer-fixture:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :codegen-core:metadataCommonMainProcessResources NO-SOURCE
+> Task :codegen-core:generateProjectStructureMetadata UP-TO-DATE
+> Task :codegen-move:exportTargetPublicationCoordinatesForJvmRuntimeElements UP-TO-DATE
+> Task :codegen-core:exportRootPublicationCoordinatesForMetadataApiElements UP-TO-DATE
+> Task :codegen-core:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :codegen-core:commonizeNativeDistribution UP-TO-DATE
+> Task :codegen-core:metadataNativeMainProcessResources NO-SOURCE
+> Task :codegen-move:generateProjectStructureMetadata UP-TO-DATE
+> Task :codegen-aptos:generatePomFileForIosArm64Publication
+> Task :codegen-move:metadataCommonMainProcessResources NO-SOURCE
+> Task :runtime-sui:compileTestKotlinJvm UP-TO-DATE
+> Task :codegen-aptos:generatePomFileForIosSimulatorArm64Publication
+> Task :codegen-move:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :runtime-sui:compileJvmTestJava NO-SOURCE
+> Task :runtime-sui:jvmTestClasses UP-TO-DATE
+> Task :codegen-aptos:generatePomFileForJvmPublication
+> Task :codegen-move:iosArm64MetadataElements UP-TO-DATE
+> Task :codegen-move:iosSimulatorArm64MetadataElements UP-TO-DATE
+> Task :codegen-aptos:iosArm64SourcesJar
+> Task :codegen-aptos:jvmSourcesJar
+> Task :codegen-move:macosArm64MetadataElements UP-TO-DATE
+> Task :codegen-aptos:iosSimulatorArm64SourcesJar
+> Task :codegen-aptos:metadataCommonMainProcessResources NO-SOURCE
+> Task :codegen-core:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :codegen-move:exportRootPublicationCoordinatesForMetadataApiElements UP-TO-DATE
+> Task :runtime-sui:jvmTest UP-TO-DATE
+> Task :codegen-aptos:macosArm64MetadataElements UP-TO-DATE
+> Task :codegen-aptos:generatePomFileForKotlinMultiplatformPublication
+> Task :codegen-core:transformNativeMainDependenciesMetadata UP-TO-DATE
+> Task :runtime-aptos:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :codegen-move:macosX64MetadataElements UP-TO-DATE
+> Task :codegen-core:exportTargetPublicationCoordinatesForMacosArm64ApiElements UP-TO-DATE
+> Task :codegen-aptos:buildKotlinToolingMetadata UP-TO-DATE
+> Task :codegen-aptos:generateProjectStructureMetadata UP-TO-DATE
+> Task :codegen-move:exportTargetPublicationCoordinatesForMacosArm64ApiElements UP-TO-DATE
+> Task :codegen-core:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :codegen-core:metadataCommonMainClasses UP-TO-DATE
+> Task :codegen-aptos:macosX64MetadataElements UP-TO-DATE
+> Task :codegen-core:allMetadataJar UP-TO-DATE
+> Task :codegen-aptos:sourcesJar
+> Task :codegen-aptos:generatePomFileForMacosArm64Publication
+> Task :codegen-core:exportTargetPublicationCoordinatesForMacosX64ApiElements UP-TO-DATE
+> Task :codegen-move:exportTargetPublicationCoordinatesForMacosX64ApiElements UP-TO-DATE
+> Task :codegen-cli:commonizeNativeDistribution UP-TO-DATE
+> Task :codegen-network:generateProjectStructureMetadata UP-TO-DATE
+> Task :codegen-aptos:macosArm64SourcesJar
+> Task :runtime-sui:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :codegen-network:metadataCommonMainProcessResources NO-SOURCE
+> Task :codegen-aptos:generatePomFileForMacosX64Publication
+> Task :codegen-network:iosSimulatorArm64MetadataElements UP-TO-DATE
+> Task :codegen-network:iosArm64MetadataElements UP-TO-DATE
+> Task :codegen-aptos:macosX64SourcesJar
+> Task :codegen-network:macosArm64MetadataElements UP-TO-DATE
+> Task :codegen-sui:metadataCommonMainProcessResources NO-SOURCE
+> Task :codegen-network:macosX64MetadataElements UP-TO-DATE
+> Task :codegen-sui:generateProjectStructureMetadata UP-TO-DATE
+> Task :codegen-sui:iosArm64MetadataElements UP-TO-DATE
+> Task :codegen-sui:macosArm64MetadataElements UP-TO-DATE
+> Task :codegen-sui:iosSimulatorArm64MetadataElements UP-TO-DATE
+> Task :codegen-cli:metadataCommonMainProcessResources NO-SOURCE
+> Task :codegen-sui:macosX64MetadataElements UP-TO-DATE
+> Task :codegen-cli:metadataNativeMainProcessResources NO-SOURCE
+> Task :codegen-aptos:exportTargetPublicationCoordinatesForIosArm64ApiElements UP-TO-DATE
+> Task :codegen-network:exportTargetPublicationCoordinatesForIosArm64ApiElements UP-TO-DATE
+> Task :codegen-sui:exportTargetPublicationCoordinatesForIosArm64ApiElements UP-TO-DATE
+> Task :codegen-cli:iosArm64SourcesJar UP-TO-DATE
+> Task :codegen-aptos:exportTargetPublicationCoordinatesForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :codegen-cli:iosSimulatorArm64SourcesJar UP-TO-DATE
+> Task :codegen-network:exportTargetPublicationCoordinatesForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :codegen-sui:exportTargetPublicationCoordinatesForIosSimulatorArm64ApiElements UP-TO-DATE
+> Task :codegen-cli:jvmSourcesJar UP-TO-DATE
+> Task :codegen-aptos:exportTargetPublicationCoordinatesForJvmApiElements UP-TO-DATE
+> Task :codegen-aptos:exportTargetPublicationCoordinatesForJvmRuntimeElements UP-TO-DATE
+> Task :codegen-network:exportTargetPublicationCoordinatesForJvmApiElements UP-TO-DATE
+> Task :codegen-network:exportTargetPublicationCoordinatesForJvmRuntimeElements UP-TO-DATE
+> Task :codegen-sui:exportTargetPublicationCoordinatesForJvmApiElements UP-TO-DATE
+> Task :codegen-sui:exportTargetPublicationCoordinatesForJvmRuntimeElements UP-TO-DATE
+> Task :codegen-cli:generatePomFileForIosArm64Publication
+> Task :codegen-cli:generatePomFileForIosSimulatorArm64Publication
+> Task :codegen-aptos:exportRootPublicationCoordinatesForMetadataApiElements UP-TO-DATE
+> Task :codegen-network:exportRootPublicationCoordinatesForMetadataApiElements UP-TO-DATE
+> Task :codegen-sui:exportRootPublicationCoordinatesForMetadataApiElements UP-TO-DATE
+> Task :codegen-cli:buildKotlinToolingMetadata UP-TO-DATE
+> Task :codegen-cli:generateProjectStructureMetadata UP-TO-DATE
+> Task :codegen-cli:generatePomFileForKotlinMultiplatformPublication
+> Task :codegen-cli:sourcesJar UP-TO-DATE
+> Task :codegen-aptos:exportTargetPublicationCoordinatesForMacosArm64ApiElements UP-TO-DATE
+> Task :codegen-cli:generatePomFileForJvmPublication
+> Task :codegen-network:exportTargetPublicationCoordinatesForMacosArm64ApiElements UP-TO-DATE
+> Task :codegen-cli:macosArm64SourcesJar UP-TO-DATE
+> Task :codegen-sui:exportTargetPublicationCoordinatesForMacosArm64ApiElements UP-TO-DATE
+> Task :codegen-aptos:exportTargetPublicationCoordinatesForMacosX64ApiElements UP-TO-DATE
+> Task :codegen-network:exportTargetPublicationCoordinatesForMacosX64ApiElements UP-TO-DATE
+> Task :codegen-sui:exportTargetPublicationCoordinatesForMacosX64ApiElements UP-TO-DATE
+> Task :codegen-cli:macosX64SourcesJar UP-TO-DATE
+> Task :codegen-core:iosArm64SourcesJar UP-TO-DATE
+> Task :codegen-core:generatePomFileForIosArm64Publication
+> Task :codegen-cli:generatePomFileForMacosArm64Publication
+> Task :codegen-core:iosSimulatorArm64SourcesJar UP-TO-DATE
+> Task :codegen-core:jvmSourcesJar UP-TO-DATE
+> Task :codegen-cli:generatePomFileForMacosX64Publication
+> Task :codegen-core:generateMetadataFileForJvmPublication
+> Task :codegen-core:generatePomFileForIosSimulatorArm64Publication
+> Task :codegen-core:buildKotlinToolingMetadata UP-TO-DATE
+> Task :codegen-core:sourcesJar UP-TO-DATE
+> Task :codegen-core:generatePomFileForJvmPublication
+> Task :codegen-core:generatePomFileForKotlinMultiplatformPublication
+> Task :codegen-core:generateMetadataFileForKotlinMultiplatformPublication
+> Task :codegen-core:macosArm64SourcesJar UP-TO-DATE
+> Task :codegen-core:generatePomFileForMacosArm64Publication
+> Task :codegen-core:macosX64SourcesJar UP-TO-DATE
+> Task :codegen-core:generatePomFileForMacosX64Publication
+> Task :codegen-move:iosArm64SourcesJar UP-TO-DATE
+> Task :codegen-move:generatePomFileForIosArm64Publication
+> Task :codegen-move:iosSimulatorArm64SourcesJar UP-TO-DATE
+> Task :codegen-move:generatePomFileForIosSimulatorArm64Publication
+> Task :codegen-move:jvmSourcesJar UP-TO-DATE
+> Task :codegen-core:publishJvmPublicationToConformanceRepository
+> Task :codegen-move:generateMetadataFileForJvmPublication
+> Task :codegen-move:buildKotlinToolingMetadata UP-TO-DATE
+> Task :codegen-move:generatePomFileForJvmPublication
+> Task :codegen-move:sourcesJar UP-TO-DATE
+> Task :codegen-move:generatePomFileForKotlinMultiplatformPublication
+> Task :codegen-move:macosArm64SourcesJar UP-TO-DATE
+> Task :codegen-core:publishKotlinMultiplatformPublicationToConformanceRepository
+> Task :codegen-move:generatePomFileForMacosArm64Publication
+> Task :codegen-move:macosX64SourcesJar UP-TO-DATE
+> Task :codegen-network:iosArm64SourcesJar UP-TO-DATE
+> Task :codegen-move:generatePomFileForMacosX64Publication
+> Task :codegen-network:iosSimulatorArm64SourcesJar UP-TO-DATE
+> Task :codegen-network:generatePomFileForIosArm64Publication
+> Task :codegen-network:jvmSourcesJar UP-TO-DATE
+> Task :codegen-network:generatePomFileForIosSimulatorArm64Publication
+> Task :codegen-network:generateMetadataFileForJvmPublication
+> Task :codegen-network:buildKotlinToolingMetadata UP-TO-DATE
+> Task :codegen-network:sourcesJar UP-TO-DATE
+> Task :codegen-network:generatePomFileForKotlinMultiplatformPublication
+> Task :codegen-network:generatePomFileForJvmPublication
+> Task :codegen-network:macosArm64SourcesJar UP-TO-DATE
+> Task :codegen-move:publishJvmPublicationToConformanceRepository
+> Task :codegen-network:macosX64SourcesJar UP-TO-DATE
+> Task :codegen-network:generatePomFileForMacosArm64Publication
+> Task :codegen-sui:iosArm64SourcesJar UP-TO-DATE
+> Task :codegen-network:generatePomFileForMacosX64Publication
+> Task :codegen-sui:iosSimulatorArm64SourcesJar UP-TO-DATE
+> Task :codegen-sui:generatePomFileForIosArm64Publication
+> Task :codegen-sui:generatePomFileForIosSimulatorArm64Publication
+> Task :codegen-sui:jvmSourcesJar UP-TO-DATE
+> Task :codegen-sui:generatePomFileForJvmPublication
+> Task :codegen-sui:generateMetadataFileForJvmPublication
+> Task :codegen-network:publishJvmPublicationToConformanceRepository
+> Task :codegen-sui:sourcesJar UP-TO-DATE
+> Task :codegen-sui:generatePomFileForKotlinMultiplatformPublication
+> Task :codegen-sui:macosArm64SourcesJar UP-TO-DATE
+> Task :codegen-sui:buildKotlinToolingMetadata UP-TO-DATE
+> Task :codegen-sui:macosX64SourcesJar UP-TO-DATE
+> Task :codegen-sui:generatePomFileForMacosX64Publication
+> Task :codegen-sui:generatePomFileForMacosArm64Publication
+> Task :codegen-sui:publishJvmPublicationToConformanceRepository
+> Task :runtime-aptos:iosArm64MetadataElements UP-TO-DATE
+> Task :runtime-aptos:iosArm64SourcesJar UP-TO-DATE
+> Task :gradle-plugin:generatePomFileForCodegenPluginMarkerMavenPublication
+> Task :gradle-plugin:generatePomFileForPluginMavenPublication
+> Task :gradle-plugin:publishCodegenPluginMarkerMavenPublicationToConformanceRepository
+> Task :runtime-aptos:iosSimulatorArm64MetadataElements UP-TO-DATE
+> Task :runtime-aptos:iosSimulatorArm64SourcesJar UP-TO-DATE
+> Task :runtime-aptos:jvmSourcesJar UP-TO-DATE
+> Task :runtime-aptos:generatePomFileForIosSimulatorArm64Publication
+> Task :runtime-aptos:generatePomFileForIosArm64Publication
+> Task :runtime-aptos:generateMetadataFileForJvmPublication
+> Task :runtime-aptos:generatePomFileForJvmPublication
+> Task :runtime-aptos:generateProjectStructureMetadata UP-TO-DATE
+> Task :runtime-aptos:metadataCommonMainProcessResources NO-SOURCE
+> Task :runtime-aptos:buildKotlinToolingMetadata UP-TO-DATE
+> Task :runtime-aptos:sourcesJar UP-TO-DATE
+> Task :runtime-aptos:generatePomFileForKotlinMultiplatformPublication
+> Task :runtime-aptos:macosArm64MetadataElements UP-TO-DATE
+> Task :runtime-aptos:macosArm64SourcesJar UP-TO-DATE
+> Task :runtime-aptos:generatePomFileForMacosArm64Publication
+> Task :runtime-aptos:macosX64MetadataElements UP-TO-DATE
+> Task :runtime-aptos:macosX64SourcesJar UP-TO-DATE
+> Task :runtime-aptos:publishJvmPublicationToConformanceRepository
+> Task :runtime-sui:iosArm64MetadataElements UP-TO-DATE
+> Task :runtime-aptos:generatePomFileForMacosX64Publication
+> Task :runtime-sui:iosArm64SourcesJar UP-TO-DATE
+> Task :runtime-sui:iosSimulatorArm64MetadataElements UP-TO-DATE
+> Task :runtime-sui:iosSimulatorArm64SourcesJar UP-TO-DATE
+> Task :runtime-aptos:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :runtime-sui:generatePomFileForIosSimulatorArm64Publication
+> Task :runtime-sui:jvmSourcesJar UP-TO-DATE
+> Task :runtime-sui:generateMetadataFileForJvmPublication
+> Task :runtime-sui:generatePomFileForIosArm64Publication
+> Task :codegen-core:compileNativeMainKotlinMetadata UP-TO-DATE
+> Task :codegen-core:metadataNativeMainClasses UP-TO-DATE
+> Task :codegen-core:exportCommonSourceSetsMetadataLocationsForMetadataApiElements UP-TO-DATE
+> Task :codegen-core:iosArm64MetadataElements UP-TO-DATE
+> Task :codegen-core:iosSimulatorArm64MetadataElements UP-TO-DATE
+> Task :codegen-core:macosArm64MetadataElements UP-TO-DATE
+> Task :codegen-core:macosX64MetadataElements UP-TO-DATE
+> Task :codegen-move:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :runtime-sui:generatePomFileForJvmPublication
+> Task :runtime-sui:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :codegen-move:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :codegen-move:metadataCommonMainClasses UP-TO-DATE
+> Task :codegen-move:allMetadataJar UP-TO-DATE
+> Task :codegen-move:generateMetadataFileForKotlinMultiplatformPublication
+> Task :codegen-move:exportCommonSourceSetsMetadataLocationsForMetadataApiElements UP-TO-DATE
+> Task :runtime-aptos:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :codegen-aptos:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :codegen-sui:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :codegen-sui:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :codegen-sui:metadataCommonMainClasses UP-TO-DATE
+> Task :codegen-sui:allMetadataJar UP-TO-DATE
+> Task :codegen-sui:exportCommonSourceSetsMetadataLocationsForMetadataApiElements UP-TO-DATE
+> Task :codegen-network:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :codegen-network:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :codegen-network:metadataCommonMainClasses UP-TO-DATE
+> Task :codegen-network:allMetadataJar UP-TO-DATE
+> Task :codegen-sui:generateMetadataFileForKotlinMultiplatformPublication
+> Task :codegen-network:exportCommonSourceSetsMetadataLocationsForMetadataApiElements UP-TO-DATE
+> Task :codegen-network:generateMetadataFileForKotlinMultiplatformPublication
+> Task :codegen-move:publishKotlinMultiplatformPublicationToConformanceRepository
+> Task :runtime-aptos:metadataCommonMainClasses UP-TO-DATE
+> Task :runtime-aptos:allMetadataJar UP-TO-DATE
+> Task :codegen-network:publishKotlinMultiplatformPublicationToConformanceRepository
+> Task :codegen-sui:publishKotlinMultiplatformPublicationToConformanceRepository
+> Task :runtime-sui:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :runtime-sui:generateProjectStructureMetadata UP-TO-DATE
+> Task :runtime-sui:metadataCommonMainProcessResources NO-SOURCE
+> Task :runtime-sui:metadataCommonMainClasses UP-TO-DATE
+> Task :runtime-sui:allMetadataJar UP-TO-DATE
+> Task :runtime-sui:buildKotlinToolingMetadata UP-TO-DATE
+> Task :runtime-sui:publishJvmPublicationToConformanceRepository
+> Task :runtime-sui:sourcesJar UP-TO-DATE
+> Task :runtime-sui:generatePomFileForKotlinMultiplatformPublication
+> Task :runtime-sui:macosArm64MetadataElements UP-TO-DATE
+> Task :runtime-sui:generateMetadataFileForKotlinMultiplatformPublication
+> Task :runtime-sui:macosArm64SourcesJar UP-TO-DATE
+> Task :runtime-sui:generatePomFileForMacosArm64Publication
+> Task :runtime-aptos:generateMetadataFileForKotlinMultiplatformPublication
+> Task :runtime-aptos:compileKotlinMacosArm64 UP-TO-DATE
+> Task :runtime-aptos:macosArm64MainKlibrary UP-TO-DATE
+> Task :runtime-sui:compileKotlinMacosArm64 UP-TO-DATE
+> Task :runtime-sui:macosArm64MainKlibrary UP-TO-DATE
+> Task :runtime-aptos:compileTestKotlinMacosArm64 NO-SOURCE
+> Task :codegen-core:compileKotlinMacosArm64 UP-TO-DATE
+> Task :runtime-aptos:macosArm64Klib UP-TO-DATE
+> Task :runtime-aptos:linkDebugTestMacosArm64 NO-SOURCE
+> Task :codegen-core:macosArm64MainKlibrary UP-TO-DATE
+> Task :codegen-core:compileTestKotlinMacosArm64 NO-SOURCE
+> Task :codegen-core:linkDebugTestMacosArm64 NO-SOURCE
+> Task :codegen-core:macosArm64Test SKIPPED
+> Task :runtime-aptos:macosArm64Test SKIPPED
+> Task :codegen-core:macosArm64Klib UP-TO-DATE
+> Task :runtime-sui:compileTestKotlinMacosArm64 UP-TO-DATE
+> Task :codegen-core:generateMetadataFileForMacosArm64Publication
+> Task :codegen-network:compileKotlinMacosArm64 UP-TO-DATE
+> Task :codegen-network:macosArm64MainKlibrary UP-TO-DATE
+> Task :codegen-network:compileTestKotlinMacosArm64 NO-SOURCE
+> Task :codegen-move:compileKotlinMacosArm64 UP-TO-DATE
+> Task :codegen-network:linkDebugTestMacosArm64 NO-SOURCE
+> Task :runtime-aptos:compileKotlinMacosX64 UP-TO-DATE
+> Task :codegen-move:macosArm64MainKlibrary UP-TO-DATE
+> Task :runtime-sui:linkDebugTestMacosArm64 UP-TO-DATE
+> Task :codegen-network:macosArm64Test SKIPPED
+> Task :runtime-aptos:macosX64MainKlibrary UP-TO-DATE
+> Task :codegen-move:compileTestKotlinMacosArm64 NO-SOURCE
+> Task :codegen-core:compileKotlinMacosX64 UP-TO-DATE
+> Task :runtime-aptos:compileTestKotlinMacosX64 NO-SOURCE
+> Task :codegen-move:linkDebugTestMacosArm64 NO-SOURCE
+> Task :codegen-core:macosX64MainKlibrary UP-TO-DATE
+> Task :codegen-core:compileTestKotlinMacosX64 NO-SOURCE
+> Task :codegen-core:compileKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :runtime-sui:compileKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :codegen-sui:compileKotlinMacosArm64 UP-TO-DATE
+> Task :codegen-core:iosSimulatorArm64MainKlibrary UP-TO-DATE
+> Task :codegen-core:compileTestKotlinIosSimulatorArm64 NO-SOURCE
+> Task :runtime-aptos:compileKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :codegen-move:macosArm64Test SKIPPED
+> Task :codegen-sui:macosArm64MainKlibrary UP-TO-DATE
+> Task :codegen-network:compileKotlinMacosX64 UP-TO-DATE
+> Task :codegen-network:macosX64MainKlibrary UP-TO-DATE
+> Task :codegen-move:compileKotlinMacosX64 UP-TO-DATE
+> Task :codegen-network:compileTestKotlinMacosX64 NO-SOURCE
+> Task :codegen-sui:compileTestKotlinMacosArm64 NO-SOURCE
+> Task :codegen-move:macosX64MainKlibrary UP-TO-DATE
+> Task :codegen-core:linkDebugTestIosSimulatorArm64 NO-SOURCE
+> Task :codegen-move:compileTestKotlinMacosX64 NO-SOURCE
+> Task :codegen-core:iosSimulatorArm64Test SKIPPED
+> Task :runtime-aptos:compileKotlinIosArm64 UP-TO-DATE
+> Task :codegen-core:linkDebugTestMacosX64 NO-SOURCE
+> Task :codegen-core:macosX64Test SKIPPED
+> Task :codegen-core:compileKotlinIosArm64 UP-TO-DATE
+> Task :runtime-sui:compileKotlinIosArm64 UP-TO-DATE
+> Task :codegen-network:compileKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :codegen-core:iosArm64MainKlibrary UP-TO-DATE
+> Task :codegen-core:allTests UP-TO-DATE
+> Task :codegen-core:internalDumpKotlinAbi UP-TO-DATE
+> Task :codegen-network:iosSimulatorArm64MainKlibrary UP-TO-DATE
+> Task :codegen-move:compileKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :codegen-network:compileTestKotlinIosSimulatorArm64 NO-SOURCE
+> Task :codegen-sui:linkDebugTestMacosArm64 NO-SOURCE
+> Task :codegen-move:iosSimulatorArm64MainKlibrary UP-TO-DATE
+> Task :codegen-move:compileTestKotlinIosSimulatorArm64 NO-SOURCE
+> Task :codegen-network:linkDebugTestMacosX64 NO-SOURCE
+> Task :codegen-sui:compileKotlinMacosX64 UP-TO-DATE
+> Task :codegen-network:macosX64Test SKIPPED
+> Task :codegen-sui:macosArm64Test SKIPPED
+> Task :codegen-sui:macosX64MainKlibrary UP-TO-DATE
+> Task :codegen-sui:compileTestKotlinMacosX64 NO-SOURCE
+> Task :codegen-move:linkDebugTestMacosX64 NO-SOURCE
+> Task :codegen-move:compileKotlinIosArm64 UP-TO-DATE
+> Task :codegen-move:linkDebugTestIosSimulatorArm64 NO-SOURCE
+> Task :codegen-network:linkDebugTestIosSimulatorArm64 NO-SOURCE
+> Task :codegen-move:macosX64Test SKIPPED
+> Task :codegen-move:iosSimulatorArm64Test SKIPPED
+> Task :codegen-move:iosArm64MainKlibrary UP-TO-DATE
+> Task :codegen-move:allTests NO-SOURCE
+> Task :codegen-network:compileKotlinIosArm64 UP-TO-DATE
+> Task :codegen-network:iosArm64MainKlibrary UP-TO-DATE
+> Task :codegen-sui:linkDebugTestMacosX64 NO-SOURCE
+> Task :codegen-move:internalDumpKotlinAbi UP-TO-DATE
+> Task :codegen-network:iosSimulatorArm64Test SKIPPED
+> Task :codegen-network:allTests NO-SOURCE
+> Task :codegen-network:internalDumpKotlinAbi UP-TO-DATE
+> Task :codegen-sui:macosX64Test SKIPPED
+> Task :runtime-aptos:iosSimulatorArm64MainKlibrary UP-TO-DATE
+> Task :runtime-sui:publishKotlinMultiplatformPublicationToConformanceRepository
+> Task :codegen-core:publishMacosArm64PublicationToConformanceRepository
+> Task :runtime-aptos:compileTestKotlinIosSimulatorArm64 NO-SOURCE
+> Task :runtime-aptos:publishKotlinMultiplatformPublicationToConformanceRepository
+> Task :runtime-sui:iosSimulatorArm64MainKlibrary UP-TO-DATE
+> Task :codegen-core:checkKotlinAbi
+> Task :codegen-core:check
+> Task :runtime-sui:iosArm64MainKlibrary UP-TO-DATE
+> Task :runtime-aptos:linkDebugTestMacosX64 NO-SOURCE
+> Task :runtime-aptos:macosX64Test SKIPPED
+> Task :runtime-aptos:linkDebugTestIosSimulatorArm64 NO-SOURCE
+> Task :runtime-aptos:iosSimulatorArm64Test SKIPPED
+> Task :codegen-core:iosArm64Klib UP-TO-DATE
+> Task :runtime-sui:internalDumpKotlinAbi UP-TO-DATE
+> Task :runtime-aptos:allTests NO-SOURCE
+> Task :runtime-aptos:iosArm64MainKlibrary UP-TO-DATE
+> Task :codegen-core:iosSimulatorArm64Klib UP-TO-DATE
+> Task :runtime-aptos:internalDumpKotlinAbi UP-TO-DATE
+> Task :codegen-core:generateMetadataFileForIosArm64Publication
+> Task :codegen-sui:compileKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :codegen-sui:iosSimulatorArm64MainKlibrary UP-TO-DATE
+> Task :runtime-aptos:checkKotlinAbi
+> Task :codegen-sui:compileTestKotlinIosSimulatorArm64 NO-SOURCE
+> Task :codegen-move:checkKotlinAbi
+> Task :codegen-move:check
+> Task :runtime-sui:checkKotlinAbi
+> Task :runtime-sui:compileTestKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :runtime-aptos:check
+> Task :codegen-network:checkKotlinAbi
+> Task :codegen-network:check
+> Task :codegen-sui:linkDebugTestIosSimulatorArm64 NO-SOURCE
+> Task :codegen-sui:compileKotlinIosArm64 UP-TO-DATE
+> Task :codegen-sui:iosArm64MainKlibrary UP-TO-DATE
+> Task :codegen-sui:iosSimulatorArm64Test SKIPPED
+> Task :codegen-move:iosSimulatorArm64Klib UP-TO-DATE
+> Task :codegen-core:macosX64Klib UP-TO-DATE
+> Task :codegen-sui:allTests UP-TO-DATE
+> Task :codegen-move:macosArm64Klib UP-TO-DATE
+> Task :codegen-move:macosX64Klib UP-TO-DATE
+> Task :codegen-sui:internalDumpKotlinAbi UP-TO-DATE
+> Task :codegen-move:generateMetadataFileForIosSimulatorArm64Publication
+> Task :codegen-core:generateMetadataFileForMacosX64Publication
+> Task :codegen-move:iosArm64Klib UP-TO-DATE
+> Task :codegen-move:generateMetadataFileForMacosX64Publication
+> Task :codegen-move:generateMetadataFileForMacosArm64Publication
+> Task :codegen-core:generateMetadataFileForIosSimulatorArm64Publication
+> Task :codegen-move:generateMetadataFileForIosArm64Publication
+> Task :runtime-sui:linkDebugTestIosSimulatorArm64 UP-TO-DATE
+> Task :codegen-sui:checkKotlinAbi
+> Task :codegen-sui:check
+> Task :codegen-network:iosArm64Klib UP-TO-DATE
+> Task :runtime-sui:macosArm64Test UP-TO-DATE
+> Task :codegen-network:iosSimulatorArm64Klib UP-TO-DATE
+> Task :codegen-network:generateMetadataFileForIosArm64Publication
+> Task :codegen-network:generateMetadataFileForIosSimulatorArm64Publication
+> Task :codegen-core:publishIosArm64PublicationToConformanceRepository
+> Task :codegen-network:macosArm64Klib UP-TO-DATE
+> Task :codegen-network:generateMetadataFileForMacosArm64Publication
+> Task :codegen-move:publishMacosArm64PublicationToConformanceRepository
+> Task :codegen-move:publishIosSimulatorArm64PublicationToConformanceRepository
+> Task :codegen-network:macosX64Klib UP-TO-DATE
+> Task :codegen-core:publishMacosX64PublicationToConformanceRepository
+> Task :codegen-sui:iosArm64Klib UP-TO-DATE
+> Task :codegen-sui:generateMetadataFileForIosArm64Publication
+> Task :codegen-sui:iosSimulatorArm64Klib UP-TO-DATE
+> Task :codegen-network:generateMetadataFileForMacosX64Publication
+> Task :codegen-move:publishMacosX64PublicationToConformanceRepository
+> Task :codegen-sui:generateMetadataFileForIosSimulatorArm64Publication
+> Task :codegen-sui:macosArm64Klib UP-TO-DATE
+> Task :codegen-sui:generateMetadataFileForMacosArm64Publication
+> Task :codegen-network:publishMacosArm64PublicationToConformanceRepository
+> Task :codegen-network:publishIosArm64PublicationToConformanceRepository
+> Task :codegen-sui:macosX64Klib UP-TO-DATE
+> Task :runtime-aptos:iosArm64Klib UP-TO-DATE
+> Task :codegen-sui:generateMetadataFileForMacosX64Publication
+> Task :codegen-sui:publishIosArm64PublicationToConformanceRepository
+> Task :runtime-aptos:generateMetadataFileForIosArm64Publication
+> Task :codegen-move:publishIosArm64PublicationToConformanceRepository
+> Task :codegen-move:publishAllPublicationsToConformanceRepository
+> Task :runtime-aptos:generateMetadataFileForMacosArm64Publication
+> Task :codegen-network:publishMacosX64PublicationToConformanceRepository
+> Task :runtime-aptos:macosX64Klib UP-TO-DATE
+> Task :runtime-aptos:generateMetadataFileForMacosX64Publication
+> Task :codegen-sui:publishIosSimulatorArm64PublicationToConformanceRepository
+> Task :runtime-sui:iosArm64Klib UP-TO-DATE
+> Task :codegen-core:publishIosSimulatorArm64PublicationToConformanceRepository
+> Task :codegen-core:publishAllPublicationsToConformanceRepository
+> Task :runtime-sui:generateMetadataFileForIosArm64Publication
+> Task :runtime-sui:iosSimulatorArm64Klib UP-TO-DATE
+> Task :runtime-sui:generateMetadataFileForIosSimulatorArm64Publication
+> Task :codegen-sui:publishMacosArm64PublicationToConformanceRepository
+> Task :runtime-sui:macosArm64Klib UP-TO-DATE
+> Task :runtime-sui:generateMetadataFileForMacosArm64Publication
+> Task :runtime-aptos:iosSimulatorArm64Klib UP-TO-DATE
+> Task :codegen-sui:publishMacosX64PublicationToConformanceRepository
+> Task :codegen-sui:publishAllPublicationsToConformanceRepository
+> Task :runtime-aptos:generateMetadataFileForIosSimulatorArm64Publication
+> Task :runtime-aptos:publishMacosX64PublicationToConformanceRepository
+> Task :codegen-network:publishIosSimulatorArm64PublicationToConformanceRepository
+> Task :codegen-network:publishAllPublicationsToConformanceRepository
+> Task :runtime-sui:publishMacosArm64PublicationToConformanceRepository
+> Task :runtime-sui:publishIosSimulatorArm64PublicationToConformanceRepository
+> Task :runtime-aptos:publishIosSimulatorArm64PublicationToConformanceRepository
+> Task :runtime-aptos:publishIosArm64PublicationToConformanceRepository
+> Task :runtime-sui:publishIosArm64PublicationToConformanceRepository
+> Task :runtime-sui:publishAllPublicationsToConformanceRepository
+> Task :runtime-aptos:publishMacosArm64PublicationToConformanceRepository
+> Task :runtime-aptos:publishAllPublicationsToConformanceRepository
+> Task :runtime-sui:iosSimulatorArm64Test UP-TO-DATE
+> Task :runtime-sui:allTests UP-TO-DATE
+> Task :runtime-sui:check
+> Task :codegen-aptos:compileCommonMainKotlinMetadata
+> Task :codegen-aptos:metadataCommonMainClasses
+> Task :codegen-aptos:exportCommonSourceSetsMetadataLocationsForMetadataApiElements UP-TO-DATE
+> Task :codegen-aptos:allMetadataJar UP-TO-DATE
+> Task :codegen-aptos:generateMetadataFileForKotlinMultiplatformPublication
+> Task :codegen-cli:transformCommonMainDependenciesMetadata UP-TO-DATE
+> Task :codegen-cli:transformNativeMainDependenciesMetadata UP-TO-DATE
+> Task :codegen-cli:compileCommonMainKotlinMetadata UP-TO-DATE
+> Task :codegen-cli:metadataCommonMainClasses UP-TO-DATE
+> Task :codegen-cli:allMetadataJar UP-TO-DATE
+> Task :codegen-cli:generateMetadataFileForKotlinMultiplatformPublication
+> Task :codegen-aptos:publishKotlinMultiplatformPublicationToConformanceRepository
+> Task :codegen-cli:compileNativeMainKotlinMetadata UP-TO-DATE
+> Task :codegen-cli:metadataNativeMainClasses UP-TO-DATE
+> Task :codegen-cli:macosArm64MetadataElements UP-TO-DATE
+> Task :codegen-cli:iosSimulatorArm64MetadataElements UP-TO-DATE
+> Task :codegen-cli:macosX64MetadataElements UP-TO-DATE
+> Task :codegen-cli:iosArm64MetadataElements UP-TO-DATE
+> Task :codegen-cli:publishKotlinMultiplatformPublicationToConformanceRepository
+> Task :codegen-aptos:compileKotlinIosSimulatorArm64
+> Task :codegen-aptos:iosSimulatorArm64MainKlibrary
+> Task :codegen-aptos:compileKotlinMacosX64
+> Task :codegen-aptos:macosX64MainKlibrary
+> Task :codegen-aptos:compileTestKotlinIosSimulatorArm64 NO-SOURCE
+> Task :codegen-aptos:compileKotlinIosArm64
+> Task :codegen-aptos:iosArm64MainKlibrary
+> Task :codegen-aptos:linkDebugTestIosSimulatorArm64 NO-SOURCE
+> Task :codegen-aptos:iosSimulatorArm64Test SKIPPED
+> Task :codegen-aptos:compileKotlinMacosArm64
+> Task :codegen-aptos:macosArm64MainKlibrary
+> Task :codegen-aptos:compileTestKotlinMacosArm64 NO-SOURCE
+> Task :codegen-aptos:linkDebugTestMacosArm64 NO-SOURCE
+> Task :codegen-aptos:macosArm64Test SKIPPED
+> Task :codegen-aptos:macosX64Klib
+> Task :codegen-aptos:compileTestKotlinMacosX64 NO-SOURCE
+> Task :codegen-aptos:linkDebugTestMacosX64 NO-SOURCE
+> Task :codegen-aptos:macosX64Test SKIPPED
+> Task :codegen-aptos:macosArm64Klib
+> Task :codegen-aptos:iosSimulatorArm64Klib
+> Task :codegen-aptos:generateMetadataFileForMacosX64Publication
+> Task :codegen-aptos:generateMetadataFileForMacosArm64Publication
+> Task :codegen-aptos:generateMetadataFileForIosSimulatorArm64Publication
+> Task :codegen-aptos:iosArm64Klib
+> Task :codegen-aptos:generateMetadataFileForIosArm64Publication
+> Task :codegen-aptos:publishMacosX64PublicationToConformanceRepository
+> Task :codegen-aptos:publishMacosArm64PublicationToConformanceRepository
+> Task :codegen-aptos:publishIosSimulatorArm64PublicationToConformanceRepository
+> Task :codegen-aptos:publishIosArm64PublicationToConformanceRepository
+> Task :codegen-cli:compileKotlinIosSimulatorArm64
+> Task :codegen-cli:iosSimulatorArm64MainKlibrary
+> Task :codegen-cli:compileKotlinMacosX64
+> Task :codegen-cli:iosSimulatorArm64Klib UP-TO-DATE
+> Task :codegen-cli:macosX64MainKlibrary
+> Task :codegen-cli:compileTestKotlinIosSimulatorArm64 NO-SOURCE
+> Task :codegen-cli:macosX64Klib UP-TO-DATE
+> Task :codegen-cli:compileKotlinIosArm64
+> Task :codegen-cli:iosArm64MainKlibrary
+> Task :codegen-cli:iosArm64Klib UP-TO-DATE
+> Task :codegen-cli:generateMetadataFileForIosSimulatorArm64Publication
+> Task :codegen-cli:generateMetadataFileForIosArm64Publication
+> Task :codegen-cli:generateMetadataFileForMacosX64Publication
+> Task :codegen-cli:compileTestKotlinMacosX64 NO-SOURCE
+> Task :codegen-cli:linkDebugTestIosSimulatorArm64 NO-SOURCE
+> Task :codegen-cli:iosSimulatorArm64Test SKIPPED
+> Task :codegen-cli:linkDebugTestMacosX64 NO-SOURCE
+> Task :codegen-cli:macosX64Test SKIPPED
+> Task :codegen-cli:publishIosArm64PublicationToConformanceRepository
+> Task :codegen-cli:publishIosSimulatorArm64PublicationToConformanceRepository
+> Task :codegen-cli:publishMacosX64PublicationToConformanceRepository
+> Task :codegen-cli:compileKotlinMacosArm64
+> Task :codegen-cli:macosArm64MainKlibrary
+> Task :codegen-cli:compileTestKotlinMacosArm64 NO-SOURCE
+> Task :codegen-cli:macosArm64Klib UP-TO-DATE
+> Task :codegen-cli:linkDebugTestMacosArm64 NO-SOURCE
+> Task :codegen-cli:macosArm64Test SKIPPED
+> Task :codegen-cli:generateMetadataFileForMacosArm64Publication
+> Task :codegen-cli:publishMacosArm64PublicationToConformanceRepository
+> Task :codegen-aptos:compileKotlinJvm
+> Task :codegen-aptos:compileJvmMainJava NO-SOURCE
+> Task :codegen-aptos:jvmMainClasses
+> Task :codegen-aptos:jvmJar UP-TO-DATE
+> Task :codegen-aptos:generateMetadataFileForJvmPublication
+> Task :codegen-aptos:compileTestKotlinJvm UP-TO-DATE
+> Task :codegen-aptos:compileJvmTestJava NO-SOURCE
+> Task :codegen-aptos:jvmTestClasses UP-TO-DATE
+> Task :codegen-cli:compileKotlinJvm UP-TO-DATE
+> Task :codegen-cli:compileJvmMainJava NO-SOURCE
+> Task :codegen-cli:jvmMainClasses UP-TO-DATE
+> Task :codegen-aptos:publishJvmPublicationToConformanceRepository
+> Task :codegen-cli:jvmJar UP-TO-DATE
+> Task :codegen-cli:internalDumpKotlinAbi UP-TO-DATE
+> Task :codegen-aptos:publishAllPublicationsToConformanceRepository
+> Task :codegen-cli:generateSample UP-TO-DATE
+> Task :codegen-cli:checkKotlinAbi
+> Task :codegen-cli:generateMetadataFileForJvmPublication
+> Task :codegen-cli:compileTestKotlinJvm UP-TO-DATE
+> Task :codegen-cli:compileJvmTestJava NO-SOURCE
+> Task :codegen-cli:jvmTestClasses UP-TO-DATE
+> Task :codegen-aptos:jvmTest UP-TO-DATE
+> Task :codegen-aptos:allTests UP-TO-DATE
+> Task :gradle-plugin:compileKotlin UP-TO-DATE
+> Task :gradle-plugin:compileJava NO-SOURCE
+> Task :gradle-plugin:classes UP-TO-DATE
+> Task :gradle-plugin:internalDumpKotlinAbi UP-TO-DATE
+> Task :gradle-plugin:validatePlugins UP-TO-DATE
+> Task :codegen-cli:jvmTest UP-TO-DATE
+> Task :gradle-plugin:pluginUnderTestMetadata UP-TO-DATE
+> Task :gradle-plugin:jar UP-TO-DATE
+> Task :gradle-plugin:checkKotlinAbi
+> Task :codegen-cli:allTests UP-TO-DATE
+> Task :codegen-cli:check
+> Task :gradle-plugin:generateMetadataFileForPluginMavenPublication
+> Task :codegen-cli:publishJvmPublicationToConformanceRepository
+> Task :codegen-cli:publishAllPublicationsToConformanceRepository
+> Task :gradle-plugin:compileTestKotlin UP-TO-DATE
+> Task :gradle-plugin:compileTestJava NO-SOURCE
+> Task :gradle-plugin:testClasses UP-TO-DATE
+> Task :gradle-plugin:test UP-TO-DATE
+> Task :gradle-plugin:check
+> Task :gradle-plugin:publishPluginMavenPublicationToConformanceRepository
+> Task :gradle-plugin:publishAllPublicationsToConformanceRepository
+> Task :codegen-cli:generateDecibelCompatibility UP-TO-DATE
+> Task :codegen-aptos:internalDumpKotlinAbi
+> Task :codegen-aptos:checkKotlinAbi
+> Task :codegen-aptos:check
+
+> Task :codegen-cli:generateCorpus
+Verified 7 targets, 29 generated modules, 88 recorded requests
+
+> Task :consumer-fixture:compileKotlinJvm UP-TO-DATE
+> Task :consumer-fixture:compileJvmMainJava NO-SOURCE
+> Task :consumer-fixture:jvmMainClasses UP-TO-DATE
+> Task :consumer-fixture:compileKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :consumer-fixture:iosSimulatorArm64MainKlibrary UP-TO-DATE
+> Task :consumer-fixture:compileKotlinMacosArm64 UP-TO-DATE
+> Task :consumer-fixture:macosArm64MainKlibrary UP-TO-DATE
+> Task :consumer-fixture:jvmJar UP-TO-DATE
+> Task :consumer-fixture:compileTestKotlinMacosArm64 UP-TO-DATE
+> Task :consumer-fixture:compileTestKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :consumer-fixture:compileTestKotlinJvm UP-TO-DATE
+> Task :consumer-fixture:compileJvmTestJava NO-SOURCE
+> Task :consumer-fixture:jvmTestClasses UP-TO-DATE
+> Task :consumer-fixture:linkDebugTestMacosArm64 UP-TO-DATE
+> Task :consumer-fixture:linkDebugTestIosSimulatorArm64 UP-TO-DATE
+> Task :consumer-fixture:macosArm64Test UP-TO-DATE
+> Task :consumer-fixture:iosSimulatorArm64Test UP-TO-DATE
+> Task :consumer-fixture:jvmTest
+> Task :consumer-fixture:allTests
+> Task :consumer-fixture:check
+> Task :check
+
+[Incubating] Problems report is available at: file:///Users/eieiron/dev/codegen/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 4s
+577 actionable tasks: 198 executed, 379 up-to-date
+Configuration cache entry stored.

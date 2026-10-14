@@ -1,0 +1,339 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "spot_access_control",
+  "friends": [
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_clearinghouse",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_engine",
+    "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_admin_apis"
+  ],
+  "exposed_functions": [
+    {
+      "name": "revoke_permission",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::AdminPermissionType"
+      ],
+      "return": []
+    },
+    {
+      "name": "grant_permission",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::AdminPermissionType"
+      ],
+      "return": []
+    },
+    {
+      "name": "access_control_admin",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::AdminPermissionType"
+      ]
+    },
+    {
+      "name": "access_control_guardian",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::AdminPermissionType"
+      ]
+    },
+    {
+      "name": "grant_permission_until",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "address",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::AdminPermissionType",
+        "u64"
+      ],
+      "return": []
+    },
+    {
+      "name": "has_permission",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "address",
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::AdminPermissionType"
+      ],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "is_exchange_open",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": true,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "bool"
+      ]
+    },
+    {
+      "name": "market_mode_guardian",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::AdminPermissionType"
+      ]
+    },
+    {
+      "name": "market_open_admin",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [],
+      "return": [
+        "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::AdminPermissionType"
+      ]
+    },
+    {
+      "name": "set_exchange_open",
+      "visibility": "friend",
+      "is_entry": false,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "bool"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "StoredPermission",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Unlimited",
+          "fields": []
+        },
+        {
+          "name": "UnlimitedUntil",
+          "fields": [
+            {
+              "name": "_0",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AdminPermissionType",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "AccessControlAdmin",
+          "fields": []
+        },
+        {
+          "name": "AccessControlGuardian",
+          "fields": []
+        },
+        {
+          "name": "MarketModeGuardian",
+          "fields": []
+        },
+        {
+          "name": "MarketOpenAdmin",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "DelegatedPermissions",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "perms",
+              "type": "0x1::ordered_map::OrderedMap<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::AdminPermissionType, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::StoredPermission>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SpotAccessControl",
+      "is_native": false,
+      "is_event": false,
+      "is_enum": true,
+      "abilities": [
+        "key"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "delegated_permissions",
+              "type": "0x1::big_ordered_map::BigOrderedMap<address, 0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::DelegatedPermissions>"
+            },
+            {
+              "name": "is_exchange_open",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SpotExchangeOpenChangeEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "old_value",
+              "type": "bool"
+            },
+            {
+              "name": "new_value",
+              "type": "bool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SpotPermissionGranted",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "permission_type",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::AdminPermissionType"
+            },
+            {
+              "name": "target_address",
+              "type": "address"
+            },
+            {
+              "name": "granted_by",
+              "type": "address"
+            },
+            {
+              "name": "timestamp",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SpotPermissionRevoked",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "permission_type",
+              "type": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::spot_access_control::AdminPermissionType"
+            },
+            {
+              "name": "target_address",
+              "type": "address"
+            },
+            {
+              "name": "revoked_by",
+              "type": "address"
+            },
+            {
+              "name": "timestamp",
+              "type": "u64"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

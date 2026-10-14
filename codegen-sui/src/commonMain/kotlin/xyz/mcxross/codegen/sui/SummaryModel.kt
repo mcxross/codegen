@@ -26,6 +26,7 @@ internal data class StructSummary(
   val doc: String?,
   val typeParameters: List<DatatypeParameter>,
   val fields: FieldsSummary,
+  val definingAddress: String? = null,
 )
 
 internal data class EnumSummary(
@@ -33,6 +34,7 @@ internal data class EnumSummary(
   val doc: String?,
   val typeParameters: List<DatatypeParameter>,
   val variants: Map<String, VariantSummary>,
+  val definingAddress: String? = null,
 )
 
 internal data class VariantSummary(

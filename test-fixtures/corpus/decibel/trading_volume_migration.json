@@ -1,0 +1,80 @@
+{
+  "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+  "name": "trading_volume_migration",
+  "friends": [],
+  "exposed_functions": [
+    {
+      "name": "migrate_user_volumes_to_trading_volume",
+      "visibility": "private",
+      "is_entry": true,
+      "is_view": false,
+      "generic_type_params": [],
+      "params": [
+        "vector<address>"
+      ],
+      "return": []
+    }
+  ],
+  "structs": [
+    {
+      "name": "MigrationBatchEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "installed_users",
+              "type": "vector<address>"
+            },
+            {
+              "name": "skipped_users",
+              "type": "vector<address>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UserMigratedEvent",
+      "is_native": false,
+      "is_event": true,
+      "is_enum": true,
+      "abilities": [
+        "copy",
+        "drop",
+        "store"
+      ],
+      "generic_type_params": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "V1",
+          "fields": [
+            {
+              "name": "user_addr",
+              "type": "address"
+            },
+            {
+              "name": "taker_snapshot",
+              "type": "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeHistorySnapshot>"
+            },
+            {
+              "name": "maker_snapshot",
+              "type": "0x1::option::Option<0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f::trading_volume_tracker::VolumeHistorySnapshot>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "output": {
+    "directory": "../../build/generated-corpus",
+    "kotlin": {
+      "basePackage": "conformance"
+    }
+  },
+  "chains": {
+    "sui": {
+      "targets": {
+        "deepbook": {
+          "input": {
+            "kind": "onChainPackage",
+            "packageId": "0xd874d2417a55bfa6479bffa06ad950fea144ef93a94cc6c49f32b03e386bbb24",
+            "network": "testnet"
+          }
+        },
+        "framework": {
+          "input": {
+            "kind": "onChainPackage",
+            "packageId": "0x2",
+            "network": "testnet"
+          },
+          "modules": [
+            "coin",
+            "transfer",
+            "object"
+          ]
+        },
+        "ptb_oracle": {
+          "input": {
+            "kind": "onChainPackage",
+            "packageId": "0x0b9027e4acbee600191d76daa80839e8aa14a77599b9b292ccd611b30364079f",
+            "network": "testnet"
+          }
+        },
+        "stdlib": {
+          "input": {
+            "kind": "onChainPackage",
+            "packageId": "0x1",
+            "network": "testnet"
+          },
+          "modules": [
+            "option"
+          ]
+        }
+      }
+    },
+    "aptos": {
+      "targets": {
+        "chain": {
+          "input": {
+            "kind": "onChainModule",
+            "address": "0x1",
+            "module": "chain_id",
+            "network": "testnet"
+          }
+        },
+        "managed_coin": {
+          "input": {
+            "kind": "onChainModule",
+            "address": "0x1",
+            "module": "managed_coin",
+            "network": "testnet"
+          }
+        },
+        "decibel": {
+          "input": {
+            "kind": "onChainModule",
+            "address": "0xe7da2794b1d8af76532ed95f38bfdf1136abfd8ea3a240189971988a83101b7f",
+            "module": "usdc",
+            "network": "testnet"
+          }
+        }
+      }
+    }
+  }
+}

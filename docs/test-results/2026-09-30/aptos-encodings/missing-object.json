@@ -1,0 +1,34 @@
+{
+    "version": "11500652254",
+    "hash": "0x30bf463fc4dc990cd5effc5b0fcea46b02c6775ee92a8d5c27745faa934f908a",
+    "state_change_hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "event_root_hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "state_checkpoint_hash": null,
+    "gas_used": "33",
+    "success": false,
+    "vm_status": "Move abort in 0x1::object: EOBJECT_DOES_NOT_EXIST(0x60002): An object does not exist at this address",
+    "accumulator_root_hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "sender": "0xe05e75a9f25b254fcc354d5a68d7d15f7b97ac6ee56922fac3c1c27009d0c25b",
+    "sequence_number": "89",
+    "max_gas_amount": "20000",
+    "gas_unit_price": "100",
+    "expiration_timestamp_secs": "1790761609",
+    "events": [
+        {
+            "guid": {
+                "creation_number": "0",
+                "account_address": "0x0"
+            },
+            "sequence_number": "0",
+            "type": "0x1::transaction_fee::FeeStatement",
+            "data": {
+                "execution_gas_units": "30",
+                "io_gas_units": "4",
+                "storage_fee_octas": "0",
+                "storage_fee_refund_octas": "0",
+                "total_charge_gas_units": "33"
+            }
+        }
+    ],
+    "timestamp": "1790761490242340"
+}

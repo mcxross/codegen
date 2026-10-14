@@ -19,3 +19,5 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Check modules, ABI, and native consumers
         run: ./gradlew check :consumer-fixture:compileKotlinMacosArm64 :codegen-cli:linkDebugExecutableMacosArm64 --stacktrace
+      - name: Verify artifact publication
+        run: ./gradlew publishAllPublicationsToConformanceRepository --stacktrace

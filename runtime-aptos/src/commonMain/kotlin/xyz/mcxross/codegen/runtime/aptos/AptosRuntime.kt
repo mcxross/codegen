@@ -29,12 +29,15 @@ public class ViewRequest<T>(
 ) {
   public suspend fun execute(service: ViewService): AptosResult<T> =
     when (val result = service.call(function, typeArguments, arguments)) {
-      is AptosResult.Success -> try {
-        AptosResult.Success(decode(result.value))
-      } catch (error: Exception) {
-        if (error is CancellationException) throw error
-        AptosResult.Failure(AptosError.Serialization("Cannot decode view result for $function", error))
-      }
+      is AptosResult.Success ->
+        try {
+          AptosResult.Success(decode(result.value))
+        } catch (error: Exception) {
+          if (error is CancellationException) throw error
+          AptosResult.Failure(
+            AptosError.Serialization("Cannot decode view result for $function", error)
+          )
+        }
       is AptosResult.Failure -> result
     }
 }
@@ -46,4 +49,17 @@ public data class AptosStructDescriptor(
   public val module: String,
   public val name: String,
   public val fields: List<AptosFieldDescriptor>,
+)
+
+/** Variant order and field order follow the on-chain ABI and determine BCS layout. */
+public data class AptosVariantDescriptor(
+  public val name: String,
+  public val fields: List<AptosFieldDescriptor>,
+)
+
+public data class AptosEnumDescriptor(
+  public val address: String,
+  public val module: String,
+  public val name: String,
+  public val variants: List<AptosVariantDescriptor>,
 )

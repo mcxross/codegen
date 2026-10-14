@@ -1,0 +1,718 @@
+[
+    {
+        "module": "account_management_apis",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "accounts_collateral",
+        "callableFunctions": 3,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "adl",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "adl_tracker",
+        "callableFunctions": 3,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "admin_apis",
+        "callableFunctions": 133,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "async_matching_engine",
+        "callableFunctions": 13,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "async_vault_engine",
+        "callableFunctions": 1,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "async_vault_work",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "async_withdraw_queue",
+        "callableFunctions": 6,
+        "status": "UNSUPPORTED",
+        "diagnostics": [
+            "Aptos function values are not supported: |0x1::fungible_asset::FungibleAsset|"
+        ]
+    },
+    {
+        "module": "backstop_liquidation",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "backstop_liquidator_profit_tracker",
+        "callableFunctions": 8,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "blended_oracle_util",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "builder_code_registry",
+        "callableFunctions": 1,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "bulk_order_book",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "bulk_order_utils",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "chainlink_state",
+        "callableFunctions": 2,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "clearinghouse_perp",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "collateral_balance_sheet",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "dead_mans_switch_tracker",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "decibel_time",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "decibel_trading_time",
+        "callableFunctions": 1,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "dex_accounts",
+        "callableFunctions": 6,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "dex_accounts_config",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "dex_accounts_entry",
+        "callableFunctions": 45,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "dex_accounts_spot_admin",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "dex_accounts_spot_entry",
+        "callableFunctions": 16,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "dex_accounts_spot_extension",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "dex_accounts_vault_extension",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "fee_distribution",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "fee_treasury",
+        "callableFunctions": 2,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "global_liquidation_state",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "i64_aggregator",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "i64_math",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "initializer_v1",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "internal_oracle_state",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "liquidation",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "liquidation_config",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "market_bulk_order",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "market_clearinghouse_order_info",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "market_types",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "math",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "moving_average",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "open_interest_tracker",
+        "callableFunctions": 2,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "oracle",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "oracle_circuit_breaker",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "oracle_market_status",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "order_apis",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "order_book",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "order_book_utils",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "order_id_generation",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "order_margin",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "order_operations",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "order_placement",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "order_placement_utils",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "pending_order_book_index",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "pending_order_tracker",
+        "callableFunctions": 6,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "perp_engine",
+        "callableFunctions": 60,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "perp_engine_api",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "perp_engine_types",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "perp_market",
+        "callableFunctions": 1,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "perp_market_config",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "perp_order",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "perp_positions",
+        "callableFunctions": 3,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "position_tp_sl",
+        "callableFunctions": 5,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "position_tp_sl_tracker",
+        "callableFunctions": 2,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "position_update",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "position_view_types",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "pre_cancellation_tracker",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "price_management",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "price_time_index",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "public_apis",
+        "callableFunctions": 6,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "public_read_api",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "referral_registry",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "safe_fungible",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "signer_utils",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "single_order_book",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "slippage_math",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_access_control",
+        "callableFunctions": 1,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_account_info",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_admin_apis",
+        "callableFunctions": 21,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_builder_code_registry",
+        "callableFunctions": 2,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_clearinghouse",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_deposit_routing",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_engine",
+        "callableFunctions": 2,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_engine_types",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_fees_config",
+        "callableFunctions": 4,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_fees_manager",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_fees_treasury",
+        "callableFunctions": 1,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_global_config",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_market",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_market_config",
+        "callableFunctions": 12,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_market_escrow",
+        "callableFunctions": 3,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_order_escrow",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_order_public_api",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_order_read_apis",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_order_restricted_api",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_pending_cbs_queue",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_withdrawal_callback",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "spot_work_unit_utils",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "stablecoin_wrapper",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "testc",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "tp_sl_utils",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "trading_fees_manager",
+        "callableFunctions": 20,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "trading_volume_activation",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "trading_volume_admin_api",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "trading_volume_migration",
+        "callableFunctions": 1,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "trading_volume_read_api",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "trading_volume_restricted_api",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "trading_volume_tracker",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "unified_fees_config",
+        "callableFunctions": 13,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "usdc",
+        "callableFunctions": 17,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "vault",
+        "callableFunctions": 7,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "vault_admin_api",
+        "callableFunctions": 13,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "vault_api",
+        "callableFunctions": 5,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "vault_global_config",
+        "callableFunctions": 8,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "vault_read_api",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "vault_share_asset",
+        "callableFunctions": 2,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "volume_tracker",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    },
+    {
+        "module": "work_unit_utils",
+        "callableFunctions": 0,
+        "status": "GENERATED",
+        "diagnostics": []
+    }
+]

@@ -1,0 +1,21 @@
+{
+  "gasCoins": [
+    {
+      "gasCoinId": "0x0aa9e83cb64f520d5afbdf6c2b696a00df07d46a118c8bb649c5a7e641c11b84",
+      "mistBalance": 25000000000,
+      "suiBalance": "25.00"
+    },
+    {
+      "gasCoinId": "0xd4601eb06ebd31b8cf5a0a674bd735cf5ae8ce80dfed6586554e66ec4d208f6c",
+      "mistBalance": 1000000000,
+      "suiBalance": "1.00"
+    },
+    {
+      "gasCoinId": "0xa25b8c49e93f38ffa5e75ae657fd10e8585262eed29bcf9e435ec18b1e73172f",
+      "mistBalance": 327725316,
+      "suiBalance": "0.32"
+    }
+  ],
+  "addressMistBalance": 0,
+  "addressSuiBalance": "0.00"
+}
