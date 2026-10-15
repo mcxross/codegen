@@ -97,7 +97,7 @@ A Sui target can also produce a Swift package for iOS and macOS apps. Set `outpu
 
 - `runtime.path` is a checkout of this repository, relative to the config file. A released runtime uses `{ "url": "…", "version": "…" }` instead.
 - The package is written to `<output.directory>/sui/<target>/swift/<moduleName>/`. `moduleName` defaults to `Sui` plus the target name in PascalCase.
-- Kotlin sources are still generated beside it. Aptos targets don't support Swift output yet.
+- Kotlin sources are generated beside it when `output.kotlin` is set. Leave `output.kotlin` out for Swift-only output; Aptos targets then report an error, since they generate only Kotlin.
 
 The runtime, `CodegenSuiRuntime`, is the `Package.swift` at the root of this repository. It builds transactions through SuiKit, ksui's Apple framework. Until SuiKit is published, build it in a ksui checkout with `./gradlew :suikit:assembleSuiKitSwiftPackage`. The runtime looks for it at `../ksui/suikit/build/swiftpm/SuiKit`, or at `CODEGEN_SUIKIT_PATH`.
 

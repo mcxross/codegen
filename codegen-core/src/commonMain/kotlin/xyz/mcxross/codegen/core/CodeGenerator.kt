@@ -42,7 +42,7 @@ public data class TargetName(public val value: String) {
 @Serializable
 public data class OutputConfiguration(
   public val directory: String = "./generated",
-  public val kotlin: KotlinOutput,
+  public val kotlin: KotlinOutput? = null,
   public val swift: SwiftOutput? = null,
 )
 
@@ -99,7 +99,8 @@ public data class CleanResult(
 public class PlanningContext(
   public val fileSystem: FileSystem,
   public val baseDirectory: Path,
-  public val basePackage: String,
+  /** Null when `output.kotlin` is not configured, so backends generate no Kotlin. */
+  public val basePackage: String?,
   public val remoteJson: RemoteJsonClient? = null,
   public val swift: SwiftPlanning? = null,
 ) {
@@ -189,8 +190,13 @@ public class CodeGenerator(
         diagnostics = listOf(Diagnostic("Configure at least one chain and target"))
       )
     }
-    val basePackage = document.output.kotlin.basePackage
-    if (!isPackageName(basePackage)) {
+    if (document.output.kotlin == null && document.output.swift == null) {
+      return PlanningResult(
+        diagnostics = listOf(Diagnostic("Configure output.kotlin, output.swift, or both"))
+      )
+    }
+    val basePackage = document.output.kotlin?.basePackage
+    if (basePackage != null && !isPackageName(basePackage)) {
       return PlanningResult(
         diagnostics = listOf(Diagnostic("Invalid Kotlin basePackage: $basePackage"))
       )
@@ -278,7 +284,7 @@ public class CodeGenerator(
     if (result.diagnostics.isNotEmpty()) return result
     val document = json.decodeFromString<CodegenDocument>(configuration)
     val outputRoot =
-      PlanningContext(fileSystem, baseDirectory, document.output.kotlin.basePackage)
+      PlanningContext(fileSystem, baseDirectory, document.output.kotlin?.basePackage)
         .resolve(document.output.directory)
     val selected =
       result.targets.filter {
@@ -318,7 +324,7 @@ public class CodeGenerator(
         listOf(Diagnostic("Unsupported schemaVersion: ${document.schemaVersion}")),
       )
     val outputRoot =
-      PlanningContext(fileSystem, baseDirectory, document.output.kotlin.basePackage)
+      PlanningContext(fileSystem, baseDirectory, document.output.kotlin?.basePackage)
         .resolve(document.output.directory)
     return try {
       CleanResult(OwnedOutputWriter(fileSystem).clean(outputRoot, backendId, targetName))

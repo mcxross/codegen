@@ -4,7 +4,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 internal data class SuiRenderConfig(
-  val basePackage: String,
+  /** Null when the target generates no Kotlin. */
+  val basePackage: String?,
   val privateFunctions: PrivateFunctionMode,
 )
 

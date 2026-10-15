@@ -15,18 +15,20 @@ public object ExampleBackend : ChainBackend<ExampleConfiguration> {
   override fun plan(
     configuration: ExampleConfiguration,
     context: PlanningContext,
-  ): PlanningResult = PlanningResult(
-    configuration.targets.map { (rawName, source) ->
+  ): PlanningResult {
+    val basePackage =
+      context.basePackage ?: return PlanningResult(diagnostics = listOf(Diagnostic("Configure output.kotlin")))
+    return PlanningResult(configuration.targets.map { (rawName, source) ->
       val name = TargetName(rawName)
-      val packageName = "${context.basePackage}.example.$name"
+      val packageName = "$basePackage.example.$name"
       val symbol = validateExplicitSymbol(source)
       TargetPlan(
         id,
         name,
         listOf(GeneratedFile("${packageName.replace('.', '/')}/$symbol.kt", "package $packageName\npublic object $symbol {}\n")),
       )
-    }
-  )
+    })
+  }
 }
 ```
 
@@ -45,6 +47,6 @@ For Gradle exposure, add a managed-property DSL adapter that serializes one targ
 
 If generated source imports a compiled runtime, return its `RuntimeRequirement` and publish that runtime for the same consumer target matrix. Use `CodegenVersion.value` for the runtime artifact version. Add a generated consumer fixture that compiles on JVM and one supported Native target, plus a test that checks behavior the renderer could get wrong. [BackendRegistryTest.kt](../codegen-core/src/jvmTest/kotlin/xyz/mcxross/codegen/core/BackendRegistryTest.kt) exercises a non-Move backend without changing core or either built-in backend.
 
-A `GeneratedFile` goes in the target's `kotlin` folder unless its `root` says otherwise. To emit Swift, return files with `OutputRoot.SWIFT`, one package per target, in a directory named after the Swift module, because SwiftPM identifies a local package by its directory name. When the configuration sets `output.swift`, `PlanningContext.swift` gives the `.package(...)` dependency on the runtime for each target's `Package.swift`. Keep runtimes owned by codegen and depend only on an SDK's public API, so a backend can target an SDK that someone else maintains. The engine checks ownership and filename collisions across both folders.
+`PlanningContext.basePackage` is null when the configuration sets no `output.kotlin`; a Kotlin-only backend should report that rather than generate. A `GeneratedFile` goes in the target's `kotlin` folder unless its `root` says otherwise. To emit Swift, return files with `OutputRoot.SWIFT`, one package per target, in a directory named after the Swift module, because SwiftPM identifies a local package by its directory name. When the configuration sets `output.swift`, `PlanningContext.swift` gives the `.package(...)` dependency on the runtime for each target's `Package.swift`. Keep runtimes owned by codegen and depend only on an SDK's public API, so a backend can target an SDK that someone else maintains. The engine checks ownership and filename collisions across both folders.
 
 The initial configuration schema is version 1. Change `CodegenSchema.currentVersion` only with a deliberate schema update and matching JSON Schema, examples, and validation tests. Keep backend option defaults explicit and treat a list override as replacement; implicit merging can silently change generated APIs during upgrades.

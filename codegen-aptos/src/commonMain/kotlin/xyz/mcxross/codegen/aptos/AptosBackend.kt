@@ -123,6 +123,11 @@ public object AptosBackend : ChainBackend<AptosConfiguration> {
         diagnostics += Diagnostic("Swift output is not supported for Aptos targets yet", identity)
         continue
       }
+      val basePackage = context.basePackage
+      if (basePackage == null) {
+        diagnostics += Diagnostic("Aptos targets require output.kotlin", identity)
+        continue
+      }
       if (
         target.input.kind !in
           setOf("moduleAbi", "moduleAbiDirectory", "accountModules", "onChainModule")
@@ -190,7 +195,7 @@ public object AptosBackend : ChainBackend<AptosConfiguration> {
             }
             loaded
           }
-        val packageName = "${context.basePackage}.aptos.$name"
+        val packageName = "$basePackage.aptos.$name"
         val selected =
           target.options.functions
             ?: configuration.options.functions

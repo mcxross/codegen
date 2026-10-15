@@ -24,7 +24,7 @@ private object ThirdBackend : ChainBackend<ThirdConfiguration> {
         TargetPlan(
           id,
           TargetName(name),
-          listOf(GeneratedFile("${context.basePackage.replace('.', '/')}/Third.kt", value)),
+          listOf(GeneratedFile("${context.basePackage!!.replace('.', '/')}/Third.kt", value)),
         )
       }
     )

@@ -33,16 +33,29 @@ class SwiftGenerationTest {
   private fun config(
     root: JavaPath,
     swiftOutput: String? = """{"runtime":{"path":"runtime"}}""",
-    targetSwift: String = "{}",
+    targetSwift: String? = "{}",
     aptos: String = "",
+    kotlinOutput: Boolean = true,
+    targetKotlin: String? = null,
   ): String {
-    val swift = swiftOutput?.let { ""","swift":$it""" } ?: ""
+    val output =
+      listOfNotNull(
+          """"directory":${q("$root/generated")}""",
+          """"kotlin":{"basePackage":"com.acme.generated"}""".takeIf { kotlinOutput },
+          swiftOutput?.let { """"swift":$it""" },
+        )
+        .joinToString(",")
+    val target =
+      listOfNotNull(
+          """"input":{"kind":"packageSummaries","path":${q(testPackage.toString())}}""",
+          """"packageId":"@test/testpkg"""",
+          targetSwift?.let { """"swift":$it""" },
+          targetKotlin?.let { """"kotlin":$it""" },
+        )
+        .joinToString(",")
     return """
-      {"schemaVersion":1,
-       "output":{"directory":${q("$root/generated")},"kotlin":{"basePackage":"com.acme.generated"}$swift},
-       "chains":{"sui":{"options":{"privateFunctions":"entry"},"targets":{"counter":{
-         "input":{"kind":"packageSummaries","path":${q(testPackage.toString())}},
-         "packageId":"@test/testpkg","swift":$targetSwift}}}$aptos}}
+      {"schemaVersion":1,"output":{$output},
+       "chains":{"sui":{"options":{"privateFunctions":"entry"},"targets":{"counter":{$target}}}$aptos}}
     """
       .trimIndent()
   }
@@ -126,7 +139,7 @@ class SwiftGenerationTest {
   fun disablingSwiftRemovesThePreviouslyOwnedPackage() {
     val root = tempRootWithRuntime()
     assertTrue(engine().generate(config(root), root.toString().toPath()).diagnostics.isEmpty())
-    val withoutSwift = config(root, swiftOutput = null).replace(",\"swift\":{}", "")
+    val withoutSwift = config(root, swiftOutput = null, targetSwift = null)
     val report = engine().generate(withoutSwift, root.toString().toPath())
     assertTrue(report.diagnostics.isEmpty(), report.diagnostics.toString())
     assertFalse(root.resolve("generated/sui/counter/swift/SuiCounter/Package.swift").exists())
@@ -152,6 +165,45 @@ class SwiftGenerationTest {
         config(root, swiftOutput = """{"runtime":{"path":"missing"}}""") to "does not exist",
         config(root, targetSwift = """{"moduleName":"1Counter"}""") to
           "Invalid Swift symbol override",
+      )
+    for ((configuration, message) in cases) {
+      val report = engine().generate(configuration, root.toString().toPath())
+      assertTrue(
+        report.diagnostics.any { message in it.message },
+        "Expected '$message' in ${report.diagnostics}",
+      )
+    }
+    assertFalse(root.resolve("generated").exists())
+  }
+
+  @Test
+  fun swiftOnlyOutputWritesNoKotlin() {
+    val root = tempRootWithRuntime()
+    val report = engine().generate(config(root, kotlinOutput = false), root.toString().toPath())
+    assertTrue(report.diagnostics.isEmpty(), report.diagnostics.toString())
+    assertEquals(
+      listOf(RuntimeRequirement("swiftpm:CodegenSuiRuntime", "0.1.0")),
+      report.targets.single().runtimes,
+    )
+    val target = root.resolve("generated/sui/counter")
+    assertTrue(target.resolve("swift/SuiCounter/Sources/SuiCounter/Counter.swift").exists())
+    assertFalse(target.resolve("kotlin").exists())
+  }
+
+  @Test
+  fun swiftOnlyOutputRejectsTargetsThatNeedKotlin() {
+    val root = tempRootWithRuntime()
+    val aptosAbi = Path("../test-fixtures/aptos/counter.json").toAbsolutePath().normalize()
+    val aptos =
+      ""","aptos":{"targets":{"counter":{"input":{"kind":"moduleAbi","path":${q(aptosAbi.toString())}}}}}"""
+    val cases =
+      mapOf(
+        config(root, kotlinOutput = false, targetSwift = null) to "Nothing to generate for sui:counter",
+        config(root, kotlinOutput = false, aptos = aptos) to "Aptos targets require output.kotlin",
+        config(root, kotlinOutput = false, targetKotlin = """{"symbols":{"0x0::counter":"Counter"}}""") to
+          "kotlin.symbols for sui:counter requires output.kotlin",
+        config(root, kotlinOutput = false, swiftOutput = null) to
+          "Configure output.kotlin, output.swift, or both",
       )
     for ((configuration, message) in cases) {
       val report = engine().generate(configuration, root.toString().toPath())

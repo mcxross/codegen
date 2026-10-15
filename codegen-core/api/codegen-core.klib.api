@@ -129,7 +129,7 @@ final class xyz.mcxross.codegen.core/CodegenRequestBuilder { // xyz.mcxross.code
 
     final fun <#A1: kotlin/Any> backend(xyz.mcxross.codegen.core/ChainBackend<#A1>, #A1) // xyz.mcxross.codegen.core/CodegenRequestBuilder.backend|backend(xyz.mcxross.codegen.core.ChainBackend<0:0>;0:0){0§<kotlin.Any>}[0]
     final fun <#A1: kotlin/Any> updateBackend(xyz.mcxross.codegen.core/ChainBackend<#A1>, kotlin/Function1<#A1?, #A1>) // xyz.mcxross.codegen.core/CodegenRequestBuilder.updateBackend|updateBackend(xyz.mcxross.codegen.core.ChainBackend<0:0>;kotlin.Function1<0:0?,0:0>){0§<kotlin.Any>}[0]
-    final fun basePackage(kotlin/String) // xyz.mcxross.codegen.core/CodegenRequestBuilder.basePackage|basePackage(kotlin.String){}[0]
+    final fun basePackage(kotlin/String?) // xyz.mcxross.codegen.core/CodegenRequestBuilder.basePackage|basePackage(kotlin.String?){}[0]
     final fun build(): xyz.mcxross.codegen.core/CodegenRequest // xyz.mcxross.codegen.core/CodegenRequestBuilder.build|build(){}[0]
     final fun outputDirectory(kotlin/String) // xyz.mcxross.codegen.core/CodegenRequestBuilder.outputDirectory|outputDirectory(kotlin.String){}[0]
     final fun swiftOutput(xyz.mcxross.codegen.core/SwiftOutput) // xyz.mcxross.codegen.core/CodegenRequestBuilder.swiftOutput|swiftOutput(xyz.mcxross.codegen.core.SwiftOutput){}[0]
@@ -211,19 +211,19 @@ final class xyz.mcxross.codegen.core/KotlinWriter { // xyz.mcxross.codegen.core/
 }
 
 final class xyz.mcxross.codegen.core/OutputConfiguration { // xyz.mcxross.codegen.core/OutputConfiguration|null[0]
-    constructor <init>(kotlin/String = ..., xyz.mcxross.codegen.core/KotlinOutput, xyz.mcxross.codegen.core/SwiftOutput? = ...) // xyz.mcxross.codegen.core/OutputConfiguration.<init>|<init>(kotlin.String;xyz.mcxross.codegen.core.KotlinOutput;xyz.mcxross.codegen.core.SwiftOutput?){}[0]
+    constructor <init>(kotlin/String = ..., xyz.mcxross.codegen.core/KotlinOutput? = ..., xyz.mcxross.codegen.core/SwiftOutput? = ...) // xyz.mcxross.codegen.core/OutputConfiguration.<init>|<init>(kotlin.String;xyz.mcxross.codegen.core.KotlinOutput?;xyz.mcxross.codegen.core.SwiftOutput?){}[0]
 
     final val directory // xyz.mcxross.codegen.core/OutputConfiguration.directory|{}directory[0]
         final fun <get-directory>(): kotlin/String // xyz.mcxross.codegen.core/OutputConfiguration.directory.<get-directory>|<get-directory>(){}[0]
     final val kotlin // xyz.mcxross.codegen.core/OutputConfiguration.kotlin|{}kotlin[0]
-        final fun <get-kotlin>(): xyz.mcxross.codegen.core/KotlinOutput // xyz.mcxross.codegen.core/OutputConfiguration.kotlin.<get-kotlin>|<get-kotlin>(){}[0]
+        final fun <get-kotlin>(): xyz.mcxross.codegen.core/KotlinOutput? // xyz.mcxross.codegen.core/OutputConfiguration.kotlin.<get-kotlin>|<get-kotlin>(){}[0]
     final val swift // xyz.mcxross.codegen.core/OutputConfiguration.swift|{}swift[0]
         final fun <get-swift>(): xyz.mcxross.codegen.core/SwiftOutput? // xyz.mcxross.codegen.core/OutputConfiguration.swift.<get-swift>|<get-swift>(){}[0]
 
     final fun component1(): kotlin/String // xyz.mcxross.codegen.core/OutputConfiguration.component1|component1(){}[0]
-    final fun component2(): xyz.mcxross.codegen.core/KotlinOutput // xyz.mcxross.codegen.core/OutputConfiguration.component2|component2(){}[0]
+    final fun component2(): xyz.mcxross.codegen.core/KotlinOutput? // xyz.mcxross.codegen.core/OutputConfiguration.component2|component2(){}[0]
     final fun component3(): xyz.mcxross.codegen.core/SwiftOutput? // xyz.mcxross.codegen.core/OutputConfiguration.component3|component3(){}[0]
-    final fun copy(kotlin/String = ..., xyz.mcxross.codegen.core/KotlinOutput = ..., xyz.mcxross.codegen.core/SwiftOutput? = ...): xyz.mcxross.codegen.core/OutputConfiguration // xyz.mcxross.codegen.core/OutputConfiguration.copy|copy(kotlin.String;xyz.mcxross.codegen.core.KotlinOutput;xyz.mcxross.codegen.core.SwiftOutput?){}[0]
+    final fun copy(kotlin/String = ..., xyz.mcxross.codegen.core/KotlinOutput? = ..., xyz.mcxross.codegen.core/SwiftOutput? = ...): xyz.mcxross.codegen.core/OutputConfiguration // xyz.mcxross.codegen.core/OutputConfiguration.copy|copy(kotlin.String;xyz.mcxross.codegen.core.KotlinOutput?;xyz.mcxross.codegen.core.SwiftOutput?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.core/OutputConfiguration.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.core/OutputConfiguration.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // xyz.mcxross.codegen.core/OutputConfiguration.toString|toString(){}[0]
@@ -243,12 +243,12 @@ final class xyz.mcxross.codegen.core/OutputConfiguration { // xyz.mcxross.codege
 }
 
 final class xyz.mcxross.codegen.core/PlanningContext { // xyz.mcxross.codegen.core/PlanningContext|null[0]
-    constructor <init>(okio/FileSystem, okio/Path, kotlin/String, xyz.mcxross.codegen.core/RemoteJsonClient? = ..., xyz.mcxross.codegen.core/SwiftPlanning? = ...) // xyz.mcxross.codegen.core/PlanningContext.<init>|<init>(okio.FileSystem;okio.Path;kotlin.String;xyz.mcxross.codegen.core.RemoteJsonClient?;xyz.mcxross.codegen.core.SwiftPlanning?){}[0]
+    constructor <init>(okio/FileSystem, okio/Path, kotlin/String?, xyz.mcxross.codegen.core/RemoteJsonClient? = ..., xyz.mcxross.codegen.core/SwiftPlanning? = ...) // xyz.mcxross.codegen.core/PlanningContext.<init>|<init>(okio.FileSystem;okio.Path;kotlin.String?;xyz.mcxross.codegen.core.RemoteJsonClient?;xyz.mcxross.codegen.core.SwiftPlanning?){}[0]
 
     final val baseDirectory // xyz.mcxross.codegen.core/PlanningContext.baseDirectory|{}baseDirectory[0]
         final fun <get-baseDirectory>(): okio/Path // xyz.mcxross.codegen.core/PlanningContext.baseDirectory.<get-baseDirectory>|<get-baseDirectory>(){}[0]
     final val basePackage // xyz.mcxross.codegen.core/PlanningContext.basePackage|{}basePackage[0]
-        final fun <get-basePackage>(): kotlin/String // xyz.mcxross.codegen.core/PlanningContext.basePackage.<get-basePackage>|<get-basePackage>(){}[0]
+        final fun <get-basePackage>(): kotlin/String? // xyz.mcxross.codegen.core/PlanningContext.basePackage.<get-basePackage>|<get-basePackage>(){}[0]
     final val fileSystem // xyz.mcxross.codegen.core/PlanningContext.fileSystem|{}fileSystem[0]
         final fun <get-fileSystem>(): okio/FileSystem // xyz.mcxross.codegen.core/PlanningContext.fileSystem.<get-fileSystem>|<get-fileSystem>(){}[0]
     final val remoteJson // xyz.mcxross.codegen.core/PlanningContext.remoteJson|{}remoteJson[0]

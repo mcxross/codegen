@@ -15,7 +15,7 @@ public class CodegenRequest internal constructor(public val document: CodegenDoc
 @CodegenDsl
 public class CodegenRequestBuilder {
   private var outputDirectory: String = "generated"
-  private var basePackage: String = "generated"
+  private var basePackage: String? = "generated"
   private var swift: SwiftOutput? = null
   private val chains = linkedMapOf<String, JsonObject>()
 
@@ -23,7 +23,8 @@ public class CodegenRequestBuilder {
     outputDirectory = path
   }
 
-  public fun basePackage(value: String) {
+  /** Sets the Kotlin base package; `null` generates no Kotlin. */
+  public fun basePackage(value: String?) {
     basePackage = value
   }
 
@@ -52,7 +53,7 @@ public class CodegenRequestBuilder {
     CodegenRequest(
       CodegenDocument(
         CodegenSchema.currentVersion,
-        OutputConfiguration(outputDirectory, KotlinOutput(basePackage), swift),
+        OutputConfiguration(outputDirectory, basePackage?.let(::KotlinOutput), swift),
         chains.toMap(),
       )
     )

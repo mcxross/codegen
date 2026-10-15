@@ -88,10 +88,18 @@ public object SuiBackend : ChainBackend<SuiConfiguration> {
         diagnostics += Diagnostic("Unknown Sui input kind: ${target.input.kind}", identity)
         continue
       }
+      if (context.basePackage == null && target.swift == null) {
+        diagnostics +=
+          Diagnostic(
+            "Nothing to generate for $identity: configure output.kotlin or add a swift block",
+            identity,
+          )
+        continue
+      }
       val inputPath = target.input.path?.let(context::resolve)
       val renderConfig =
         SuiRenderConfig(
-          basePackage = "${context.basePackage}.sui.$name",
+          basePackage = context.basePackage?.let { "$it.sui.$name" },
           privateFunctions =
             target.options.privateFunctions
               ?: configuration.options.privateFunctions
@@ -147,6 +155,10 @@ public object SuiBackend : ChainBackend<SuiConfiguration> {
         require(selected.any { it.isMainPackage }) {
           "No root-package Sui modules found for $packageId"
         }
+        val kotlinPackage = renderConfig.basePackage
+        require(kotlinPackage != null || target.kotlin.symbols.isEmpty()) {
+          "kotlin.symbols for $identity requires output.kotlin"
+        }
         val swift =
           target.swift?.let { options ->
             SwiftTarget(
@@ -168,27 +180,28 @@ public object SuiBackend : ChainBackend<SuiConfiguration> {
           }
           val addressNamespace =
             "a${address.removePrefix("0x").trimStart('0').ifEmpty { "0" }.lowercase()}"
-          val packageName =
-            if (module.isMainPackage) renderConfig.basePackage
-            else "${renderConfig.basePackage}.deps.$addressNamespace"
-          val sourceIdentity =
-            "0x${address.removePrefix("0x").trimStart('0').ifEmpty { "0" }.lowercase()}::${module.moduleName}"
-          val symbolOverride = target.kotlin.symbols[sourceIdentity]
-          if (symbolOverride != null) usedOverrides += sourceIdentity
-          val objectName =
-            symbolOverride?.let(::validateExplicitSymbol) ?: moduleObjectName(module.moduleName)
-          val fullSymbol = "$packageName.$objectName"
-          require(symbols.add(fullSymbol.lowercase())) {
-            "Sui module symbol collision: $fullSymbol"
-          }
-          val path = packageName.replace('.', '/') + "/${objectName.removeSuffix("Module")}.kt"
           val plan = SuiModulePlan(renderConfig, resolved, module)
-          files +=
-            GeneratedFile(
-              path,
-              ModuleRenderer(plan, packageName, "xyz.mcxross.codegen.runtime.sui", objectName)
-                .render(),
-            )
+          if (kotlinPackage != null) {
+            val packageName =
+              if (module.isMainPackage) kotlinPackage else "$kotlinPackage.deps.$addressNamespace"
+            val sourceIdentity =
+              "0x${address.removePrefix("0x").trimStart('0').ifEmpty { "0" }.lowercase()}::${module.moduleName}"
+            val symbolOverride = target.kotlin.symbols[sourceIdentity]
+            if (symbolOverride != null) usedOverrides += sourceIdentity
+            val objectName =
+              symbolOverride?.let(::validateExplicitSymbol) ?: moduleObjectName(module.moduleName)
+            val fullSymbol = "$packageName.$objectName"
+            require(symbols.add(fullSymbol.lowercase())) {
+              "Sui module symbol collision: $fullSymbol"
+            }
+            val path = packageName.replace('.', '/') + "/${objectName.removeSuffix("Module")}.kt"
+            files +=
+              GeneratedFile(
+                path,
+                ModuleRenderer(plan, packageName, "xyz.mcxross.codegen.runtime.sui", objectName)
+                  .render(),
+              )
+          }
           if (swift != null) {
             // Swift has no packages, so dependency modules are nested under their address.
             val namespace =
@@ -211,8 +224,10 @@ public object SuiBackend : ChainBackend<SuiConfiguration> {
         require(usedOverrides == target.kotlin.symbols.keys) {
           "Unknown Sui symbol override identities: ${target.kotlin.symbols.keys - usedOverrides}"
         }
-        val runtimes =
-          mutableListOf(RuntimeRequirement("xyz.mcxross.codegen:runtime-sui", CodegenVersion.value))
+        val runtimes = mutableListOf<RuntimeRequirement>()
+        if (kotlinPackage != null) {
+          runtimes += RuntimeRequirement("xyz.mcxross.codegen:runtime-sui", CodegenVersion.value)
+        }
         if (swift != null) {
           val moduleName = swift.moduleName
           files +=
