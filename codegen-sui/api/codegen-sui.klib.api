@@ -167,8 +167,34 @@ final class xyz.mcxross.codegen.sui/SuiOptions { // xyz.mcxross.codegen.sui/SuiO
     }
 }
 
+final class xyz.mcxross.codegen.sui/SuiSwiftOptions { // xyz.mcxross.codegen.sui/SuiSwiftOptions|null[0]
+    constructor <init>(kotlin/String? = ...) // xyz.mcxross.codegen.sui/SuiSwiftOptions.<init>|<init>(kotlin.String?){}[0]
+
+    final val moduleName // xyz.mcxross.codegen.sui/SuiSwiftOptions.moduleName|{}moduleName[0]
+        final fun <get-moduleName>(): kotlin/String? // xyz.mcxross.codegen.sui/SuiSwiftOptions.moduleName.<get-moduleName>|<get-moduleName>(){}[0]
+
+    final fun component1(): kotlin/String? // xyz.mcxross.codegen.sui/SuiSwiftOptions.component1|component1(){}[0]
+    final fun copy(kotlin/String? = ...): xyz.mcxross.codegen.sui/SuiSwiftOptions // xyz.mcxross.codegen.sui/SuiSwiftOptions.copy|copy(kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.sui/SuiSwiftOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.sui/SuiSwiftOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // xyz.mcxross.codegen.sui/SuiSwiftOptions.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<xyz.mcxross.codegen.sui/SuiSwiftOptions> { // xyz.mcxross.codegen.sui/SuiSwiftOptions.$serializer|null[0]
+        final val descriptor // xyz.mcxross.codegen.sui/SuiSwiftOptions.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // xyz.mcxross.codegen.sui/SuiSwiftOptions.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // xyz.mcxross.codegen.sui/SuiSwiftOptions.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): xyz.mcxross.codegen.sui/SuiSwiftOptions // xyz.mcxross.codegen.sui/SuiSwiftOptions.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, xyz.mcxross.codegen.sui/SuiSwiftOptions) // xyz.mcxross.codegen.sui/SuiSwiftOptions.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;xyz.mcxross.codegen.sui.SuiSwiftOptions){}[0]
+    }
+
+    final object Companion { // xyz.mcxross.codegen.sui/SuiSwiftOptions.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<xyz.mcxross.codegen.sui/SuiSwiftOptions> // xyz.mcxross.codegen.sui/SuiSwiftOptions.Companion.serializer|serializer(){}[0]
+    }
+}
+
 final class xyz.mcxross.codegen.sui/SuiTarget { // xyz.mcxross.codegen.sui/SuiTarget|null[0]
-    constructor <init>(xyz.mcxross.codegen.sui/SuiInput, kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., xyz.mcxross.codegen.sui/SuiOptions = ..., xyz.mcxross.codegen.sui/SuiKotlinOptions = ...) // xyz.mcxross.codegen.sui/SuiTarget.<init>|<init>(xyz.mcxross.codegen.sui.SuiInput;kotlin.String?;kotlin.String?;kotlin.collections.List<kotlin.String>?;xyz.mcxross.codegen.sui.SuiOptions;xyz.mcxross.codegen.sui.SuiKotlinOptions){}[0]
+    constructor <init>(xyz.mcxross.codegen.sui/SuiInput, kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., xyz.mcxross.codegen.sui/SuiOptions = ..., xyz.mcxross.codegen.sui/SuiKotlinOptions = ..., xyz.mcxross.codegen.sui/SuiSwiftOptions? = ...) // xyz.mcxross.codegen.sui/SuiTarget.<init>|<init>(xyz.mcxross.codegen.sui.SuiInput;kotlin.String?;kotlin.String?;kotlin.collections.List<kotlin.String>?;xyz.mcxross.codegen.sui.SuiOptions;xyz.mcxross.codegen.sui.SuiKotlinOptions;xyz.mcxross.codegen.sui.SuiSwiftOptions?){}[0]
 
     final val input // xyz.mcxross.codegen.sui/SuiTarget.input|{}input[0]
         final fun <get-input>(): xyz.mcxross.codegen.sui/SuiInput // xyz.mcxross.codegen.sui/SuiTarget.input.<get-input>|<get-input>(){}[0]
@@ -182,6 +208,8 @@ final class xyz.mcxross.codegen.sui/SuiTarget { // xyz.mcxross.codegen.sui/SuiTa
         final fun <get-packageId>(): kotlin/String? // xyz.mcxross.codegen.sui/SuiTarget.packageId.<get-packageId>|<get-packageId>(){}[0]
     final val packageName // xyz.mcxross.codegen.sui/SuiTarget.packageName|{}packageName[0]
         final fun <get-packageName>(): kotlin/String? // xyz.mcxross.codegen.sui/SuiTarget.packageName.<get-packageName>|<get-packageName>(){}[0]
+    final val swift // xyz.mcxross.codegen.sui/SuiTarget.swift|{}swift[0]
+        final fun <get-swift>(): xyz.mcxross.codegen.sui/SuiSwiftOptions? // xyz.mcxross.codegen.sui/SuiTarget.swift.<get-swift>|<get-swift>(){}[0]
 
     final fun component1(): xyz.mcxross.codegen.sui/SuiInput // xyz.mcxross.codegen.sui/SuiTarget.component1|component1(){}[0]
     final fun component2(): kotlin/String? // xyz.mcxross.codegen.sui/SuiTarget.component2|component2(){}[0]
@@ -189,7 +217,8 @@ final class xyz.mcxross.codegen.sui/SuiTarget { // xyz.mcxross.codegen.sui/SuiTa
     final fun component4(): kotlin.collections/List<kotlin/String>? // xyz.mcxross.codegen.sui/SuiTarget.component4|component4(){}[0]
     final fun component5(): xyz.mcxross.codegen.sui/SuiOptions // xyz.mcxross.codegen.sui/SuiTarget.component5|component5(){}[0]
     final fun component6(): xyz.mcxross.codegen.sui/SuiKotlinOptions // xyz.mcxross.codegen.sui/SuiTarget.component6|component6(){}[0]
-    final fun copy(xyz.mcxross.codegen.sui/SuiInput = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., xyz.mcxross.codegen.sui/SuiOptions = ..., xyz.mcxross.codegen.sui/SuiKotlinOptions = ...): xyz.mcxross.codegen.sui/SuiTarget // xyz.mcxross.codegen.sui/SuiTarget.copy|copy(xyz.mcxross.codegen.sui.SuiInput;kotlin.String?;kotlin.String?;kotlin.collections.List<kotlin.String>?;xyz.mcxross.codegen.sui.SuiOptions;xyz.mcxross.codegen.sui.SuiKotlinOptions){}[0]
+    final fun component7(): xyz.mcxross.codegen.sui/SuiSwiftOptions? // xyz.mcxross.codegen.sui/SuiTarget.component7|component7(){}[0]
+    final fun copy(xyz.mcxross.codegen.sui/SuiInput = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., xyz.mcxross.codegen.sui/SuiOptions = ..., xyz.mcxross.codegen.sui/SuiKotlinOptions = ..., xyz.mcxross.codegen.sui/SuiSwiftOptions? = ...): xyz.mcxross.codegen.sui/SuiTarget // xyz.mcxross.codegen.sui/SuiTarget.copy|copy(xyz.mcxross.codegen.sui.SuiInput;kotlin.String?;kotlin.String?;kotlin.collections.List<kotlin.String>?;xyz.mcxross.codegen.sui.SuiOptions;xyz.mcxross.codegen.sui.SuiKotlinOptions;xyz.mcxross.codegen.sui.SuiSwiftOptions?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.sui/SuiTarget.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.sui/SuiTarget.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // xyz.mcxross.codegen.sui/SuiTarget.toString|toString(){}[0]

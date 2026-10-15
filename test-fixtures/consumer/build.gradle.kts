@@ -112,6 +112,29 @@ tasks.register<JavaExec>("prepareSuiTrading") {
   )
 }
 
+val swiftReference = rootProject.layout.buildDirectory.dir("swift-reference")
+
+val prepareSwiftReference by
+  tasks.registering(JavaExec::class) {
+    group = "verification"
+    description = "Writes the Kotlin transaction bytes the generated Swift must reproduce."
+    classpath =
+      files(jvmTestCompilation.output.allOutputs, jvmTestCompilation.runtimeDependencyFiles)
+    mainClass.set("PrepareSwiftReferenceKt")
+    args(swiftReference.get().asFile.absolutePath)
+    outputs.dir(swiftReference)
+  }
+
+// Opt-in: needs the SuiKit Swift package from ksui, located by CODEGEN_SUIKIT_PATH.
+tasks.register<Exec>("verifySwiftSui") {
+  group = "verification"
+  description = "Builds the generated Swift corpus and compares its transactions with Kotlin."
+  dependsOn(prepareSwiftReference, ":codegen-cli:generateSwiftCorpus")
+  workingDir = rootProject.projectDir
+  environment("CODEGEN_SWIFT_REFERENCE", swiftReference.get().asFile.absolutePath)
+  commandLine("swift", "test", "--package-path", "test-fixtures/swift-consumer")
+}
+
 tasks.register<JavaExec>("decibelStructuredViews") {
   group = "verification"
   classpath = files(jvmTestCompilation.output.allOutputs, jvmTestCompilation.runtimeDependencyFiles)

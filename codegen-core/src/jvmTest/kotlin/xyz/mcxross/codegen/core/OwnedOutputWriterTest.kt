@@ -42,6 +42,33 @@ class OwnedOutputWriterTest {
     assertTrue(unrelated.readText() == "unrelated")
   }
 
+  @Test
+  fun writesAndCleansEveryLanguageFolder() {
+    val root = Files.createTempDirectory("codegen-roots").toString().toPath()
+    val writer = OwnedOutputWriter(FileSystem.SYSTEM)
+    val id = BackendId("sui")
+    val name = TargetName("sample")
+    val files =
+      listOf(
+        GeneratedFile("A.kt", "kotlin"),
+        GeneratedFile("Sample/Package.swift", "swift", OutputRoot.SWIFT),
+      )
+    writer.write(root, listOf(TargetPlan(id, name, files)))
+    val target = root / "sui/sample"
+    assertEquals("kotlin", FileSystem.SYSTEM.read(target / "kotlin/A.kt") { readUtf8() })
+    assertEquals("swift", FileSystem.SYSTEM.read(target / "swift/Sample/Package.swift") { readUtf8() })
+
+    assertTrue(writer.clean(root, id, name))
+    assertFalse(FileSystem.SYSTEM.exists(target / "kotlin/A.kt"))
+    assertFalse(FileSystem.SYSTEM.exists(target / "swift/Sample/Package.swift"))
+
+    // A manifest may only name files inside a language folder.
+    FileSystem.SYSTEM.write(target / ".codegen-manifest.json") {
+      writeUtf8("""{"files":["other/A.kt"]}""")
+    }
+    assertFailsWith<IllegalArgumentException> { writer.write(root, listOf(TargetPlan(id, name, files))) }
+  }
+
   private fun plan(name: String, content: String) =
     TargetPlan(BackendId("sui"), TargetName(name), listOf(GeneratedFile("A.kt", content)))
 

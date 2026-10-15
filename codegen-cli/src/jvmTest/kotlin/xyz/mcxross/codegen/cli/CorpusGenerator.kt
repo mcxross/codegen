@@ -13,7 +13,12 @@ import xyz.mcxross.codegen.sui.SuiBackend
  * Test infrastructure only: production discovery and rendering run unchanged on captured responses.
  */
 fun main(args: Array<String>) {
-  require(args.size == 2 && args[1] in setOf("record", "recordMissing", "replay"))
+  require(
+    args.size in 2..3 &&
+      args[1] in setOf("record", "recordMissing", "replay") &&
+      args.getOrNull(2) in setOf(null, "swift")
+  )
+  val swift = args.getOrNull(2) == "swift"
   val fixture = File(args[0], "test-fixtures/corpus")
   val recording = args[1] != "replay"
   val directory = File(fixture, "responses")
@@ -79,7 +84,8 @@ fun main(args: Array<String>) {
         },
         remoteJson = remote,
       )
-    val config = File(fixture, "codegen.json").readText()
+    val config =
+      File(fixture, "codegen.json").readText().let { if (swift) withSwiftOutput(it) else it }
     val report = generator.generate(config, fixture.absolutePath.toPath())
     check(report.diagnostics.isEmpty()) { report.diagnostics.joinToString("\n") }
     if (!recording) {
@@ -97,4 +103,28 @@ fun main(args: Array<String>) {
   } finally {
     transport?.close()
   }
+}
+
+private fun withSwiftOutput(config: String): String {
+  val document = Json.parseToJsonElement(config).jsonObject
+  val output = document.getValue("output").jsonObject
+  val chains = document.getValue("chains").jsonObject
+  val sui = chains.getValue("sui").jsonObject
+  val targets = sui.getValue("targets").jsonObject
+  val swiftTargets =
+    JsonObject(targets.mapValues { (_, target) -> JsonObject(target.jsonObject + ("swift" to JsonObject(emptyMap()))) })
+  val swiftOutput =
+    output +
+      mapOf(
+        "directory" to JsonPrimitive("../../build/generated-swift-corpus"),
+        "swift" to buildJsonObject { putJsonObject("runtime") { put("path", "../..") } },
+      )
+  return JsonObject(
+      document +
+        mapOf(
+          "output" to JsonObject(swiftOutput),
+          "chains" to JsonObject(chains + ("sui" to JsonObject(sui + ("targets" to swiftTargets)))),
+        )
+    )
+    .toString()
 }

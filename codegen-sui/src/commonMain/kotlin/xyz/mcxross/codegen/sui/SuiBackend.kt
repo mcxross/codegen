@@ -8,12 +8,16 @@ import xyz.mcxross.codegen.core.ChainBackend
 import xyz.mcxross.codegen.core.CodegenVersion
 import xyz.mcxross.codegen.core.Diagnostic
 import xyz.mcxross.codegen.core.GeneratedFile
+import xyz.mcxross.codegen.core.OutputRoot
 import xyz.mcxross.codegen.core.PlanningContext
 import xyz.mcxross.codegen.core.PlanningResult
 import xyz.mcxross.codegen.core.RuntimeRequirement
+import xyz.mcxross.codegen.core.SwiftPlanning
 import xyz.mcxross.codegen.core.TargetName
 import xyz.mcxross.codegen.core.TargetPlan
 import xyz.mcxross.codegen.core.moduleObjectName
+import xyz.mcxross.codegen.core.snakeToPascal
+import xyz.mcxross.codegen.core.validateExplicitSwiftSymbol
 import xyz.mcxross.codegen.core.validateExplicitSymbol
 
 @Serializable
@@ -40,6 +44,8 @@ public data class SuiInput(
 @Serializable
 public data class SuiKotlinOptions(public val symbols: Map<String, String> = emptyMap())
 
+@Serializable public data class SuiSwiftOptions(public val moduleName: String? = null)
+
 @Serializable
 public data class SuiTarget(
   public val input: SuiInput,
@@ -48,6 +54,7 @@ public data class SuiTarget(
   public val modules: List<String>? = null,
   public val options: SuiOptions = SuiOptions(),
   public val kotlin: SuiKotlinOptions = SuiKotlinOptions(),
+  public val swift: SuiSwiftOptions? = null,
 )
 
 @Serializable
@@ -140,8 +147,18 @@ public object SuiBackend : ChainBackend<SuiConfiguration> {
         require(selected.any { it.isMainPackage }) {
           "No root-package Sui modules found for $packageId"
         }
+        val swift =
+          target.swift?.let { options ->
+            SwiftTarget(
+              requireNotNull(context.swift) { "Swift output for $identity requires output.swift" },
+              options.moduleName?.let(::validateExplicitSwiftSymbol)
+                ?: "Sui${snakeToPascal(name.value)}",
+            )
+          }
         val files = mutableListOf<GeneratedFile>()
         val symbols = mutableSetOf<String>()
+        val swiftSymbols = mutableSetOf<String>()
+        val swiftNamespaces = mutableSetOf<String>()
         val usedOverrides = mutableSetOf<String>()
         for (module in selected) {
           val address =
@@ -165,30 +182,56 @@ public object SuiBackend : ChainBackend<SuiConfiguration> {
             "Sui module symbol collision: $fullSymbol"
           }
           val path = packageName.replace('.', '/') + "/${objectName.removeSuffix("Module")}.kt"
+          val plan = SuiModulePlan(renderConfig, resolved, module)
           files +=
             GeneratedFile(
               path,
-              ModuleRenderer(
-                  renderConfig,
-                  resolved,
-                  module,
-                  packageName,
-                  "xyz.mcxross.codegen.runtime.sui",
-                  objectName,
-                )
+              ModuleRenderer(plan, packageName, "xyz.mcxross.codegen.runtime.sui", objectName)
                 .render(),
             )
+          if (swift != null) {
+            // Swift has no packages, so dependency modules are nested under their address.
+            val namespace =
+              if (module.isMainPackage) emptyList()
+              else listOf("Deps", "A" + addressNamespace.removePrefix("a"))
+            val enumName = moduleObjectName(module.moduleName)
+            val swiftSymbol = (namespace + enumName).joinToString(".")
+            require(swiftSymbols.add(swiftSymbol.lowercase())) {
+              "Sui Swift module symbol collision: $swiftSymbol"
+            }
+            namespace.drop(1).forEach { swiftNamespaces += it }
+            files +=
+              GeneratedFile(
+                "${swift.sources}/${namespace.joinToString("")}${enumName.removeSuffix("Module")}.swift",
+                SwiftModuleRenderer(plan, enumName, namespace).render(),
+                OutputRoot.SWIFT,
+              )
+          }
         }
         require(usedOverrides == target.kotlin.symbols.keys) {
           "Unknown Sui symbol override identities: ${target.kotlin.symbols.keys - usedOverrides}"
         }
-        targets +=
-          TargetPlan(
-            id,
-            name,
-            files,
-            listOf(RuntimeRequirement("xyz.mcxross.codegen:runtime-sui", CodegenVersion.value)),
-          )
+        val runtimes =
+          mutableListOf(RuntimeRequirement("xyz.mcxross.codegen:runtime-sui", CodegenVersion.value))
+        if (swift != null) {
+          val moduleName = swift.moduleName
+          files +=
+            GeneratedFile(
+              "$moduleName/Package.swift",
+              renderSwiftPackage(moduleName, swift.planning.runtimeDependency(id, name, moduleName)),
+              OutputRoot.SWIFT,
+            )
+          if (swiftNamespaces.isNotEmpty()) {
+            files +=
+              GeneratedFile(
+                "${swift.sources}/DependencyNamespaces.swift",
+                renderSwiftNamespaces(swiftNamespaces),
+                OutputRoot.SWIFT,
+              )
+          }
+          runtimes += RuntimeRequirement("swiftpm:CodegenSuiRuntime", CodegenVersion.value)
+        }
+        targets += TargetPlan(id, name, files, runtimes)
       } catch (error: IllegalArgumentException) {
         diagnostics +=
           Diagnostic(
@@ -214,6 +257,11 @@ public object SuiBackend : ChainBackend<SuiConfiguration> {
     }
     return PlanningResult(targets, diagnostics)
   }
+}
+
+// SwiftPM identifies a local package by its directory, so the directory is the module name.
+private class SwiftTarget(val planning: SwiftPlanning, val moduleName: String) {
+  val sources: String = "$moduleName/Sources/$moduleName"
 }
 
 private fun packageIdLocation(target: SuiTarget): String? =

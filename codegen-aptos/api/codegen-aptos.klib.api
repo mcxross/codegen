@@ -151,7 +151,7 @@ final class xyz.mcxross.codegen.aptos/AptosOptions { // xyz.mcxross.codegen.apto
 }
 
 final class xyz.mcxross.codegen.aptos/AptosTarget { // xyz.mcxross.codegen.aptos/AptosTarget|null[0]
-    constructor <init>(xyz.mcxross.codegen.aptos/AptosInput, xyz.mcxross.codegen.aptos/AptosOptions = ..., xyz.mcxross.codegen.aptos/AptosKotlinOptions = ...) // xyz.mcxross.codegen.aptos/AptosTarget.<init>|<init>(xyz.mcxross.codegen.aptos.AptosInput;xyz.mcxross.codegen.aptos.AptosOptions;xyz.mcxross.codegen.aptos.AptosKotlinOptions){}[0]
+    constructor <init>(xyz.mcxross.codegen.aptos/AptosInput, xyz.mcxross.codegen.aptos/AptosOptions = ..., xyz.mcxross.codegen.aptos/AptosKotlinOptions = ..., kotlinx.serialization.json/JsonObject? = ...) // xyz.mcxross.codegen.aptos/AptosTarget.<init>|<init>(xyz.mcxross.codegen.aptos.AptosInput;xyz.mcxross.codegen.aptos.AptosOptions;xyz.mcxross.codegen.aptos.AptosKotlinOptions;kotlinx.serialization.json.JsonObject?){}[0]
 
     final val input // xyz.mcxross.codegen.aptos/AptosTarget.input|{}input[0]
         final fun <get-input>(): xyz.mcxross.codegen.aptos/AptosInput // xyz.mcxross.codegen.aptos/AptosTarget.input.<get-input>|<get-input>(){}[0]
@@ -159,11 +159,14 @@ final class xyz.mcxross.codegen.aptos/AptosTarget { // xyz.mcxross.codegen.aptos
         final fun <get-kotlin>(): xyz.mcxross.codegen.aptos/AptosKotlinOptions // xyz.mcxross.codegen.aptos/AptosTarget.kotlin.<get-kotlin>|<get-kotlin>(){}[0]
     final val options // xyz.mcxross.codegen.aptos/AptosTarget.options|{}options[0]
         final fun <get-options>(): xyz.mcxross.codegen.aptos/AptosOptions // xyz.mcxross.codegen.aptos/AptosTarget.options.<get-options>|<get-options>(){}[0]
+    final val swift // xyz.mcxross.codegen.aptos/AptosTarget.swift|{}swift[0]
+        final fun <get-swift>(): kotlinx.serialization.json/JsonObject? // xyz.mcxross.codegen.aptos/AptosTarget.swift.<get-swift>|<get-swift>(){}[0]
 
     final fun component1(): xyz.mcxross.codegen.aptos/AptosInput // xyz.mcxross.codegen.aptos/AptosTarget.component1|component1(){}[0]
     final fun component2(): xyz.mcxross.codegen.aptos/AptosOptions // xyz.mcxross.codegen.aptos/AptosTarget.component2|component2(){}[0]
     final fun component3(): xyz.mcxross.codegen.aptos/AptosKotlinOptions // xyz.mcxross.codegen.aptos/AptosTarget.component3|component3(){}[0]
-    final fun copy(xyz.mcxross.codegen.aptos/AptosInput = ..., xyz.mcxross.codegen.aptos/AptosOptions = ..., xyz.mcxross.codegen.aptos/AptosKotlinOptions = ...): xyz.mcxross.codegen.aptos/AptosTarget // xyz.mcxross.codegen.aptos/AptosTarget.copy|copy(xyz.mcxross.codegen.aptos.AptosInput;xyz.mcxross.codegen.aptos.AptosOptions;xyz.mcxross.codegen.aptos.AptosKotlinOptions){}[0]
+    final fun component4(): kotlinx.serialization.json/JsonObject? // xyz.mcxross.codegen.aptos/AptosTarget.component4|component4(){}[0]
+    final fun copy(xyz.mcxross.codegen.aptos/AptosInput = ..., xyz.mcxross.codegen.aptos/AptosOptions = ..., xyz.mcxross.codegen.aptos/AptosKotlinOptions = ..., kotlinx.serialization.json/JsonObject? = ...): xyz.mcxross.codegen.aptos/AptosTarget // xyz.mcxross.codegen.aptos/AptosTarget.copy|copy(xyz.mcxross.codegen.aptos.AptosInput;xyz.mcxross.codegen.aptos.AptosOptions;xyz.mcxross.codegen.aptos.AptosKotlinOptions;kotlinx.serialization.json.JsonObject?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // xyz.mcxross.codegen.aptos/AptosTarget.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // xyz.mcxross.codegen.aptos/AptosTarget.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // xyz.mcxross.codegen.aptos/AptosTarget.toString|toString(){}[0]

@@ -4,6 +4,8 @@
 **/.gradle/
 /.kotlin/
 **/.kotlin/
+**/.build/
+**/.swiftpm/
 generated/
 /.idea/
 /scripts/

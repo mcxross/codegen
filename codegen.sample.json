@@ -4,6 +4,11 @@
     "directory": "./build/generated-sample",
     "kotlin": {
       "basePackage": "com.acme.generated"
+    },
+    "swift": {
+      "runtime": {
+        "path": "."
+      }
     }
   },
   "chains": {
@@ -18,7 +23,8 @@
             "kind": "packageSummaries",
             "path": "./test-fixtures/testpkg"
           },
-          "packageId": "@test/testpkg"
+          "packageId": "@test/testpkg",
+          "swift": {}
         }
       }
     },

@@ -43,6 +43,7 @@ public data class TargetName(public val value: String) {
 public data class OutputConfiguration(
   public val directory: String = "./generated",
   public val kotlin: KotlinOutput,
+  public val swift: SwiftOutput? = null,
 )
 
 public object CodegenSchema {
@@ -62,7 +63,19 @@ public data class Diagnostic(
   public val location: String? = null,
 )
 
-public data class GeneratedFile(public val relativePath: String, public val content: String)
+public enum class OutputRoot(public val directory: String) {
+  KOTLIN("kotlin"),
+  SWIFT("swift"),
+}
+
+public data class GeneratedFile(
+  public val relativePath: String,
+  public val content: String,
+  public val root: OutputRoot = OutputRoot.KOTLIN,
+) {
+  public val ownedPath: String
+    get() = "${root.directory}/$relativePath"
+}
 
 public data class RuntimeRequirement(public val coordinate: String, public val version: String)
 
@@ -88,6 +101,7 @@ public class PlanningContext(
   public val baseDirectory: Path,
   public val basePackage: String,
   public val remoteJson: RemoteJsonClient? = null,
+  public val swift: SwiftPlanning? = null,
 ) {
   public fun resolve(path: String): Path {
     val value = path.toPath(normalize = true)
@@ -181,7 +195,24 @@ public class CodeGenerator(
         diagnostics = listOf(Diagnostic("Invalid Kotlin basePackage: $basePackage"))
       )
     }
-    val context = PlanningContext(fileSystem, baseDirectory, basePackage, remoteJson)
+    val swift =
+      document.output.swift?.let { output ->
+        val resolver = PlanningContext(fileSystem, baseDirectory, basePackage)
+        try {
+          SwiftPlanning.resolve(
+            output,
+            resolver.resolve(document.output.directory),
+            fileSystem,
+            resolver::resolve,
+          )
+        } catch (error: IllegalArgumentException) {
+          return PlanningResult(
+            diagnostics =
+              listOf(Diagnostic(error.message ?: "Invalid Swift output", location = "output.swift"))
+          )
+        }
+      }
+    val context = PlanningContext(fileSystem, baseDirectory, basePackage, remoteJson, swift)
     val plans = mutableListOf<TargetPlan>()
     val diagnostics = mutableListOf<Diagnostic>()
     for ((rawId, value) in document.chains.toList().sortedBy { it.first }) {
@@ -217,10 +248,10 @@ public class CodeGenerator(
               "Unsafe generated path: ${file.relativePath}",
               "${plan.backendId}:${plan.targetName}",
             )
-        if (!paths.add(file.relativePath.lowercase()))
+        if (!paths.add(file.ownedPath.lowercase()))
           diagnostics +=
             Diagnostic(
-              "Generated filename collision: ${file.relativePath}",
+              "Generated filename collision: ${file.ownedPath}",
               "${plan.backendId}:${plan.targetName}",
             )
       }

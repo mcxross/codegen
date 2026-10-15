@@ -94,6 +94,7 @@ public final class xyz/mcxross/codegen/core/CodegenRequestBuilder {
 	public final fun basePackage (Ljava/lang/String;)V
 	public final fun build ()Lxyz/mcxross/codegen/core/CodegenRequest;
 	public final fun outputDirectory (Ljava/lang/String;)V
+	public final fun swiftOutput (Lxyz/mcxross/codegen/core/SwiftOutput;)V
 	public final fun updateBackend (Lxyz/mcxross/codegen/core/ChainBackend;Lkotlin/jvm/functions/Function1;)V
 }
 
@@ -134,17 +135,24 @@ public final class xyz/mcxross/codegen/core/FormattingKt {
 	public static final fun kdoc (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 	public static synthetic fun kdoc$default (Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
 	public static final fun quote (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun swiftDoc (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun swiftDoc$default (Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun swiftQuote (Ljava/lang/String;)Ljava/lang/String;
 }
 
 public final class xyz/mcxross/codegen/core/GeneratedFile {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lxyz/mcxross/codegen/core/OutputRoot;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lxyz/mcxross/codegen/core/OutputRoot;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lxyz/mcxross/codegen/core/GeneratedFile;
-	public static synthetic fun copy$default (Lxyz/mcxross/codegen/core/GeneratedFile;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/core/GeneratedFile;
+	public final fun component3 ()Lxyz/mcxross/codegen/core/OutputRoot;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lxyz/mcxross/codegen/core/OutputRoot;)Lxyz/mcxross/codegen/core/GeneratedFile;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/core/GeneratedFile;Ljava/lang/String;Ljava/lang/String;Lxyz/mcxross/codegen/core/OutputRoot;ILjava/lang/Object;)Lxyz/mcxross/codegen/core/GeneratedFile;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getContent ()Ljava/lang/String;
+	public final fun getOwnedPath ()Ljava/lang/String;
 	public final fun getRelativePath ()Ljava/lang/String;
+	public final fun getRoot ()Lxyz/mcxross/codegen/core/OutputRoot;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -190,23 +198,27 @@ public final class xyz/mcxross/codegen/core/KotlinWriter {
 public final class xyz/mcxross/codegen/core/NamesKt {
 	public static final fun moduleObjectName (Ljava/lang/String;)Ljava/lang/String;
 	public static final fun safeIdentifier (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun safeSwiftIdentifier (Ljava/lang/String;)Ljava/lang/String;
 	public static final fun sanitizePackageSegment (Ljava/lang/String;)Ljava/lang/String;
 	public static final fun snakeToCamel (Ljava/lang/String;)Ljava/lang/String;
 	public static final fun snakeToPascal (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun validateExplicitSwiftSymbol (Ljava/lang/String;)Ljava/lang/String;
 	public static final fun validateExplicitSymbol (Ljava/lang/String;)Ljava/lang/String;
 }
 
 public final class xyz/mcxross/codegen/core/OutputConfiguration {
 	public static final field Companion Lxyz/mcxross/codegen/core/OutputConfiguration$Companion;
-	public fun <init> (Ljava/lang/String;Lxyz/mcxross/codegen/core/KotlinOutput;)V
-	public synthetic fun <init> (Ljava/lang/String;Lxyz/mcxross/codegen/core/KotlinOutput;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Lxyz/mcxross/codegen/core/KotlinOutput;Lxyz/mcxross/codegen/core/SwiftOutput;)V
+	public synthetic fun <init> (Ljava/lang/String;Lxyz/mcxross/codegen/core/KotlinOutput;Lxyz/mcxross/codegen/core/SwiftOutput;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Lxyz/mcxross/codegen/core/KotlinOutput;
-	public final fun copy (Ljava/lang/String;Lxyz/mcxross/codegen/core/KotlinOutput;)Lxyz/mcxross/codegen/core/OutputConfiguration;
-	public static synthetic fun copy$default (Lxyz/mcxross/codegen/core/OutputConfiguration;Ljava/lang/String;Lxyz/mcxross/codegen/core/KotlinOutput;ILjava/lang/Object;)Lxyz/mcxross/codegen/core/OutputConfiguration;
+	public final fun component3 ()Lxyz/mcxross/codegen/core/SwiftOutput;
+	public final fun copy (Ljava/lang/String;Lxyz/mcxross/codegen/core/KotlinOutput;Lxyz/mcxross/codegen/core/SwiftOutput;)Lxyz/mcxross/codegen/core/OutputConfiguration;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/core/OutputConfiguration;Ljava/lang/String;Lxyz/mcxross/codegen/core/KotlinOutput;Lxyz/mcxross/codegen/core/SwiftOutput;ILjava/lang/Object;)Lxyz/mcxross/codegen/core/OutputConfiguration;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDirectory ()Ljava/lang/String;
 	public final fun getKotlin ()Lxyz/mcxross/codegen/core/KotlinOutput;
+	public final fun getSwift ()Lxyz/mcxross/codegen/core/SwiftOutput;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -226,13 +238,23 @@ public final class xyz/mcxross/codegen/core/OutputConfiguration$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class xyz/mcxross/codegen/core/OutputRoot : java/lang/Enum {
+	public static final field KOTLIN Lxyz/mcxross/codegen/core/OutputRoot;
+	public static final field SWIFT Lxyz/mcxross/codegen/core/OutputRoot;
+	public final fun getDirectory ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lxyz/mcxross/codegen/core/OutputRoot;
+	public static fun values ()[Lxyz/mcxross/codegen/core/OutputRoot;
+}
+
 public final class xyz/mcxross/codegen/core/PlanningContext {
-	public fun <init> (Lokio/FileSystem;Lokio/Path;Ljava/lang/String;Lxyz/mcxross/codegen/core/RemoteJsonClient;)V
-	public synthetic fun <init> (Lokio/FileSystem;Lokio/Path;Ljava/lang/String;Lxyz/mcxross/codegen/core/RemoteJsonClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lokio/FileSystem;Lokio/Path;Ljava/lang/String;Lxyz/mcxross/codegen/core/RemoteJsonClient;Lxyz/mcxross/codegen/core/SwiftPlanning;)V
+	public synthetic fun <init> (Lokio/FileSystem;Lokio/Path;Ljava/lang/String;Lxyz/mcxross/codegen/core/RemoteJsonClient;Lxyz/mcxross/codegen/core/SwiftPlanning;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getBaseDirectory ()Lokio/Path;
 	public final fun getBasePackage ()Ljava/lang/String;
 	public final fun getFileSystem ()Lokio/FileSystem;
 	public final fun getRemoteJson ()Lxyz/mcxross/codegen/core/RemoteJsonClient;
+	public final fun getSwift ()Lxyz/mcxross/codegen/core/SwiftPlanning;
 	public final fun resolve (Ljava/lang/String;)Lokio/Path;
 }
 
@@ -280,6 +302,95 @@ public final class xyz/mcxross/codegen/core/RuntimeRequirement {
 	public final fun getCoordinate ()Ljava/lang/String;
 	public final fun getVersion ()Ljava/lang/String;
 	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/core/SwiftOutput {
+	public static final field Companion Lxyz/mcxross/codegen/core/SwiftOutput$Companion;
+	public fun <init> (Lxyz/mcxross/codegen/core/SwiftRuntimeLocation;)V
+	public final fun component1 ()Lxyz/mcxross/codegen/core/SwiftRuntimeLocation;
+	public final fun copy (Lxyz/mcxross/codegen/core/SwiftRuntimeLocation;)Lxyz/mcxross/codegen/core/SwiftOutput;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/core/SwiftOutput;Lxyz/mcxross/codegen/core/SwiftRuntimeLocation;ILjava/lang/Object;)Lxyz/mcxross/codegen/core/SwiftOutput;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRuntime ()Lxyz/mcxross/codegen/core/SwiftRuntimeLocation;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class xyz/mcxross/codegen/core/SwiftOutput$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lxyz/mcxross/codegen/core/SwiftOutput$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lxyz/mcxross/codegen/core/SwiftOutput;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lxyz/mcxross/codegen/core/SwiftOutput;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/core/SwiftOutput$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/core/SwiftPackageDependency {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lxyz/mcxross/codegen/core/SwiftPackageDependency;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/core/SwiftPackageDependency;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/core/SwiftPackageDependency;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeclaration ()Ljava/lang/String;
+	public final fun getIdentity ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class xyz/mcxross/codegen/core/SwiftPlanning {
+	public final fun runtimeDependency (Lxyz/mcxross/codegen/core/BackendId;Lxyz/mcxross/codegen/core/TargetName;Ljava/lang/String;)Lxyz/mcxross/codegen/core/SwiftPackageDependency;
+}
+
+public final class xyz/mcxross/codegen/core/SwiftRuntimeLocation {
+	public static final field Companion Lxyz/mcxross/codegen/core/SwiftRuntimeLocation$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lxyz/mcxross/codegen/core/SwiftRuntimeLocation;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/core/SwiftRuntimeLocation;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lxyz/mcxross/codegen/core/SwiftRuntimeLocation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class xyz/mcxross/codegen/core/SwiftRuntimeLocation$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lxyz/mcxross/codegen/core/SwiftRuntimeLocation$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lxyz/mcxross/codegen/core/SwiftRuntimeLocation;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lxyz/mcxross/codegen/core/SwiftRuntimeLocation;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/core/SwiftRuntimeLocation$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class xyz/mcxross/codegen/core/SwiftWriter {
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getIndent ()Ljava/lang/String;
+	public final fun indented (Lkotlin/jvm/functions/Function1;)V
+	public final fun line (Ljava/lang/String;)V
+	public static synthetic fun line$default (Lxyz/mcxross/codegen/core/SwiftWriter;Ljava/lang/String;ILjava/lang/Object;)V
+	public final fun raw (Ljava/lang/String;)V
 	public fun toString ()Ljava/lang/String;
 }
 

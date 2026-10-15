@@ -16,6 +16,7 @@ public class CodegenRequest internal constructor(public val document: CodegenDoc
 public class CodegenRequestBuilder {
   private var outputDirectory: String = "generated"
   private var basePackage: String = "generated"
+  private var swift: SwiftOutput? = null
   private val chains = linkedMapOf<String, JsonObject>()
 
   public fun outputDirectory(path: String) {
@@ -24,6 +25,10 @@ public class CodegenRequestBuilder {
 
   public fun basePackage(value: String) {
     basePackage = value
+  }
+
+  public fun swiftOutput(value: SwiftOutput) {
+    swift = value
   }
 
   public fun <C : Any> backend(backend: ChainBackend<C>, configuration: C) {
@@ -47,7 +52,7 @@ public class CodegenRequestBuilder {
     CodegenRequest(
       CodegenDocument(
         CodegenSchema.currentVersion,
-        OutputConfiguration(outputDirectory, KotlinOutput(basePackage)),
+        OutputConfiguration(outputDirectory, KotlinOutput(basePackage), swift),
         chains.toMap(),
       )
     )

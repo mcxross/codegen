@@ -152,17 +152,19 @@ public final class xyz/mcxross/codegen/aptos/AptosRequestDslKt {
 
 public final class xyz/mcxross/codegen/aptos/AptosTarget {
 	public static final field Companion Lxyz/mcxross/codegen/aptos/AptosTarget$Companion;
-	public fun <init> (Lxyz/mcxross/codegen/aptos/AptosInput;Lxyz/mcxross/codegen/aptos/AptosOptions;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;)V
-	public synthetic fun <init> (Lxyz/mcxross/codegen/aptos/AptosInput;Lxyz/mcxross/codegen/aptos/AptosOptions;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lxyz/mcxross/codegen/aptos/AptosInput;Lxyz/mcxross/codegen/aptos/AptosOptions;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Lxyz/mcxross/codegen/aptos/AptosInput;Lxyz/mcxross/codegen/aptos/AptosOptions;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lxyz/mcxross/codegen/aptos/AptosInput;
 	public final fun component2 ()Lxyz/mcxross/codegen/aptos/AptosOptions;
 	public final fun component3 ()Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;
-	public final fun copy (Lxyz/mcxross/codegen/aptos/AptosInput;Lxyz/mcxross/codegen/aptos/AptosOptions;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;)Lxyz/mcxross/codegen/aptos/AptosTarget;
-	public static synthetic fun copy$default (Lxyz/mcxross/codegen/aptos/AptosTarget;Lxyz/mcxross/codegen/aptos/AptosInput;Lxyz/mcxross/codegen/aptos/AptosOptions;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;ILjava/lang/Object;)Lxyz/mcxross/codegen/aptos/AptosTarget;
+	public final fun component4 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Lxyz/mcxross/codegen/aptos/AptosInput;Lxyz/mcxross/codegen/aptos/AptosOptions;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;Lkotlinx/serialization/json/JsonObject;)Lxyz/mcxross/codegen/aptos/AptosTarget;
+	public static synthetic fun copy$default (Lxyz/mcxross/codegen/aptos/AptosTarget;Lxyz/mcxross/codegen/aptos/AptosInput;Lxyz/mcxross/codegen/aptos/AptosOptions;Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lxyz/mcxross/codegen/aptos/AptosTarget;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getInput ()Lxyz/mcxross/codegen/aptos/AptosInput;
 	public final fun getKotlin ()Lxyz/mcxross/codegen/aptos/AptosKotlinOptions;
 	public final fun getOptions ()Lxyz/mcxross/codegen/aptos/AptosOptions;
+	public final fun getSwift ()Lkotlinx/serialization/json/JsonObject;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

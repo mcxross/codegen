@@ -65,6 +65,16 @@ tasks.register<JavaExec>("generateCorpus") {
   outputs.dir(rootProject.layout.buildDirectory.dir("generated-corpus"))
 }
 
+tasks.register<JavaExec>("generateSwiftCorpus") {
+  group = "verification"
+  description = "Generates the recorded corpus with Swift packages for every Sui target, offline."
+  classpath = files(jvmTestCompilation.output.allOutputs, jvmTestCompilation.runtimeDependencyFiles)
+  mainClass.set("xyz.mcxross.codegen.cli.CorpusGeneratorKt")
+  args(rootProject.projectDir.absolutePath, "replay", "swift")
+  inputs.dir(rootProject.file("test-fixtures/corpus"))
+  outputs.dir(rootProject.layout.buildDirectory.dir("generated-swift-corpus"))
+}
+
 tasks.register<JavaExec>("recordCorpus") {
   group = "verification"
   description =

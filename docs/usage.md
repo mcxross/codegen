@@ -43,7 +43,7 @@ codegen generate --config codegen.json --target aptos:counter
 codegen clean --config codegen.json --target aptos:counter
 ```
 
-The CLI accepts schema version 1 only. `validate` and `--dry-run` run backend planning without writing files. Generation writes each target under `<output.directory>/<backend>/<target>/kotlin` and keeps a manifest of files it owns. `clean` removes files listed in one target's manifest, including when that target is no longer configured, while preserving unrelated files. An unknown field, duplicate JSON key, unknown backend, unsupported input kind, or output conflict fails generation.
+The CLI accepts schema version 1 only. `validate` and `--dry-run` run backend planning without writing files. Generation writes each target under `<output.directory>/<backend>/<target>/kotlin`, plus `swift` for [Swift packages](#swift-packages-sui), and keeps a manifest of files it owns. `clean` removes files listed in one target's manifest, including when that target is no longer configured, while preserving unrelated files. An unknown field, duplicate JSON key, unknown backend, unsupported input kind, or output conflict fails generation.
 
 Sui inputs support `packageSummaries` for a local Move package and `exportedSummaries` for an exported summary directory. `dependencies: "rootOnly"` skips dependency modules; `"all"` includes them. Aptos inputs support `moduleAbi` for one JSON ABI, including a REST response with an `abi` wrapper, and `moduleAbiDirectory` for JSON ABI files at one publishing address. Binary `.mv` and script `.abi` files are outside this input contract.
 
@@ -68,6 +68,56 @@ Network targets fetch on every Gradle run because on-chain ABI content can chang
 Sui `u128` and `u256` arguments use `UByteArray` values of exactly 16 and 32 bytes in little-endian order. An `object::ID` argument uses a hexadecimal object ID and is encoded as a 32-byte pure value. A `UID` is not a pure argument; use `MoveInput.Existing` when a prior transaction command produces one. Compilation checks generated Kotlin syntax and types. To validate call behavior, serialize a generated PTB and use Sui's `serialized-tx-kind --dev-inspect` command against the target network; this simulates the call without submitting it.
 
 A target can override a module object's generated name with `kotlin.symbols`, keyed by canonical `<address>::<module>` identity. For example, `"0x42::counter": "CounterClient"` produces `CounterClient`. Overrides must be valid Kotlin identifiers and cannot collide after case folding. Chain defaults are overridden by target options; option lists replace rather than append.
+
+## Swift packages (Sui)
+
+A Sui target can also produce a Swift package for iOS and macOS apps. Set `output.swift` to the location of the codegen Swift runtime, and add a `swift` block to each target that should have a package:
+
+```json
+{
+  "schemaVersion": 1,
+  "output": {
+    "directory": "./generated",
+    "kotlin": { "basePackage": "com.acme.generated" },
+    "swift": { "runtime": { "path": "../codegen" } }
+  },
+  "chains": {
+    "sui": {
+      "targets": {
+        "counter": {
+          "input": { "kind": "packageSummaries", "path": "./move/sui/counter" },
+          "packageId": "@local-pkg/counter",
+          "swift": { "moduleName": "SuiCounter" }
+        }
+      }
+    }
+  }
+}
+```
+
+- `runtime.path` is a checkout of this repository, relative to the config file. A released runtime uses `{ "url": "…", "version": "…" }` instead.
+- The package is written to `<output.directory>/sui/<target>/swift/<moduleName>/`. `moduleName` defaults to `Sui` plus the target name in PascalCase.
+- Kotlin sources are still generated beside it. Aptos targets don't support Swift output yet.
+
+The runtime, `CodegenSuiRuntime`, is the `Package.swift` at the root of this repository. It builds transactions through SuiKit, ksui's Apple framework. Until SuiKit is published, build it in a ksui checkout with `./gradlew :suikit:assembleSuiKitSwiftPackage`. The runtime looks for it at `../ksui/suikit/build/swiftpm/SuiKit`, or at `CODEGEN_SUIKIT_PATH`.
+
+Add the generated package to an app as a local package, then call the generated functions:
+
+```swift
+import CodegenSuiRuntime
+import SuiCounter
+
+let tx = SuiTransaction()
+try CounterModule.increment(tx, counter: counterId)
+try CounterModule.batchSet(tx, counter: counterId, values: [1, 2, 3])
+// Resolve object inputs with SuiKit, then sign tx.builder's transaction.
+```
+
+- **Two forms per function.** One takes plain Swift values. The other takes `MoveInput` values, so each argument can be a new value or `.existing(argument)` from an earlier command.
+- **Types** follow the Kotlin bindings, except that `Option<T>` is `T?` (a nested option is `T??`). `u128` and `u256` are `[UInt8]` of exactly 16 and 32 little-endian bytes. A parameter typed by a type parameter takes a `MoveValue`.
+- **Errors.** Calls throw `CodegenSuiError` for an invalid value instead of crashing.
+
+To check the Swift output, `swift test` at the repository root runs the runtime's encoding tests. `./gradlew :consumer-fixture:verifySwiftSui` generates the recorded corpus as Swift, builds every package, and checks that the PTB oracle scenarios and the DeepBook lifecycle give the same transaction bytes as the generated Kotlin.
 
 ## Gradle plugin
 

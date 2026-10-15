@@ -29,6 +29,8 @@ Generated bindings handle contract identifiers and argument encoding. Your appli
 
 The current runtimes support JVM, Apple Silicon macOS, and iOS. The Aptos runtime also supports Intel macOS. See [type support and limitations](docs/hardening-migration.md).
 
+Sui targets can also generate a native Swift package for iOS and macOS apps. It builds transactions through `CodegenSuiRuntime`, the Swift package in this repository, on top of ksui's SuiKit framework. See [Swift packages](docs/usage.md#swift-packages-sui).
+
 ## Try it
 
 From this checkout, generate bindings for the included Sui and Aptos fixtures:
@@ -37,7 +39,7 @@ From this checkout, generate bindings for the included Sui and Aptos fixtures:
 ./gradlew :codegen-cli:generateSample
 ```
 
-The [sample configuration](codegen.sample.json) writes Kotlin files to `build/generated-sample/`. For example, the generated Aptos counter API lets a consumer build a call and a view request:
+The [sample configuration](codegen.sample.json) writes Kotlin files, and a Swift package for the Sui target, to `build/generated-sample/`. For example, the generated Aptos counter API lets a consumer build a call and a view request:
 
 ```kotlin
 import com.acme.generated.aptos.counter.CounterModule

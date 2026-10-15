@@ -3,46 +3,17 @@ package xyz.mcxross.codegen.sui
 import xyz.mcxross.codegen.core.*
 import xyz.mcxross.codegen.move.*
 
-private enum class GeneratedParameterSource {
-  USER,
-  TX_CONTEXT,
-  CLOCK,
-  SYSTEM,
-  RANDOM,
-  DENY_LIST,
-}
-
 internal class ModuleRenderer(
-  private val config: SuiRenderConfig,
-  private val resolvedPackage: ResolvedPackage,
-  private val module: ModuleFile,
+  private val plan: SuiModulePlan,
   private val packageName: String,
   private val runtimePackage: String,
   private val objectName: String,
 ) {
-  private val resolvedAddressMappings: Map<String, String> =
-    resolvedPackage.addressMappings.mapValues { (_, value) -> canonicalAddress(value) }
-
-  private val addressCache: Set<String> = resolvedAddressMappings.values.toSet()
-
-  private fun resolveAddress(value: String): String =
-    resolvedAddressMappings[value] ?: canonicalAddress(value)
-
-  private val sortedStructs: List<Pair<String, StructSummary>> =
-    module.summary.structs.entries.sortedBy { it.key }.map { it.key to it.value }
-
-  private val sortedEnums: List<Pair<String, EnumSummary>> =
-    module.summary.enums.entries.sortedBy { it.key }.map { it.key to it.value }
-
-  private val sortedFunctions: List<Pair<String, FunctionSummary>> =
-    module.summary.functions.entries
-      .sortedBy { it.key }
-      .filter { (_, summary) -> shouldGenerateFunction(summary) }
-      .map { it.key to it.value }
+  private val module: ModuleFile = plan.module
 
   fun render(): String {
     val estimatedSize =
-      (sortedStructs.size * 100 + sortedEnums.size * 80 + sortedFunctions.size * 150) * 2
+      (plan.sortedStructs.size * 100 + plan.sortedEnums.size * 80 + plan.sortedFunctions.size * 150) * 2
     val writer = KotlinWriter(initialCapacity = estimatedSize)
     writer.line("@file:OptIn(kotlin.ExperimentalUnsignedTypes::class)")
     writer.line("package $packageName")
@@ -67,7 +38,7 @@ internal class ModuleRenderer(
     writer.raw(kdoc(module.summary.doc))
     writer.line("public object $objectName {")
     writer.indented {
-      line("public const val DEFAULT_PACKAGE: String = ${quote(resolvedPackage.config.packageId)}")
+      line("public const val DEFAULT_PACKAGE: String = ${quote(plan.packageId)}")
       line("public const val MODULE_NAME: String = ${quote(module.moduleName)}")
       line()
       renderTypes(this)
@@ -81,14 +52,14 @@ internal class ModuleRenderer(
   private fun renderTypes(writer: KotlinWriter) {
     writer.line("public object Types {")
     writer.indented {
-      sortedStructs.forEach { (name, summary) ->
+      plan.sortedStructs.forEach { (name, summary) ->
         raw(kdoc(summary.doc, "    "))
         line("public val ${safeIdentifier(name)}: MoveStructDescriptor =")
         indented {
           line("MoveStructDescriptor(")
           indented {
             line(
-              "address = ${quote(summary.definingAddress ?: resolveAddress(module.summary.id.address))},"
+              "address = ${quote(summary.definingAddress ?: plan.resolveAddress(module.summary.id.address))},"
             )
             line("module = ${quote(module.summary.id.name)},")
             line("name = ${quote(name)},")
@@ -111,14 +82,14 @@ internal class ModuleRenderer(
         line()
       }
 
-      sortedEnums.forEach { (name, summary) ->
+      plan.sortedEnums.forEach { (name, summary) ->
         raw(kdoc(summary.doc, "    "))
         line("public val ${safeIdentifier(name)}: MoveEnumDescriptor =")
         indented {
           line("MoveEnumDescriptor(")
           indented {
             line(
-              "address = ${quote(summary.definingAddress ?: resolveAddress(module.summary.id.address))},"
+              "address = ${quote(summary.definingAddress ?: plan.resolveAddress(module.summary.id.address))},"
             )
             line("module = ${quote(module.summary.id.name)},")
             line("name = ${quote(name)},")
@@ -147,7 +118,7 @@ internal class ModuleRenderer(
   private fun renderFunctions(writer: KotlinWriter) {
     writer.line("public object Functions {")
     writer.indented {
-      sortedFunctions.forEach { (name, summary) ->
+      plan.sortedFunctions.forEach { (name, summary) ->
         raw(kdoc(summary.doc, "    "))
         line("public val ${safeIdentifier(snakeToCamel(name))}: MoveFunctionDescriptor =")
         indented {
@@ -157,12 +128,12 @@ internal class ModuleRenderer(
             line("name = ${quote(name)},")
             line("visibility = MoveVisibility.${summary.visibility.name},")
             line("entry = ${summary.entry},")
-            line("typeParameters = ${renderFunctionTypeParameters(summary.typeParameters)},")
+            line("typeParameters = ${renderTypeParameterNames(summary.typeParameters)},")
             line("parameters = listOf(")
             indented {
               summary.parameters.forEach { parameter ->
                 line(
-                  "MoveParameterDescriptor(name = ${renderNullableString(parameter.name)}, type = ${renderMoveType(parameter.type)}, source = MoveParameterSource.${parameterSource(parameter.type).name}),"
+                  "MoveParameterDescriptor(name = ${renderNullableString(parameter.name)}, type = ${renderMoveType(parameter.type)}, source = MoveParameterSource.${plan.parameterSource(parameter.type).name}),"
                 )
               }
             }
@@ -178,10 +149,9 @@ internal class ModuleRenderer(
     writer.line("}")
     writer.line()
 
-    sortedFunctions.forEach { (name, summary) ->
+    plan.sortedFunctions.forEach { (name, summary) ->
       val functionName = safeIdentifier(snakeToCamel(name))
-      val userParameters =
-        summary.parameters.filter { parameterSource(it.type) == GeneratedParameterSource.USER }
+      val userParameters = plan.userParameters(summary)
       val wrapperParameters = userParameters.mapIndexed { index, parameter ->
         val rawType = renderRawType(parameter.type)
         val parameterName = renderedParameterName(parameter.name, index)
@@ -215,10 +185,7 @@ internal class ModuleRenderer(
       }
       writer.line()
 
-      if (
-        userParameters.any { containsOption(it.type) } &&
-          userParameters.none { containsObjectUid(it.type) }
-      ) {
+      if (plan.hasNullableForm(userParameters)) {
         val nullable = runCatching {
           userParameters.mapIndexed { index, parameter ->
             "${renderedParameterName(parameter.name, index)}: ${renderNullableType(parameter.type)}"
@@ -227,7 +194,7 @@ internal class ModuleRenderer(
           .getOrNull()
         if (nullable != null) {
           val convenience = safeIdentifier(snakeToCamel(name) + "Nullable")
-          require(sortedFunctions.none { safeIdentifier(snakeToCamel(it.first)) == convenience }) {
+          require(plan.sortedFunctions.none { safeIdentifier(snakeToCamel(it.first)) == convenience }) {
             "Sui nullable helper collision: $convenience"
           }
           val converted = userParameters.mapIndexed { index, parameter ->
@@ -244,7 +211,7 @@ internal class ModuleRenderer(
         }
       }
 
-      if (rawParameters.isNotEmpty() && userParameters.none { containsObjectUid(it.type) }) {
+      if (plan.hasValueForm(userParameters)) {
         writer.line(
           "public fun $functionName(dsl: PtbDsl, ${typeArgumentsParameter}${rawParameters.joinToString(", ")}${if (rawParameters.isNotEmpty()) ", " else ""}packageId: String = DEFAULT_PACKAGE): Argument.Result ="
         )
@@ -261,69 +228,8 @@ internal class ModuleRenderer(
     }
   }
 
-  private fun shouldGenerateFunction(summary: FunctionSummary): Boolean {
-    if (summary.macro) {
-      return false
-    }
-    return when (summary.visibility) {
-      MoveVisibility.PUBLIC -> true
-      MoveVisibility.FRIEND,
-      MoveVisibility.PACKAGE,
-      MoveVisibility.PRIVATE ->
-        when (config.privateFunctions) {
-          PrivateFunctionMode.NONE -> false
-          PrivateFunctionMode.ENTRY -> summary.entry
-          PrivateFunctionMode.ALL -> true
-        }
-    }
-  }
-
-  private fun parameterSource(type: MoveType): GeneratedParameterSource {
-    val unwrapped =
-      when (type) {
-        is MoveType.Reference -> type.inner
-        else -> type
-      }
-
-    if (unwrapped is MoveType.Datatype) {
-      val address = resolveAddress(unwrapped.module.address)
-      if (address == "0x0000000000000000000000000000000000000000000000000000000000000002") {
-        if (unwrapped.module.name == "tx_context" && unwrapped.name == "TxContext") {
-          return GeneratedParameterSource.TX_CONTEXT
-        }
-        if (unwrapped.module.name == "clock" && unwrapped.name == "Clock") {
-          return GeneratedParameterSource.CLOCK
-        }
-        if (unwrapped.module.name == "random" && unwrapped.name == "Random") {
-          return GeneratedParameterSource.RANDOM
-        }
-        if (unwrapped.module.name == "deny_list" && unwrapped.name == "DenyList") {
-          return GeneratedParameterSource.DENY_LIST
-        }
-      }
-      if (
-        address == "0x0000000000000000000000000000000000000000000000000000000000000003" &&
-          unwrapped.module.name == "sui_system" &&
-          unwrapped.name == "SuiSystemState"
-      ) {
-        return GeneratedParameterSource.SYSTEM
-      }
-    }
-
-    return GeneratedParameterSource.USER
-  }
-
-  private fun renderFunctionTypeParameters(parameters: List<DatatypeParameter>): String =
-    parameters
-      .mapIndexed { index, parameter -> parameter.name ?: "T$index" }
-      .joinToString(prefix = "listOf(", postfix = ")") { quote(it) }
-
   private fun renderTypeParameterNames(parameters: List<DatatypeParameter>): String =
-    parameters
-      .mapIndexed { index, parameter ->
-        (parameter.name ?: "T$index").let(::quote)
-      }
-      .joinToString(prefix = "listOf(", postfix = ")")
+    plan.typeParameterNames(parameters).joinToString(prefix = "listOf(", postfix = ")") { quote(it) }
 
   private fun renderNullableString(value: String?): String = value?.let(::quote) ?: "null"
 
@@ -353,10 +259,10 @@ internal class ModuleRenderer(
       is MoveType.Vector -> "List<${renderRawType(type.elementType)}>"
       is MoveType.Datatype ->
         when {
-          isStringType(type) -> "String"
-          isOptionType(type) -> "MoveOption<${renderRawType(type.typeArguments.single().argument)}>"
-          isObjectUidType(type) -> "Nothing"
-          isObjectIdType(type) -> "String"
+          plan.isStringType(type) -> "String"
+          plan.isOptionType(type) -> "MoveOption<${renderRawType(type.typeArguments.single().argument)}>"
+          plan.isObjectUidType(type) -> "Nothing"
+          plan.isObjectIdType(type) -> "String"
           else -> "String"
         }
 
@@ -366,20 +272,11 @@ internal class ModuleRenderer(
       is MoveType.Function -> "Any?"
     }
 
-  private fun containsOption(type: MoveType): Boolean =
-    when (type) {
-      is MoveType.Datatype ->
-        isOptionType(type) || type.typeArguments.any { containsOption(it.argument) }
-      is MoveType.Vector -> containsOption(type.elementType)
-      is MoveType.Reference -> containsOption(type.inner)
-      else -> false
-    }
-
   private fun renderNullableType(type: MoveType): String =
     when {
-      type is MoveType.Datatype && isOptionType(type) -> {
+      type is MoveType.Datatype && plan.isOptionType(type) -> {
         val inner = type.typeArguments.single().argument
-        require(!(inner is MoveType.Datatype && isOptionType(inner))) {
+        require(!(inner is MoveType.Datatype && plan.isOptionType(inner))) {
           "Nested options require MoveOption"
         }
         "${renderNullableType(inner).removeSuffix("?")}?"
@@ -391,9 +288,9 @@ internal class ModuleRenderer(
 
   private fun fromNullable(type: MoveType, value: String): String =
     when {
-      type is MoveType.Datatype && isOptionType(type) ->
+      type is MoveType.Datatype && plan.isOptionType(type) ->
         "$value?.let { element -> MoveOption.Some(${fromNullable(type.typeArguments.single().argument, "element")}) } ?: MoveOption.None"
-      type is MoveType.Vector && containsOption(type.elementType) ->
+      type is MoveType.Vector && plan.containsOption(type.elementType) ->
         "$value.map { element -> ${fromNullable(type.elementType, "element")} }"
       type is MoveType.Reference -> fromNullable(type.inner, value)
       else -> value
@@ -424,52 +321,10 @@ internal class ModuleRenderer(
       is MoveType.IndexedTypeParameter -> "MoveType.IndexedTypeParameter(${type.index})"
       is MoveType.NamedTypeParameter -> "MoveType.NamedTypeParameter(${quote(type.name)})"
       is MoveType.Datatype ->
-        "MoveType.Datatype(address = ${quote(resolveAddress(type.module.address))}, module = ${quote(type.module.name)}, name = ${quote(type.name)}, typeArguments = listOf(${type.typeArguments.joinToString(", ") { argument -> "MoveTypeArgument(phantom = ${argument.phantom}, argument = ${renderMoveType(argument.argument)})" }}))"
+        "MoveType.Datatype(address = ${quote(plan.resolveAddress(type.module.address))}, module = ${quote(type.module.name)}, name = ${quote(type.name)}, typeArguments = listOf(${type.typeArguments.joinToString(", ") { argument -> "MoveTypeArgument(phantom = ${argument.phantom}, argument = ${renderMoveType(argument.argument)})" }}))"
 
       is MoveType.Tuple -> "MoveType.NamedTypeParameter(${quote(type.toString())})"
       is MoveType.Function -> "MoveType.NamedTypeParameter(${quote(type.toString())})"
     }
 
-  private fun isStringType(type: MoveType.Datatype): Boolean {
-    val address = resolveAddress(type.module.address)
-    return address == "0x0000000000000000000000000000000000000000000000000000000000000001" &&
-      (type.module.name == "string" || type.module.name == "ascii") &&
-      type.name == "String"
-  }
-
-  private fun isOptionType(type: MoveType.Datatype): Boolean {
-    val address = resolveAddress(type.module.address)
-    return address == "0x0000000000000000000000000000000000000000000000000000000000000001" &&
-      type.module.name == "option" &&
-      type.name == "Option" &&
-      type.typeArguments.size == 1
-  }
-
-  private fun isObjectIdType(type: MoveType.Datatype): Boolean {
-    val address = resolveAddress(type.module.address)
-    return address == "0x0000000000000000000000000000000000000000000000000000000000000002" &&
-      type.module.name == "object" &&
-      (type.name == "ID" || type.name == "UID")
-  }
-
-  private fun isObjectUidType(type: MoveType.Datatype): Boolean =
-    resolveAddress(type.module.address) ==
-      "0x0000000000000000000000000000000000000000000000000000000000000002" &&
-      type.module.name == "object" &&
-      type.name == "UID"
-
-  private fun containsObjectUid(type: MoveType): Boolean =
-    when (type) {
-      is MoveType.Reference -> containsObjectUid(type.inner)
-      is MoveType.Vector -> containsObjectUid(type.elementType)
-      is MoveType.Datatype ->
-        isObjectUidType(type) || type.typeArguments.any { containsObjectUid(it.argument) }
-      else -> false
-    }
-}
-
-private fun canonicalAddress(value: String): String {
-  val cleaned = value.removePrefix("0x")
-  val padded = cleaned.padStart(64, '0')
-  return "0x$padded"
 }

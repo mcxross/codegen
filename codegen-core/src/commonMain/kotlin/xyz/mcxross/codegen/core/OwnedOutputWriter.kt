@@ -14,7 +14,7 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
 
   fun validateRoots(outputRoot: Path, plans: List<TargetPlan>) {
     val roots = plans.map { outputRoot / backendSegment(it.backendId) / it.targetName.value }
-    val canonical = roots.map(::canonicalPath)
+    val canonical = roots.map { canonicalizeExisting(fileSystem, it) }
     for (left in canonical.indices) for (right in left + 1 until canonical.size) {
       val a = canonical[left].toString().trimEnd('/') + "/"
       val b = canonical[right].toString().trimEnd('/') + "/"
@@ -51,18 +51,6 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
     }
   }
 
-  private fun canonicalPath(path: Path): Path {
-    var existing = path.normalized()
-    val missing = mutableListOf<String>()
-    while (!fileSystem.exists(existing)) {
-      missing += existing.name
-      existing = existing.parent ?: return path.normalized()
-    }
-    var canonical = fileSystem.canonicalize(existing)
-    for (segment in missing.asReversed()) canonical /= segment
-    return canonical
-  }
-
   private fun checkTarget(root: Path, plan: TargetPlan) {
     val manifestPath = root / ".codegen-manifest.json"
     checkNoSymlink(root, ".codegen-manifest.json")
@@ -74,15 +62,13 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
       "Duplicate prior manifest paths: $manifestPath"
     }
     oldFiles.forEach {
-      require(isSafeRelativePath(it) && it.startsWith("kotlin/")) {
-        "Invalid prior manifest path: $it"
-      }
+      require(isOwnedPath(it)) { "Invalid prior manifest path: $it" }
     }
     oldFiles.forEach { checkNoSymlink(root, it) }
     require(plan.files.map { it.relativePath }.distinct().size == plan.files.size) {
       "Duplicate generated paths"
     }
-    for (path in plan.files.map { "kotlin/${it.relativePath}" }) {
+    for (path in plan.files.map { it.ownedPath }) {
       require(isSafeRelativePath(path)) { "Unsafe generated path: $path" }
       require(path in oldFiles || !fileSystem.exists(root / path)) {
         "Unowned output file would be overwritten: ${root / path}"
@@ -110,9 +96,7 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
     val paths = json.decodeFromString<Manifest>(fileSystem.read(manifestPath) { readUtf8() }).files
     require(paths.distinct().size == paths.size) { "Duplicate prior manifest paths: $manifestPath" }
     paths.forEach { path ->
-      require(isSafeRelativePath(path) && path.startsWith("kotlin/")) {
-        "Invalid prior manifest path: $path"
-      }
+      require(isOwnedPath(path)) { "Invalid prior manifest path: $path" }
       checkNoSymlink(root, path)
     }
     paths.forEach { path -> if (fileSystem.exists(root / path)) fileSystem.delete(root / path) }
@@ -126,7 +110,7 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
       if (fileSystem.exists(manifestPath)) {
         json.decodeFromString<Manifest>(fileSystem.read(manifestPath) { readUtf8() }).files
       } else emptyList()
-    private val newFiles = plan.files.map { "kotlin/${it.relativePath}" }
+    private val newFiles = plan.files.map { it.ownedPath }
     private val nonce = Random.nextLong().toULong().toString(16)
     private val stageRoot = root.parent!! / ".codegen-stage-$nonce"
     private val backup = root.parent!! / ".codegen-backup-$nonce"
@@ -137,7 +121,7 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
     fun stage() {
       fileSystem.createDirectories(stageRoot)
       plan.files.forEach { file ->
-        val destination = stageRoot / "kotlin/${file.relativePath}"
+        val destination = stageRoot / file.ownedPath
         fileSystem.createDirectories(destination.parent!!)
         fileSystem.write(destination) { writeUtf8(file.content) }
       }
@@ -185,4 +169,19 @@ internal class OwnedOutputWriter(private val fileSystem: FileSystem) {
       if (!preserveBackup && fileSystem.exists(backup)) fileSystem.deleteRecursively(backup)
     }
   }
+}
+
+private fun isOwnedPath(path: String): Boolean =
+  isSafeRelativePath(path) && OutputRoot.entries.any { path.startsWith("${it.directory}/") }
+
+internal fun canonicalizeExisting(fileSystem: FileSystem, path: Path): Path {
+  var existing = path.normalized()
+  val missing = mutableListOf<String>()
+  while (!fileSystem.exists(existing)) {
+    missing += existing.name
+    existing = existing.parent ?: return path.normalized()
+  }
+  var canonical = fileSystem.canonicalize(existing)
+  for (segment in missing.asReversed()) canonical /= segment
+  return canonical
 }

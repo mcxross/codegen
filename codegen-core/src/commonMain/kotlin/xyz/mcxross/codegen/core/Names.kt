@@ -79,6 +79,83 @@ private val kotlinKeywords =
     "where",
   )
 
+private val swiftKeywords =
+  setOf(
+    "associatedtype",
+    "borrowing",
+    "class",
+    "consuming",
+    "deinit",
+    "enum",
+    "extension",
+    "fileprivate",
+    "func",
+    "import",
+    "init",
+    "inout",
+    "internal",
+    "let",
+    "nonisolated",
+    "open",
+    "operator",
+    "private",
+    "precedencegroup",
+    "protocol",
+    "public",
+    "rethrows",
+    "static",
+    "struct",
+    "subscript",
+    "typealias",
+    "var",
+    "break",
+    "case",
+    "catch",
+    "continue",
+    "default",
+    "defer",
+    "do",
+    "else",
+    "fallthrough",
+    "for",
+    "guard",
+    "if",
+    "in",
+    "repeat",
+    "return",
+    "switch",
+    "throw",
+    "where",
+    "while",
+    "Any",
+    "as",
+    "await",
+    "false",
+    "is",
+    "nil",
+    "self",
+    "Self",
+    "super",
+    "throws",
+    "true",
+    "try",
+    "Type",
+    "Protocol",
+  )
+
+public fun safeSwiftIdentifier(value: String): String {
+  val cleaned = value.replace(Regex("[^A-Za-z0-9_]"), "_").trim('_').ifBlank { "generated" }
+  val prefixed = if (cleaned.first().isDigit()) "_$cleaned" else cleaned
+  return if (prefixed in swiftKeywords) "`$prefixed`" else prefixed
+}
+
+public fun validateExplicitSwiftSymbol(value: String): String {
+  require(Regex("[A-Za-z_][A-Za-z0-9_]*").matches(value) && safeSwiftIdentifier(value) == value) {
+    "Invalid Swift symbol override: $value"
+  }
+  return value
+}
+
 public fun sanitizePackageSegment(value: String): String {
   val cleaned =
     value.lowercase().replace(Regex("[^a-z0-9_]"), "_").trim('_').ifBlank { "generated" }

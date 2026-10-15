@@ -53,6 +53,8 @@ public data class AptosTarget(
   public val input: AptosInput,
   public val options: AptosOptions = AptosOptions(),
   public val kotlin: AptosKotlinOptions = AptosKotlinOptions(),
+  /** Accepted only to report that Aptos Swift output is not available yet. */
+  public val swift: JsonObject? = null,
 )
 
 @Serializable
@@ -117,6 +119,10 @@ public object AptosBackend : ChainBackend<AptosConfiguration> {
           continue
         }
       val identity = "aptos:$name"
+      if (target.swift != null) {
+        diagnostics += Diagnostic("Swift output is not supported for Aptos targets yet", identity)
+        continue
+      }
       if (
         target.input.kind !in
           setOf("moduleAbi", "moduleAbiDirectory", "accountModules", "onChainModule")
