@@ -2,6 +2,9 @@ import SuiKit
 import XCTest
 
 @testable import CodegenSuiRuntime
+// SuiKit's GraphQL types share these names.
+import enum CodegenSuiRuntime.MoveType
+import enum CodegenSuiRuntime.MoveValue
 
 /// Mirrors runtime-sui's SuiRuntimeEncodingTest and SuiConformanceEncodingTest: the expected bytes
 /// follow the BCS layout directly, independently of the encoder.

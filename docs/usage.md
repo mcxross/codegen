@@ -99,7 +99,7 @@ A Sui target can also produce a Swift package for iOS and macOS apps. Set `outpu
 - The package is written to `<output.directory>/sui/<target>/swift/<moduleName>/`. `moduleName` defaults to `Sui` plus the target name in PascalCase.
 - Kotlin sources are generated beside it when `output.kotlin` is set. Leave `output.kotlin` out for Swift-only output; Aptos targets then report an error, since they generate only Kotlin.
 
-The runtime, `CodegenSuiRuntime`, is the `Package.swift` at the root of this repository. It builds transactions through SuiKit, ksui's Apple framework. Until SuiKit is published, build it in a ksui checkout with `./gradlew :suikit:assembleSuiKitSwiftPackage`. The runtime looks for it at `../ksui/suikit/build/swiftpm/SuiKit`, or at `CODEGEN_SUIKIT_PATH`.
+The runtime, `CodegenSuiRuntime`, is the `Package.swift` at the root of this repository. It builds transactions through SuiKit, ksui's Apple framework, which it resolves from [ksui's Swift package](https://github.com/mcxross/ksui). To use a ksui checkout instead, set `CODEGEN_KSUI_PATH` to it; the directory must be named `ksui`. Add `SUIKIT_LOCAL_BUILD=1` to use that checkout's own build from `./gradlew :suikit:assembleSuiKitReleaseXCFramework`.
 
 Add the generated package to an app as a local package, then call the generated functions:
 
@@ -116,8 +116,9 @@ try CounterModule.batchSet(tx, counter: counterId, values: [1, 2, 3])
 - **Two forms per function.** One takes plain Swift values. The other takes `MoveInput` values, so each argument can be a new value or `.existing(argument)` from an earlier command.
 - **Types** follow the Kotlin bindings, except that `Option<T>` is `T?` (a nested option is `T??`). `u128` and `u256` are `[UInt8]` of exactly 16 and 32 little-endian bytes. A parameter typed by a type parameter takes a `MoveValue`.
 - **Errors.** Calls throw `CodegenSuiError` for an invalid value instead of crashing.
+- **Names shared with SuiKit.** SuiKit also exports GraphQL types named `MoveType`, `MoveValue` and `MoveVisibility`. In a file that imports both modules, write `CodegenSuiRuntime.MoveValue`, or add `import enum CodegenSuiRuntime.MoveValue`.
 
-To check the Swift output, `swift test` at the repository root runs the runtime's encoding tests. `./gradlew :consumer-fixture:verifySwiftSui` generates the recorded corpus as Swift, builds every package, and checks that the PTB oracle scenarios and the DeepBook lifecycle give the same transaction bytes as the generated Kotlin.
+To check the Swift output, `swift test` at the repository root runs the runtime's encoding tests. `./gradlew :consumer-fixture:verifySwiftSui` generates the recorded corpus as Swift, builds every package, and checks that the PTB oracle scenarios and the DeepBook lifecycle give the same transaction bytes as the generated Kotlin. CI runs both on macOS.
 
 ## Gradle plugin
 

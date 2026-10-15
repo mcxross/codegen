@@ -125,7 +125,7 @@ val prepareSwiftReference by
     outputs.dir(swiftReference)
   }
 
-// Opt-in: needs the SuiKit Swift package from ksui, located by CODEGEN_SUIKIT_PATH.
+// Outside check because it needs Swift and SuiKit, which ksui's Swift package provides.
 tasks.register<Exec>("verifySwiftSui") {
   group = "verification"
   description = "Builds the generated Swift corpus and compares its transactions with Kotlin."

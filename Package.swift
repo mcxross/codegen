@@ -1,19 +1,24 @@
 // swift-tools-version:5.9
 import PackageDescription
 
-// SuiKit is ksui's Apple framework. Until it is published, point CODEGEN_SUIKIT_PATH at the
-// package that `./gradlew :suikit:assembleSuiKitSwiftPackage` writes in a ksui checkout.
-let suiKitPath = Context.environment["CODEGEN_SUIKIT_PATH"] ?? "../ksui/suikit/build/swiftpm/SuiKit"
+// SuiKit comes from ksui's Swift package. CODEGEN_KSUI_PATH uses a ksui checkout instead, which must
+// be in a directory named ksui; add SUIKIT_LOCAL_BUILD=1 to use that checkout's own SuiKit build.
+let ksui: Package.Dependency =
+  if let path = Context.environment["CODEGEN_KSUI_PATH"] {
+    .package(path: path)
+  } else {
+    .package(url: "https://github.com/mcxross/ksui", from: "3.1.0")
+  }
 
 let package = Package(
   name: "codegen",
   platforms: [.iOS(.v15), .macOS(.v12)],
   products: [.library(name: "CodegenSuiRuntime", targets: ["CodegenSuiRuntime"])],
-  dependencies: [.package(path: suiKitPath)],
+  dependencies: [ksui],
   targets: [
     .target(
       name: "CodegenSuiRuntime",
-      dependencies: [.product(name: "SuiKit", package: "SuiKit")],
+      dependencies: [.product(name: "SuiKit", package: "ksui")],
       path: "swift/Sources/CodegenSuiRuntime"
     ),
     .testTarget(
