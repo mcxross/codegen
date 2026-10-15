@@ -12,6 +12,11 @@ dependencyResolutionManagement {
   repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
   repositories {
     mavenCentral()
+    // Ksui snapshots, for testing an unreleased ksui; nothing else resolves from here.
+    maven("https://central.sonatype.com/repository/maven-snapshots") {
+      mavenContent { snapshotsOnly() }
+      content { includeGroup("xyz.mcxross.ksui") }
+    }
   }
 }
 

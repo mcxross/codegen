@@ -6,6 +6,7 @@
 **/.kotlin/
 **/.build/
 **/.swiftpm/
+Package.resolved
 generated/
 /.idea/
 /scripts/

@@ -14,7 +14,7 @@ kotlin {
       dependencies {
         implementation(project(":runtime-sui"))
         implementation(project(":runtime-aptos"))
-        implementation("xyz.mcxross.ksui:ksui:3.0.0")
+        implementation("xyz.mcxross.ksui:ksui:${libs.versions.ksui.get()}")
       }
     }
   }

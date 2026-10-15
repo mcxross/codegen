@@ -7,7 +7,7 @@ let ksui: Package.Dependency =
   if let path = Context.environment["CODEGEN_KSUI_PATH"] {
     .package(path: path)
   } else {
-    .package(url: "https://github.com/mcxross/ksui", from: "3.1.0")
+    .package(url: "https://github.com/mcxross/ksui", exact: "3.1.0-SNAPSHOT.137")
   }
 
 let package = Package(

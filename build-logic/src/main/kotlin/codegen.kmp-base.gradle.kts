@@ -12,7 +12,7 @@ kotlin {
     testRuns["test"].executionTask.configure { useJUnitPlatform() }
   }
   macosArm64()
-  // Ksui 3.0.0 publishes Apple Silicon macOS, not Intel macOS.
+  // Ksui publishes Apple Silicon macOS, not Intel macOS.
   if (project.name !in setOf("runtime-sui", "consumer-fixture")) macosX64()
   iosArm64()
   iosSimulatorArm64()
